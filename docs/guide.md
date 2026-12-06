@@ -108,9 +108,11 @@ Our office lease ends in March. Find out what notice we owe and put the deadline
 | --- | --- |
 | Ask, compare, check, recommend, or plan | Read what the task needs and report |
 | Prepare, organize, or do | Write drafts, notes, files in your folders, holds on your own calendar, and items in your own task list |
-| Pay, book, subscribe, send, reply, invite, submit, sign, cancel, share, delete, or change account settings | Prepare it to the last step, show what it will do, and wait for your explicit yes to that action |
+| Pay, book, subscribe, send, reply, invite, submit, sign, cancel, share, delete, or change account settings | Act within a standing permission you gave, such as a spending limit, and report it. Otherwise prepare it to the last step, show what it will do, and wait for your explicit yes to that action |
 
-It asks only about money, commitments, what goes out in your name, risk, privacy, and taste, each time with a recommended answer. It checks prices, rules, and deadlines at their current source, and checks the result where it lives, such as the event on your calendar or the recipients of a draft. It adds no subscriptions, recurring reminders, or trackers the outcome does not need. When the work turns into a change to a code project, it hands that part to the CTO kernel. The [skill](../plugins/skiphow/skills/skiphow-everyday/SKILL.md) is the governing text, and this behavior is `UNVERIFIED`.
+You enter passwords, one-time codes, and full card numbers yourself, or your password manager does. Before a payment, the agent checks the payee and bank details against an earlier record.
+
+It asks only about money, commitments, what goes out in your name, risk, privacy, and taste, each time with a recommended answer, and first looks in your mail, files, and calendar for what it needs. It keeps lasting preferences where your host remembers things or where you keep notes. It checks prices, rules, and deadlines at their current source, and checks the result where it lives, such as the event on your calendar or the recipients of a draft. When something waits on a reply or a date, it leaves one dated item in your task list or calendar. It adds no subscriptions, recurring reminders, or trackers the outcome does not need. When the work turns into a change to a code project, it hands that part to the CTO kernel. The [skill](../plugins/skiphow/skills/skiphow-everyday/SKILL.md) is the governing text, and this behavior is `UNVERIFIED`.
 
 ## Know what your request allows
 

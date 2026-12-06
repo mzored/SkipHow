@@ -25,7 +25,7 @@
   "interface": {
     "displayName": "SkipHow",
     "shortDescription": "Adaptive virtual CTO for verified product outcomes",
-    "longDescription": "SkipHow is an adaptive virtual CTO for founders and product owners using Claude Code or Codex. The owner describes a product outcome in ordinary language and keeps product decisions. SkipHow directs technical research, architecture, planning, durable work management, model and subagent selection, implementation, review, integration, and verification through the host's native capabilities. A standalone everyday skill applies the same ownership to research, purchases, travel, mail, calendar, and paperwork outside code, and waits for the owner's explicit yes before paying, sending, submitting, sharing, or deleting. It is an instruction layer, not a runtime, security boundary, or guarantee of correctness.",
+    "longDescription": "SkipHow is an adaptive virtual CTO for founders and product owners using Claude Code or Codex. The owner describes a product outcome in ordinary language and keeps product decisions. SkipHow directs technical research, architecture, planning, durable work management, model and subagent selection, implementation, review, integration, and verification through the host's native capabilities. A standalone everyday skill applies the same ownership to research, purchases, travel, mail, calendar, and paperwork outside code, and pays, sends, submits, shares, or deletes only with the owner's explicit yes or standing permission. It is an instruction layer, not a runtime, security boundary, or guarantee of correctness.",
     "developerName": "mzored",
     "category": "Developer Tools",
     "capabilities": [],
