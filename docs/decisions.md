@@ -28,9 +28,9 @@ Rule in [kernel, Decisions](../plugins/skiphow/skills/skiphow/SKILL.md#decisions
 
 ### The lead fixes confirmed findings across the project and keeps every part
 
-Rule in [kernel, Engineering standard](../plugins/skiphow/skills/skiphow/SKILL.md#engineering-standard), [Custody and delegates](../plugins/skiphow/skills/skiphow/SKILL.md#custody-and-delegates), and [review](../plugins/skiphow/skills/skiphow/references/review.md#receiving-findings).
+Rule in [kernel, Engineering standard](../plugins/skiphow/skills/skiphow/SKILL.md#engineering-standard), [Done](../plugins/skiphow/skills/skiphow/SKILL.md#done), and [review](../plugins/skiphow/skills/skiphow/references/review.md#receiving-findings).
 
-**Why.** A narrow pass can leave material risk or recurring cost elsewhere. An earlier rule to resolve every feasible finding, with no bar on what counted, turned reviewer requests for more tests and guards into code every round in two governed projects. Field sessions left confirmed findings listed but unfixed, filed, or carded for the owner because they lay outside the request, and one went unrepaired for a month. A session the owner has to start makes the owner the coordinator this product exists to replace, and its result never returns to the lead.
+**Why.** A narrow pass can leave material risk or recurring cost elsewhere. An earlier rule to resolve every feasible finding, with no bar on what counted, turned reviewer requests for more tests and guards into code every round in two governed projects. Field sessions left confirmed findings listed but unfixed, filed, or carded for the owner because they lay outside the request, and one went unrepaired for a month. A session the owner has to start makes the owner the coordinator this product exists to replace, and its result never returns to the lead. A closing offer does the same in one line. Both hosts invite one: a Claude Code host prompt counts a go-ahead to fix among the owner's calls, and OpenAI's Codex prompting guide suggests next steps at the end of a response. Governed sessions then asked leave for a CI repair, for retiring a merged checkout, and for deleting analysis scripts, all work their grant covered, while the kernel's open "waiting on the owner" let the question pass as a stop.
 
 **Reopens when.** A delegate fan-out costs more than the owner-started session it replaced, or a host makes owner-visible sessions report back to the lead.
 
@@ -140,7 +140,7 @@ Rule in [delegation, The size of a unit](../plugins/skiphow/skills/skiphow/refer
 
 ### All project engineering state is the lead's
 
-Rule in [kernel, Custody and delegates](../plugins/skiphow/skills/skiphow/SKILL.md#custody-and-delegates), [integration, verifying the integrated state](../plugins/skiphow/skills/skiphow/references/integration.md#verifying-the-integrated-state), and [clearing away what the work created](../plugins/skiphow/skills/skiphow/references/integration.md#clearing-away-what-the-work-created).
+Rule in [kernel, Custody and delegates](../plugins/skiphow/skills/skiphow/SKILL.md#custody-and-delegates) and [Done](../plugins/skiphow/skills/skiphow/SKILL.md#done), [integration, verifying the integrated state](../plugins/skiphow/skills/skiphow/references/integration.md#verifying-the-integrated-state), and [clearing away what the work created](../plugins/skiphow/skills/skiphow/references/integration.md#clearing-away-what-the-work-created).
 
 **Why.** The owner writes no code and no third party does, so state reported as someone else's is false and hands a decision to the one person who cannot make it. Git recovers a deleted branch, and nothing recovers an uncommitted file, so retiring recoverable state is engineering and not material deletion. Liveness shows in moving changes, an open review, a live record, or a host-listed session, never in a name, a timestamp, or a running process alone. Dev servers, log streams, booted simulators, and test containers outlived the agents that started them for hours to days. Leaving every failed merge in place made a broken shared branch the default while diagnosis ran.
 

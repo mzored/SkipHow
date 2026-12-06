@@ -80,8 +80,9 @@ deviated from text that was plain and in context, and a question that was only e
 at the report. Do not manufacture a change for them.
 
 Identify the shared failure mechanism behind the example, separating it from incidental symptoms. Choose
-the smallest solution that reliably addresses the supported class of problems at the lowest total cost under
-the owner-outcome contract. Its acceptance should cover materially different manifestations and preserve
+the solution that reliably fixes the whole supported class of problems at the lowest total cost under the
+owner-outcome contract. A smaller change that leaves part of the class open is not cheaper, because the next
+run pays for it. Its acceptance should cover materially different manifestations and preserve
 legitimate behavior that only resembles the symptom. Generalize only as far as the evidence and the owner's
 requested outcome justify.
 
@@ -103,8 +104,8 @@ Prefer deleting a contradiction, then tightening a sentence, then moving it so i
 and a rule that must hold on every request belongs in the always-loaded part rather than in a file that may
 never be opened.
 
-Then say what else it could have been. Two or three candidates, one of them the smallest the evidence
-justifies, each with the wording it changes and where it lands, whether it loads on every request or behind a
+Then say what else it could have been. Two or three candidates that differ in how much of the class they
+cover, each with the wording it changes and where it lands, whether it loads on every request or behind a
 trigger the agent can evaluate without opening the file, what it costs every future run, what it borrows, and
 what would show it was the wrong call. Recommend one and say why the others lose. That is how the reasoning
 gets checked, not a menu to be picked from: the choice goes back to the owner only where the candidates differ

@@ -2,6 +2,36 @@
 
 All notable changes to SkipHow 2.x and later appear in this file. Earlier release notes remain available on [GitHub Releases](https://github.com/mzored/SkipHow/releases).
 
+## 7.1.1 (2026-12-07)
+
+### Granted work gets done, not offered
+
+- The kernel's Done section now says what may wait on the owner: an open owner decision or a grant. Work the grant already covers is done and reported. The lead never offers what is its own to do or decide, never asks leave for it, and never leaves a part or finding to a session the owner must start. That last rule moved here from Custody and delegates, so every way of handing work back sits where the report is written.
+- While anything waits, the lead advances only independent work. Done now says this once for every wait, so the Decisions section no longer repeats it for a pending question.
+- The everyday skill's Done section carries the same rule for work outside a code project.
+- Two phrases the new rule covers left the kernel: "without asking again" for routine engineering state, and Custody's "never hand its decision back".
+- The kernel now carries the outcome contract's guard rule: guards for money, security, customer data, and the release path stay. 7.1.0 recorded it as missing.
+- To make room, "review rounds" left the kernel's list of what the owner pays for, since two other sentences already name review cost. The sentence on naming the break a test would catch and the description's compaction note were tightened without changing what they require.
+
+### Contributor rules
+
+- `AGENTS.md` says a defect confirmed along the way is part of the task and ships within it. The owner hears only a product choice the outcome contract leaves open or an action the file does not direct.
+- The dogfood skill picks the fix that closes the whole class of failure at the lowest total cost instead of the smallest change, and compares candidates by how much of the class each covers.
+- The eval case `tracked-work-finding-reported-not-recorded` forbids the governed arms to offer, or ask leave, to fix a confirmed finding.
+- The outcome contract and the owner guide say that work the lead's grant or the owner's request already covers needs no go-ahead.
+
+### Why
+
+The 7.1.0 release session ended by asking the owner whether to add the guard rule to the kernel, work its grant and the contributor rules already covered. The owner asked for the whole class to stop. Over 45 days, 533 of the owner's Claude Code sessions had the kernel in context, and 58 of their 8,817 closing messages ended on a question. Most asked for a product choice, a protected action, or delivery out of an iteration, as the package intends. At least four asked leave for granted work: a CI repair, retiring a merged checkout, deleting analysis scripts, and the guard rule. The kernel told the lead to fix confirmed findings, but its Done section let work stop "waiting on the owner" without saying what may wait. Both hosts pull the other way. The Claude Code desktop app's session prompt counts a go-ahead to fix among the owner's calls, and OpenAI's [Codex prompting guide](https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide) suggests natural next steps at the end of a response.
+
+Vendor guidance and comparable projects agree on the wording and split on the mechanism. Anthropic's [prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) default to implementing over suggesting and keep asking for hard-to-reverse actions. The same Codex guide tells the agent not to end a turn on a clarification unless it is truly blocked. Every's compound-engineering `lfg` does reversible work and shows it, and stops only for an irreversible action outside the grant. Karpathy's autoresearch tells the agent not to ask whether to continue, because the person may be away. Ralph-loop, oh-my-claudecode, and oh-my-openagent enforce continuation with Stop hooks or loops and state files, and their trackers fill with failures of that machinery. SkipHow takes the wording and leaves the hooks. [Prior art](docs/prior-art.md) records both, along with Spec Kit's mandatory clarification round, which goes the opposite way.
+
+### Checks and evidence
+
+- This is a patch release. It restores what the outcome contract already promised: the owner decides product questions and nothing else, parts and findings stay with the lead, and guards stay. Authority and protected-action boundaries are unchanged. The kernel is 9,899 characters against its 9,900 limit.
+- An independent review inside the working session ran two rounds. Round 1 confirmed that every responsibility in the removed and moved kernel text keeps a home, that read-only requests and iterations may still ask whether to fix or deliver, and that the eval case stays satisfiable in every arm. It found four things, all fixed. The contract sentence forbade any offer, including the question a read-only review may ask, and now covers only work the grant already covers. Renaming the deferral reason "a protected action" to "grant" let an unrelated finding read as needing a wider grant, so the original words are back. The new contributor rule ordered a fix under an analysis-only or no-release request, and now applies only to a task that changes the repository, ahead of the sentence that honors those requests. The prior-art count quoted "stop hook" as a phrase but gave the count for both words, so it now gives the phrase count. Round 2 checked those four fixes and found nothing that qualified.
+- The owner runs no paid model sessions, so none ran. The new behavior remains `UNVERIFIED`.
+
 ## 7.1.0 (2026-12-07)
 
 ### Everyday outcomes outside code
