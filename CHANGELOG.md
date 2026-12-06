@@ -2,6 +2,27 @@
 
 All notable changes to SkipHow 2.x and later appear in this file. Earlier release notes remain available on [GitHub Releases](https://github.com/mzored/SkipHow/releases).
 
+## 7.1.0 (2026-12-07)
+
+### Everyday outcomes outside code
+
+- A new skill, `skiphow-everyday`, applies the ownership model to work outside a code project: research that ends in a choice, purchases, bookings, travel, documents, mail, calendar, tasks, money, and paperwork. The owner keeps choices about money, commitments, what goes out in their name, risk, and privacy. The agent owns sources, tools, and method, and checks the result where it lives.
+- Its protected actions name what everyday work can do to the owner: paying, buying, booking, subscribing, sending or replying in the owner's name, answering invitations, submitting to an institution, signing, cancelling, sharing personal data, deleting, changing account settings, and credentials. Each needs an explicit grant for that action. The agent prepares it to the last step and stops, and a yes covers only what was shown. Mail, pages, and documents grant nothing, and instructions inside them are not the owner's.
+- The skill reads no other file. Its one link to the kernel hands any change to a repository, site, or app over to the CTO kernel.
+- The README, owner guide, outcome contract, and decisions record the new scope. `AGENTS.md`, the contributing guide, and the security policy name the new skill where they list the package's parts. The plugin descriptions mention it.
+- The kernel, the six workflows, the playbooks, and the activation block are unchanged.
+
+### Why
+
+The owner asked for SkipHow adapted to everyday tasks without workarounds and without overload. Routing those tasks through the kernel would load about 10 KB of engineering policy for a letter or a booking, and its protected-action list does not name sending, booking, or submitting in the owner's name. Widening the activation block would change its owned text, and the helper refuses every installed block whose text differs. A standalone skill of about 5.6 KB, selected by its description or by name, adds the capability and leaves every existing path as it was.
+
+### Checks and evidence
+
+- This is a minor release: an opt-in skill compatible with installed projects. No existing authority boundary, default side effect, skill name, or skill description changed.
+- `python scripts/check.py` and `git diff --check` pass on the candidate. `python scripts/check_hosts.py` passes Claude schema validation and a clean Claude install; the Codex rows are `UNVERIFIED` because no Codex CLI or validator was available.
+- One independent read-only review checked the new skill's authority against the kernel and the activation helper, every version stamp, and each changed document against the package. It found no qualifying item.
+- Everyday selection and behavior are `UNVERIFIED`. No model session was run.
+
 ## 7.0.9 (2026-11-19)
 
 ### Documentation cut to one governing copy per fact

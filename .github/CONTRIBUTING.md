@@ -1,6 +1,6 @@
 # Contributing
 
-SkipHow ships one plugin for Codex and Claude Code: one accountable CTO kernel, optional workflow skills, and shared Markdown references. Keep each change small enough to review and large enough to solve one complete problem.
+SkipHow ships one plugin for Codex and Claude Code: one accountable CTO kernel, optional workflow skills, a standalone everyday skill, and shared Markdown references. Keep each change small enough to review and large enough to solve one complete problem.
 
 [AGENTS.md](../AGENTS.md) holds the contributor rules, and this page adds the commands, the package conventions, and the release mechanics. The package tells the agent to keep the owner's system small, in the kernel's [Engineering standard](../plugins/skiphow/skills/skiphow/SKILL.md#engineering-standard). Hold this repository to the same standard.
 

@@ -92,6 +92,26 @@ In `skiphow-fast-fixes` you can add, revise, or cancel fixes while it works, and
 
 Whether the agent picks a workflow itself is `UNVERIFIED`.
 
+## Everyday outcomes
+
+Not every outcome is a code change. `skiphow-everyday` handles the rest the same way: you say what should be true, and the agent owns how it gets done. Call it by name, `$skiphow-everyday` in Codex or `/skiphow:skiphow-everyday` in Claude Code, or let the host pick it from its description. The activation block covers project requests only and does not route everyday ones. The skill reads no other file, so it also works where it is added on its own.
+
+```text
+Find travel insurance for two months in Thailand under $150 and show me the best two.
+
+Turn this week's unanswered email into drafts. I will send them myself.
+
+Our office lease ends in March. Find out what notice we owe and put the deadline on my calendar.
+```
+
+| Request | What the agent may do |
+| --- | --- |
+| Ask, compare, check, recommend, or plan | Read what the task needs and report |
+| Prepare, organize, or do | Write drafts, notes, files in your folders, holds on your own calendar, and items in your own task list |
+| Pay, book, subscribe, send, reply, invite, submit, sign, cancel, share, delete, or change account settings | Prepare it to the last step, show what it will do, and wait for your explicit yes to that action |
+
+It asks only about money, commitments, what goes out in your name, risk, privacy, and taste, each time with a recommended answer. It checks prices, rules, and deadlines at their current source, and checks the result where it lives, such as the event on your calendar or the recipients of a draft. It adds no subscriptions, recurring reminders, or trackers the outcome does not need. When the work turns into a change to a code project, it hands that part to the CTO kernel. The [skill](../plugins/skiphow/skills/skiphow-everyday/SKILL.md) is the governing text, and this behavior is `UNVERIFIED`.
+
 ## Know what your request allows
 
 | Request | What SkipHow may do |
@@ -124,7 +144,7 @@ Every branch, worktree, and uncommitted change in the project counts as the agen
 
 ### What is SkipHow?
 
-Instructions that have Claude Code or Codex act as your CTO, through one skill, `skiphow`, and six optional workflow skills. You keep product decisions and protected actions. The agent owns the technical work through verification. SkipHow does not make a model smarter. If your agent already does all this reliably, SkipHow adds little.
+Instructions that have Claude Code or Codex act as your CTO, through one skill, `skiphow`, and six optional workflow skills, plus `skiphow-everyday` for outcomes outside code. You keep product decisions and protected actions. The agent owns the technical work through verification. SkipHow does not make a model smarter. If your agent already does all this reliably, SkipHow adds little.
 
 ### Does it orchestrate agents?
 

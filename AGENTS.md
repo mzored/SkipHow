@@ -15,7 +15,7 @@ These are contributor rules for developing SkipHow. Runtime behavior lives in `p
 
 ## Product direction
 
-[The owner-outcome contract](docs/outcome-contract.md) is the canonical product objective. The implementation is one accountable CTO kernel, optional workflow skills, and shared internal references. A workflow sets the owner's work pattern and leaves technical supervision with the agent. Preserve autonomous technical judgment, effort proportional to the request, and the least total cost that reliably delivers the outcomes. Evidence may justify native host bindings or a thin adapter.
+[The owner-outcome contract](docs/outcome-contract.md) is the canonical product objective. The implementation is one accountable CTO kernel, optional workflow skills, and shared internal references, plus one standalone skill for everyday outcomes outside a code project. A workflow sets the owner's work pattern and leaves technical supervision with the agent. Preserve autonomous technical judgment, effort proportional to the request, and the least total cost that reliably delivers the outcomes. Evidence may justify native host bindings or a thin adapter.
 
 Keep universal runtime policy in the kernel as outcomes, authority boundaries, and non-negotiable invariants. Everything else is optional guidance, consulted when worth its cost. A module must cover one distinct failure domain, show a reason to consult it without being opened, hold no critical invariant missing from the kernel, duplicate no other module's rule, and repay its permanent discovery and maintenance cost. Modules are not routes, commands, roles, stages, or an owner-operated chain. Leave sequencing, tools, decomposition, and implementation to the agent unless evidence shows its judgment is unreliable. Audit briefs, checklists, transcripts, and one-off preferences are evidence for their question, not standing requirements.
 
@@ -76,7 +76,7 @@ Completion needs one full `python scripts/check.py` result and one clean `git di
 
 When a change affects manifest shape, package layout, installation, or host validation, also run `python scripts/check_hosts.py`. It reports one row per host capability. Report an unavailable host as `UNVERIFIED`. A version value or new runtime prose in an unchanged package structure does not alone require a clean-install smoke.
 
-`scripts/check.py` validates the required CTO skill, sibling workflow links to it, reachable modules and resources, the safety shape of any shipped hook, aligned versions, and portability boundaries such as personal paths and versioned model IDs. When those invariants change, change the check and `docs/decisions.md` together.
+`scripts/check.py` validates the required CTO skill, each sibling skill's link to it, reachable modules and resources, the safety shape of any shipped hook, aligned versions, and portability boundaries such as personal paths and versioned model IDs. When those invariants change, change the check and `docs/decisions.md` together.
 
 Assertions on a package or host contract, a security or release invariant, or the corpus's semantic validity fail the run. An editorial or layout preference is at most a non-blocking lint. Delete any assumption about the current shape unless it becomes a stated contract with a reason. Do not pin a marketing sentence, a method roster or count, a role set, a hook matcher topology, a site presentation detail, or a prose budget without a measured limit.
 

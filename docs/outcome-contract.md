@@ -4,7 +4,7 @@ SkipHow gives a product owner one accountable technical lead inside a supported 
 
 This page is the canonical product objective. The README, the contributor rules, the shipped skills, and the acceptance scenarios implement it. It says what the product owes. Only retained receipts show what a host did.
 
-The owner can pick a recurring workflow without taking over technical supervision. The optional bug, plan, longrun, deploy-ready, fast-fixes, and simplify skills share one [CTO kernel](../plugins/skiphow/skills/skiphow/SKILL.md). Ordinary requests need no workflow, and automatic selection grants no extra authority.
+The owner can pick a recurring workflow without taking over technical supervision. The optional bug, plan, longrun, deploy-ready, fast-fixes, and simplify skills share one [CTO kernel](../plugins/skiphow/skills/skiphow/SKILL.md). Ordinary requests need no workflow, and automatic selection grants no extra authority. Outside a code project, a standalone everyday skill gives the same owner the same split of decisions and work.
 
 ## Required outcomes
 
@@ -27,6 +27,8 @@ Each outcome is a duty the product owes the owner. The linked file is where the 
 **Iteration stays local until the owner asks for delivery.** While the owner keeps sending changes, results stay checked, visible, and recoverable on the machine. Delivery starts when the owner asks, names a destination, or accepts with nothing more to send. Inside an invoked iteration workflow, acceptance alone does not start it. See [fast-fixes](../plugins/skiphow/skills/skiphow-fast-fixes/SKILL.md) and [deploy-ready](../plugins/skiphow/skills/skiphow-deploy-ready/SKILL.md).
 
 **Obligations outlive the session.** Material obligations, accepted decisions, and multi-session progress stay discoverable in the authorized tracker, and tiny same-session work needs no ticket. Without a usable tracker, the obligation goes to an authorized private channel with the blocker. Record text never creates authority. See [tracked work](../plugins/skiphow/skills/skiphow/references/tracked-work.md).
+
+**Everyday outcomes get the same ownership without engineering.** Outside a code project, the owner keeps choices about money, commitments, what goes out in their name, risk, and privacy, and the agent owns the method through a result checked where it lives. Spending, sending, submitting, sharing, and deleting need the owner's explicit grant. The skill reads no other file and hands code work to the kernel. See [everyday](../plugins/skiphow/skills/skiphow-everyday/SKILL.md).
 
 **Status comes from live evidence.** A status request rebuilds each outcome from its destination, workspaces, reviews, checks, and records, and changes nothing. A change request also retires integrated leftovers nothing holds. Completion means the whole outcome, never a merge or a tracker status alone.
 

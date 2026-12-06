@@ -38,7 +38,7 @@ Rule in [kernel, Engineering standard](../plugins/skiphow/skills/skiphow/SKILL.m
 
 ### One kernel holds every invariant, and workflows and playbooks hold method
 
-The `skiphow` kernel governs every request about the current project and fits one host tool view. Six optional workflows link it by relative path: bug, plan, longrun, deploy-ready, fast-fixes, and simplify. Method lives in the playbook whose trigger names the act. The kernel's one point-of-use duty is to read `delegation` and set each delegate's route before dispatch.
+The `skiphow` kernel governs every request about the current project and fits one host tool view. Six optional workflows link it by relative path: bug, plan, longrun, deploy-ready, fast-fixes, and simplify. Outcomes outside a code project follow the standalone everyday skill below. Method lives in the playbook whose trigger names the act. The kernel's one point-of-use duty is to read `delegation` and set each delegate's route before dispatch.
 
 **Why.** Correct behavior must not depend on opening an optional file. A topic list gets a playbook opened less reliably than an obligation phrased against the act. A link is not enforced loading, and a file reaches context whole only when it fits one tool view. Claude Code cuts a failing command's output to about 10,000 characters, and agents read skill files in chained commands that fail. Successful output shows far more, so the failing path binds. The Read tool showed a 36.7 KB file whole. 545 of 569 recorded shell reads of the kernel were unnumbered, so [`check.py`](../scripts/check.py) caps raw characters at 9,900, leaving room for a short error line.
 
@@ -103,6 +103,14 @@ Rule in the [simplify workflow](../plugins/skiphow/skills/skiphow-simplify/SKILL
 Rule in the [plan workflow](../plugins/skiphow/skills/skiphow-plan/SKILL.md).
 
 **Why.** A recorded question is not finished preparation, and a ready task does not authorize a smaller scope. Tasks that defer their own split leave a plan undispatchable, and a review of the specification alone lets them through. The owner selects this workflow for a dispatchable task set, so it sizes the whole accepted scope where ordinary delegation sizes only the next outcome. An access, credential, or human step that only execution needs stays a blocker on its task and does not withhold the launch. The launch restates no grant, because a pasted launch is an owner message.
+
+### Everyday outcomes have a standalone skill
+
+Rule in [skiphow-everyday](../plugins/skiphow/skills/skiphow-everyday/SKILL.md).
+
+**Why.** The owner asked for the same split of decisions and work in daily tasks outside code: purchases, travel, mail, calendar, and paperwork. The kernel cannot carry them. It sits at the one-view limit, and most of its text, on branches, tests, worktrees, and custody, does not fit a booking or a letter, so loading it would spend context on rules that do not apply. Its protected actions are written for projects and do not name sending, booking, or submitting in the owner's name, so the skill states its own list. A skill that reads no other file also works where it is added alone. Its one link to the kernel hands code work over. The activation block keeps its project scope, because new block text would make the helper refuse every installed block as edited, and the description selects the skill.
+
+**Reopens when.** The description misses everyday requests the owner expected it to take, or the skill and the kernel come to contradict each other on a shared boundary, or a host can load the kernel's authority section without the rest.
 
 ### Fast-fixes keeps live work moving, deploy-ready lands it
 
