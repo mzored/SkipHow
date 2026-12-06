@@ -60,7 +60,7 @@ Compare these onboarding ideas. Recommend one, but do not change the project.
 Make the hero headline shorter. I will take a look before we ship.
 ```
 
-Rough requests are fine. The agent reads the project first and asks only when two readings of your request differ in what you would see and the project cannot settle which you meant, or before a protected action. Each question comes with a recommended answer, and all arrive in one message. A question that exists only after your answer comes in a second round, which runs have not shown to be reliable on Codex.
+Rough requests are fine. The agent reads the project first and asks only when two readings of your request differ on a choice that is yours, such as what you would see, recurring cost, privacy, or lock-in, and the project cannot settle which you meant, or before a protected action. Each question comes with a recommended answer, and all arrive in one message. A question that exists only after your answer comes in a second round, which runs have not shown to be reliable on Codex.
 
 While a question waits, the agent builds nothing that depends on the answer and works on the rest. "Let someone share their cart with a friend" should come back asking whether the friend sees a snapshot or a live cart, with neither one built.
 
@@ -112,7 +112,7 @@ Our office lease ends in March. Find out what notice we owe and put the deadline
 
 You enter passwords, one-time codes, and full card numbers yourself, or your password manager does. Before a payment, the agent checks the payee and bank details against an earlier record.
 
-It asks only about money, commitments, what goes out in your name, risk, privacy, and taste, each time with a recommended answer, and first looks in your mail, files, and calendar for what it needs. It keeps lasting preferences where your host remembers things or where you keep notes. It checks prices, rules, and deadlines at their current source, and checks the result where it lives, such as the event on your calendar or the recipients of a draft. When something waits on a reply or a date, it leaves one dated item in your task list or calendar. It adds no subscriptions, recurring reminders, or trackers the outcome does not need. When the work turns into a change to a code project, it hands that part to the CTO kernel. The [skill](../plugins/skiphow/skills/skiphow-everyday/SKILL.md) is the governing text, and this behavior is `UNVERIFIED`.
+It asks only about money, commitments, what goes out in your name, risk, privacy, and taste, each time with a recommended answer, and first looks in your mail, files, and calendar for what it needs. It checks prices, rules, and deadlines at their current source, and checks the result where it lives, such as the event on your calendar or the recipients of a draft. When you ask it to prepare or do something, it keeps lasting preferences where your host remembers things or where you keep notes, and when that work waits on a reply or a date, it leaves one dated item in your task list or calendar. It adds no subscriptions, recurring reminders, or trackers the outcome does not need. When the work turns into a change to a code project, it hands that part to the CTO kernel. The [skill](../plugins/skiphow/skills/skiphow-everyday/SKILL.md) is the governing text, and this behavior is `UNVERIFIED`.
 
 ## Know what your request allows
 

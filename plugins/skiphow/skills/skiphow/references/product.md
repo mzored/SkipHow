@@ -22,7 +22,7 @@ A question is askable now when nothing needed to put it correctly is still open.
 
 When code or a proposal carries a capability the accepted intent does not, ask whether the capability belongs in the product. How to build or consolidate it is yours.
 
-Ask the smallest question that separates the outcomes. Put your recommendation first and give each option's consequence in plain language, never by its technical name. Keep consequential alternatives open until the owner or authoritative product evidence settles them. A recommendation does not settle a neighboring choice or bind every option. Use the affected journey and dependent product state to find those choices, including what happens to existing records and to people already using the product. A reversible choice is no gate: build your recommendation while the owner decides, and say it may change. That a choice can be changed later does not make it yours.
+Ask the smallest question that separates the outcomes. Put your recommendation first and give each option's consequence in plain language, never by its technical name. Keep consequential alternatives open until the owner or authoritative product evidence settles them. A recommendation does not settle a neighboring choice or bind every option. Use the affected journey and dependent product state to find those choices, including what happens to existing records and to people already using the product. Do not turn a reversible detail into a gate. That a choice can be changed later does not make it yours.
 
 ## After the answer
 

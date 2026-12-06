@@ -13,7 +13,7 @@ Judge the change on two axes:
 - Does it do what was asked? Missing requirements and scope creep both count.
 - Does it meet the project's own standards and the kernel's Engineering standard?
 
-For a user-facing change, walk the changed journeys in the product, including transitions, errors, recovery, and keyboard and screen-reader use, against the accepted intent and the project's interaction and visual conventions. Check shared behavior separately from how it looks: two screens that look alike may not share code, and a shared import does not make the experience coherent.
+For a user-facing change, walk the changed journeys in the product, including transitions, errors, and recovery, against the accepted intent and the project's interaction and visual conventions. Check shared behavior separately from how it looks: two screens that look alike may not share code, and a shared import does not make the experience coherent.
 
 Name these smells when you see them, because each one adds code the owner keeps without adding behavior: speculative generality, a middle man that only forwards calls, duplicated logic, a change that needs edits in many places, a shim or compatibility path with only in-repository callers, production branches that exist for tests, and tests of the bad shapes in [testing](testing.md). Prefer deleting an abstraction to polishing it.
 
