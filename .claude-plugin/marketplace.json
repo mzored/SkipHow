@@ -4,7 +4,7 @@
     "name": "mzored",
     "url": "https://github.com/mzored"
   },
-  "description": "Adaptive virtual CTO for founders and product owners using Claude Code or Codex. Describe the product outcome; SkipHow owns the technical lifecycle through verified completion.",
+  "description": "Adaptive virtual CTO for founders and product owners using Claude Code or Codex. Describe the product outcome; SkipHow owns the technical lifecycle through verified completion. An everyday skill applies the same ownership to tasks outside code.",
   "plugins": [
     {
       "name": "skiphow",

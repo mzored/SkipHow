@@ -4,11 +4,11 @@
 
 | Version | Supported |
 | --- | --- |
-| 7.0.x | Yes |
-| 4.0.x through 6.3.x | No. Upgrade to 7.0.x. When coming from 5.x or earlier, review the 7.0 engineering standard and the 6.0 iteration defaults. Existing authorization stays unchanged. |
+| 7.1.x | Yes |
+| 4.0.x through 7.0.x | No. Upgrade to 7.1.x. When coming from 5.x or earlier, review the 7.0 engineering standard and the 6.0 iteration defaults. Existing authorization stays unchanged. |
 | 3.0.x and earlier | No |
 
-Security review covers the packaged owner skill, its linked playbooks, host manifests, marketplace metadata, release checks, and documented authority boundaries. Codex, Claude Code, GitHub, Git, operating systems, and third-party services keep their own security policies.
+Security review covers the packaged skills, their linked playbooks, host manifests, marketplace metadata, release checks, and documented authority boundaries. Codex, Claude Code, GitHub, Git, operating systems, and third-party services keep their own security policies.
 
 A request that changes the project also repairs the engineering problems the run finds, within the grants that request already carries. It adds no grant. Read-only requests, protected actions, owner decisions, audience boundaries, and a trusted project's own narrower procedure keep their limits. [The kernel](plugins/skiphow/skills/skiphow/SKILL.md) is the governing text.
 

@@ -9,7 +9,7 @@ Make the owner's project smaller and cheaper to change without losing behavior a
 
 ## What the request grants
 
-An owner's request to simplify, clean up, or shrink the project is a change and delivery request. Carry the cuts through the project's established non-production workflow without asking again. A question about what could be cut stays read-only and returns what you would remove and what it would save. Protected actions, including material deletion of data and history others share, still need the kernel's grant. Deleting code, tests, tooling, and documents through reviewed commits is ordinary engineering.
+An owner's request to simplify, clean up, or shrink the project is a change and delivery request. A question about what could be cut stays read-only and returns what you would remove and what it would save. Deleting code, tests, tooling, and documents through reviewed commits is ordinary engineering.
 
 ## Measure first
 
@@ -40,11 +40,11 @@ Guards for money, security, customer data, and the release path stay, as [testin
 
 Decide what goes yourself. Ask the owner only about a cut that would change visible behavior, a support promise, or compatibility for a real outside consumer, because those are product decisions.
 
-Deliver the cuts in reviewable units, each one kind of removal with its tests, docs, flags, and CI jobs going with it, through [integration](../skiphow/references/integration.md). Each unit keeps behavior unchanged and the project's required checks passing. When a removal breaks a test but not behavior, the test goes too. Review each unit at the depth [review](../skiphow/references/review.md) sets for its consequence; most deletions need no independent reviewer. Use [technical design](../skiphow/references/technical-design.md#reuse-before-custom-code) when replacing custom tooling with the runner's or CI provider's own features.
+Deliver the cuts in reviewable units, each one kind of removal with its tests, docs, flags, and CI jobs going with it, through [integration](../skiphow/references/integration.md). Each unit keeps behavior unchanged and the project's required checks passing. Review each unit at the depth [review](../skiphow/references/review.md) sets for its consequence; most deletions need no independent reviewer. Use [technical design](../skiphow/references/technical-design.md#reuse-before-custom-code) when replacing custom tooling with the runner's or CI provider's own features.
 
 ## The rules that made the waste
 
-Revise project instructions, limits, and tooling that earlier sessions chose when they generated what you removed or force needless work, such as a rule that every fix gets a test or that each run writes a report. A rule is the owner's only where their own words set it, in their messages, issues, or history; commits under the owner's account and their pick among technical options an agent offered do not make it theirs. Keep what the owner's words ask for, such as small modules, and revise the mechanism an agent chose for it, such as a line limit with a baseline to maintain. Rules the owner set stay; propose the change to the owner with what the rule has cost.
+Revise project instructions, limits, and tooling that earlier sessions chose when they generated what you removed or force needless work, such as a rule that every fix gets a test or that each run writes a report. Commits under the owner's account do not make a rule theirs. Keep what the owner's words ask for, such as small modules, and revise the mechanism an agent chose for it, such as a line limit with a baseline to maintain. Rules the owner set stay; propose the change to the owner with what the rule has cost.
 
 ## Measure again and report
 

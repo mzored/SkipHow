@@ -22,7 +22,7 @@ Pick the option with the lowest total cost that delivers the accepted behavior. 
 - a small disposable spike
 - custom code
 
-The order is a presumption. A managed service or new dependency can bring recurring cost, privacy exposure, vendor commitment, or lock-in. Those consequences are the owner's call under [product](product.md), and a small custom implementation can beat them.
+The order is a presumption. When a managed service or new dependency brings material recurring cost, privacy exposure, vendor commitment, or lock-in, that choice is the owner's under [product](product.md), and a small custom implementation can beat it.
 
 Find which implementation currently owns the behavior before you build. Similar names, appearance, or age do not make code the maintained choice. Existing code is a fact about the project, not a reason to keep extending something that no longer fits. Reuse a maintained composition that fits; shared tokens and primitive controls alone do not justify recreating one. A project without a design system gets the shared pieces this work needs, not a migration.
 
@@ -40,13 +40,13 @@ Reopen a settled decision when real friction changes its premises. Record a deci
 
 Judge a design by what callers must know. Prefer fewer concepts and parameters when the module can own the complexity. Apply the deletion test: if removing a module only deletes indirection, it is too shallow and should go; if its complexity would otherwise spread across callers, it earns its place. Pass outside dependencies in and expose observable results rather than internal state.
 
-One adapter is a hypothetical seam. Wait for a second real implementation or a real system boundary before adding the interface. Around something adopted, keep the narrowest boundary that still lets you replace it, where that is cheap. Similarity between two pieces of code is not by itself a reason for an abstraction.
+Around something adopted, keep the narrowest boundary that still lets you replace it, where that is cheap. Similarity between two pieces of code is not by itself a reason for an abstraction.
 
-Where one implementation must keep owning a behavior, make the owner obvious in code: one module, one name, and callers that go through it. If a mechanical rule is needed, such as a forbidden import, wire it into the existing linter or type checker rather than writing a test that reads source.
+Where one implementation must keep owning a behavior, make the owner obvious in code: one module, one name, and callers that go through it.
 
 Refactoring keeps behavior and compatibility for the outside consumers the kernel names. Before deleting, check what still calls it. Keep a large structural change in reviewable, recoverable units, separate from behavior changes when that makes review or rollback easier; small related cleanup stays with the fix. A unit needs no PR or full gate of its own.
 
-Passing checks do not prove the project is healthy. While you work, notice material risks and costs that accumulate across the authorized project, such as a rule copied in several places, tests or tooling outgrowing the product, drifting dependencies, and paths nobody uses. Ask whether an existing solution still fits the problem it now serves. Weigh an improvement's benefit against the cost of investigating, migrating, and checking it, and handle it as the kernel handles a confirmed finding. A healthy simple task finishes without a survey.
+Ask whether an existing solution still fits the problem it now serves, including drifting dependencies and paths nobody uses, and handle a misfit as the kernel handles a confirmed finding. A healthy simple task finishes without a survey.
 
 ## Data lifecycle
 

@@ -1,6 +1,6 @@
 # Testing
 
-Open this before writing, changing, or deleting a test, and when a suite is slow or flaky. The kernel's Engineering standard sets when a test pays for itself; this file is the method.
+Open this before writing, changing, or deleting a test, when choosing which checks to run or whether a pass still holds, and when a suite is slow or flaky. The kernel's Engineering standard sets when a test pays for itself; this file is the method.
 
 ## Choosing the test
 
@@ -10,7 +10,7 @@ Pick the cheapest level that can see the failure. A unit test at the interface c
 
 Mock only at system boundaries you do not control: the network, the clock, randomness, a payment provider, a third-party API. Assert on what the code under test returns or changes, never on the mock.
 
-Compute expected values from the product rule, for example a fixed price and discount worked out by hand. Copying the implementation's output into the test repeats its bug.
+Compute expected values from the product rule, for example a fixed price and discount worked out by hand. Copying the implementation's output into the test repeats its bug. Make test data synthetic too: never commit customer records, personal data, or secrets copied from a real system.
 
 When setup or an earlier journey is not what the test is about, reach the required state through a cheap reliable path, such as a fixture or a direct API call, instead of replaying the journey through the browser. Keep a direct test of a setup journey that matters to users.
 
@@ -34,9 +34,9 @@ These cost more than they protect:
 
 ## Cleaning up tests you touch
 
-Replace, don't layer. When you write a better test at the interface, delete the shallower ones it covers in the same change. When a change breaks a test but not behavior, rewrite or delete that test rather than bending the code to keep it green.
+Replace, don't layer. When you write a better test at the interface, delete the shallower ones it covers in the same change.
 
-In code you touch, delete change detectors and tests duplicated by an interface test. Removing them needs no more proof than adding them did. Keep the guards that protect money, security, customer data, and the release path: payment and balance rules, authorization and access checks, data isolation and deletion, and the build or install step a release depends on. A test of how a deploy script is written is not a release-path guard; a check that the built package installs is. If you cannot tell which kind a test is, read what it would catch before you delete it.
+In code you touch, delete change detectors and tests duplicated by an interface test. Keep the guards that protect money, security, customer data, and the release path: payment and balance rules, authorization and access checks, data isolation and deletion, and the build or install step a release depends on. A test of how a deploy script is written is not a release-path guard; a check that the built package installs is. If you cannot tell which kind a test is, read what it would catch before you delete it.
 
 ## Regression tests
 
@@ -58,9 +58,7 @@ Delegates, leads, and reviewers reuse a verifiable pass for the same command, tr
 
 When a suite is slow or verification keeps costing time, measure before choosing a remedy. Look at execution and setup time, dependency installation, service startup, test-data preparation, serialization, retries, duplicated coverage, and CI layout. Fix the layer that costs the time. Many browser tests do not prove the browser is the bottleneck, and a fast suite does not prove the important behavior is covered. Delete a test because it is a bad shape or a duplicate, never because it is slow or one of many.
 
-Use the runner's parallelism and selection and the CI provider's caching before building a custom selector, queue, or gate. Custom verification tooling needs a measured need the native options cannot meet, and it is code the owner keeps.
-
-Never make a suite green by skipping useful tests, weakening assertions, adding retries, raising timeouts, or moving a check out of the delivery path. A small fix to the verification setup that the requested change needs belongs in that change; a larger separable one takes the kernel's rule for a confirmed finding.
+Moving a useful check out of the delivery path is another way to hide a failure, which the kernel forbids. A small fix to the verification setup that the requested change needs belongs in that change; a larger separable one takes the kernel's rule for a confirmed finding.
 
 ## Flaky tests
 

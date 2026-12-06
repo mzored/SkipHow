@@ -1,6 +1,6 @@
 # Contributing
 
-SkipHow ships one plugin for Codex and Claude Code: one accountable CTO kernel, optional workflow skills, and shared Markdown references. Keep each change small enough to review and large enough to solve one complete problem.
+SkipHow ships one plugin for Codex and Claude Code: one accountable CTO kernel, optional workflow skills, a standalone everyday skill, and shared Markdown references. Keep each change small enough to review and large enough to solve one complete problem.
 
 [AGENTS.md](../AGENTS.md) holds the contributor rules, and this page adds the commands, the package conventions, and the release mechanics. The package tells the agent to keep the owner's system small, in the kernel's [Engineering standard](../plugins/skiphow/skills/skiphow/SKILL.md#engineering-standard). Hold this repository to the same standard.
 
@@ -28,7 +28,7 @@ python scripts/check.py --pytest tests/test_contract.py -q
 
 ## Change the package
 
-- Universal authority, autonomy, preservation, engineering-standard, and completion invariants live in the kernel at `plugins/skiphow/skills/skiphow/SKILL.md`. A missed playbook must not change the grant or the definition of done.
+- Universal authority, autonomy, preservation, engineering-standard, and completion invariants live in the kernel at `plugins/skiphow/skills/skiphow/SKILL.md`. A missed playbook must not change the grant or the definition of done. The standalone everyday skill states its own for work outside a code project.
 - A workflow is a sibling skill with a distinct requested work pattern and stopping condition. It links the kernel by relative path and reuses the kernel's references instead of copying policy.
 - Reusable method goes in a Markdown reference under the owner skill, reachable from `SKILL.md`. Open each one with a scope line that repeats the trigger `SKILL.md` carries for it.
 - Both manifests point at the same `skills/` directory. Claude Code uses the manifest version as its update key, which is why `VERSION` moves whenever `plugins/skiphow/` changes.

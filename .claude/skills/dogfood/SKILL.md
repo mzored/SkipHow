@@ -64,31 +64,14 @@ Count honestly and in whole sessions, and pool only sessions where the same text
 one session are one observation. A finding the run noticed and silently dropped leaves no trace, so anything
 that looks like conformance is an upper bound.
 
-## Reproduce before naming a cause
+## Name a cause only from the text
 
-A pattern across installed sessions is an observation, not a cause. Before saying which sentence produced it,
-run the failing case with everything held fixed but the package, and run it on the unchanged package too. It
-may not reproduce: a field failure seen in eighteen long sessions loaded fine in every isolated run of the same
-package, which located the cause somewhere in what those sessions carry and not in the wording that was about
-to be changed. That is a result worth having and it is cheaper than shipping the wrong fix.
-
-Two mechanics that are easy to get wrong and quietly invalidate the run:
-
-- **Prove the candidate is the package under test, from the transcript.** Do not take the model's own
-  inventory of what it loaded: asked, it went and read the disk and named the installed plugin path, which
-  says nothing about what was in its context. The base directory the skill itself reports is the evidence,
-  and it must point at the candidate rather than the host's plugin cache.
-- **Isolate the other host before asking it to review.** Pointing only its own home at a scratch directory is
-  not enough; it also reads a host-agnostic user skill directory, so it will load the maintainer's personal
-  skills and the installed package it is supposed to be judging. Point the operating system home there as
-  well, and check the session header before trusting the output. Never copy credential files into that scratch
-  home. Authenticate it by the first option the host supports: a dedicated test identity; a narrowly scoped,
-  short-lived token; an authenticated session the host establishes without duplicating persistent credential
-  files; a controlled mount or reference to the one minimum credential. Where the host offers none of these,
-  say so and have a person authenticate the isolated run by hand rather than automating a copy.
-
-A cross-host review round converges when it is told what earlier rounds settled and what was refused, and told
-not to raise those again. Without that it re-proposes them, and the rounds do not end.
+A pattern across installed sessions is an observation, not a cause. Proving which sentence produced it takes
+isolated paid runs, and the owner runs no paid model sessions for this repository: start none and propose none.
+Name a cause when the text itself shows it, as missing, ambiguous, contradictory, or unreachable wording.
+Otherwise the cause stays `UNVERIFIED`. A field failure seen in eighteen long sessions once loaded fine in every
+isolated run of the same package, which located the cause in what those sessions carried and not in the
+wording that was about to be changed. Weigh a proposed fix against that possibility.
 
 ## Design the fix
 
@@ -130,21 +113,15 @@ in something the kernel reserves for them.
 One session can prove wording is broken. It cannot prove that agents in general need a new procedure. Resist
 adding steps, gates, or ceremony on that basis, here or in the package.
 
-## Review it on the other host
+## Review it
 
-A change to the shipped instructions gets a review from Codex before it is finished. The mechanics are
-settled; do not re-derive them each time.
-
-    codex exec --sandbox read-only -c model_reasoning_effort=high "$(cat prompt.md)" </dev/null > out.log 2>&1
-
-Use closed stdin for noninteractive execution. The command uses the host's configured model; choose a
-supported override only when the review warrants it. Use the active environment's supervision tools to
-bound the run, and read the final verdict separately from startup metadata and tool output. Apply the
-review isolation described above before trusting the result.
+A change to the shipped instructions gets one independent review before it is finished, from a reviewer
+inside the working session, never a separate Codex or Claude Code run.
 
 Give it the branch and let it read the files itself rather than pasting a diff. Put the qualifying and
-disqualifying bars from `AGENTS.md` in the prompt, because without them it returns rephrasings. Ask for
-where, which category, and what breaks.
+disqualifying bars from `AGENTS.md` in the brief, because without them it returns rephrasings. Ask for
+where, which category, and what breaks. A later round converges only when it is told what earlier rounds
+settled and what was refused, and told not to raise those again.
 
 Confirm every finding against the file yourself before acting, and check the history rather than the current
 tree: `git log -S "<the sentence>"` tells you which release a sentence entered, which is how you find out

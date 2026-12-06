@@ -79,6 +79,10 @@ Ordinary requests need no mode. Six optional workflows share the same CTO kernel
 
 The [workflow guide](docs/guide.md#recurring-workflows) has an example request for each.
 
+## Everyday outcomes
+
+`skiphow-everyday` brings the same split to work outside code: research that ends in a choice, purchases, travel, documents, mail, calendar, tasks, and paperwork. You keep decisions about money, commitments, what goes out in your name, risk, and privacy. The agent owns the method and checks the result where it lives. Paying, booking, sending, submitting, sharing, and deleting wait for your explicit yes or a standing permission you gave, such as a spending limit. The skill stands alone, so it works without the CTO kernel, and hands any code work to it. The [owner guide](docs/guide.md#everyday-outcomes) has examples.
+
 ## Authority and evidence
 
 Answering, research, diagnosis, review, and ordinary planning are read-only. A change request permits editing and verification within its scope, and carries routine delivery through the project's established non-production workflow. Production, public releases, credentials, access, material deletion, and wider disclosure need explicit owner authorization. The [owner guide](docs/guide.md#know-what-your-request-allows) explains the boundaries.

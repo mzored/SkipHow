@@ -9,16 +9,14 @@ Fix the reported defect at its cause, together with every other path the same ca
 
 ## Diagnose first
 
-Make no fix until the cause is shown. Use [diagnosis](../skiphow/references/diagnosis.md) to reproduce the original failure signal with the fastest loop you can build and to test the proposed cause against it. A diagnosis-only request ends here with the cause, how you showed it, and the fix you would make.
+Make no fix until [diagnosis](../skiphow/references/diagnosis.md) shows the cause. If users are being hurt now, contain the harm first with a reversible step such as a revert, under the kernel's grants, and keep the evidence. A diagnosis-only request ends here with the cause, how you showed it, and the fix you would make.
 
 ## Fix the cause
 
 Name the rule that failed. Find the other paths that rely on it, and the other places the owner would see the same symptom, because one symptom can have a second cause. Fix the layer that owns the rule once, with no guard, check, or special case per place. A general fix needs no repository-wide refactor, and a separate problem found on the way is a finding under the kernel's Engineering standard.
 
-Open [technical design](../skiphow/references/technical-design.md) when the fix depends on outside facts, adds a dependency or abstraction, or could reuse something the project already has.
-
 ## Prove it
 
-Show that the original failure is gone on the real failing path and that the fix holds on the sibling paths, not only for the reported inputs. A regression test follows [testing](../skiphow/references/testing.md#regression-tests). Then review the change and complete the authorized delivery. If you cannot establish the cause or reach the real failing path, say so instead of calling a theory verified.
+Show that the original failure is gone on the real failing path and that the fix holds on the sibling paths, not only for the reported inputs. Then review the change and complete the authorized delivery. If you cannot establish the cause or reach the real failing path, say so instead of calling a theory verified.
 
 Report the cause, the reach of the fix, how you checked the original and sibling cases, and the delivered state or the remaining blocker.

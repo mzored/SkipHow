@@ -18,7 +18,7 @@ Take the destination from the owner's request and any standing grant that applie
 
 Choose delivery units from the accepted results by dependency, rollback needs, and project procedure. A delivery grant settles what may travel, not how often, so batch work already held where review and procedure allow instead of publishing each finished assignment. Keep an independent finished result moving when unrelated work is blocked.
 
-While the owner is iterating, nothing travels. Within implementation or iteration, combine accepted results locally when checking them together helps; a lead's intermediate branch is working state, not the destination, unless the request makes it one. Local combination grants no shared delivery and no right to publish an experiment. Wait when nothing can advance safely or the owner asks you to. When a change could be read as either iteration or delivery, show it and say what delivery would add.
+While the owner is iterating, nothing travels. Within implementation or iteration, combine accepted results locally when checking them together helps; a lead's intermediate branch is working state, not the destination, unless the request makes it one. Local combination grants no shared delivery and no right to publish an experiment. When a change could be read as either iteration or delivery, show it and say what delivery would add.
 
 Before using the path, look at what it does downstream now. CI or branch rules may have changed, and a merge or tag may now publish a release or deploy production. Know which action changes production and what rollback means for this product. Apply the kernel's protected-action rule to those effects. When the grant does not cover them, finish the authorized preparation and checks, then report the exact remaining action and the grant it needs.
 
@@ -26,7 +26,7 @@ Where the request or the project puts this work in a tracker, [tracked work](tra
 
 ## Verifying the integrated state
 
-Check the integrated candidate, including revision-bound CI, and reuse a pass only as [testing](testing.md#reusing-a-verification-record) allows. A stage name such as integration or release requires no repeat. Promote one immutable candidate through later stages, and add an environment-specific check only for a property earlier checks could not show.
+Check the integrated candidate, including revision-bound CI, and reuse a pass only as [testing](testing.md#reusing-a-verification-record) allows. Promote one immutable candidate through later stages, and add an environment-specific check only for a property earlier checks could not show.
 
 Inspect the destination separately, because passing checks do not show that delivery happened. A rehearsal, a package validator, or a preview is not proof that users received the change.
 
@@ -34,7 +34,7 @@ If the merged result fails, keep its evidence and any unrelated work first, then
 
 ## Keeping the project releasable
 
-Local setup, CI, release paths, and recovery procedures are engineering assets. Repair one when it blocks or repeatedly taxes the requested result, and build no process infrastructure for maturity's sake. Use the CI provider's native features, such as caching, matrices, path filters, and required checks, before writing custom scripts.
+Local setup, CI, release paths, and recovery procedures are engineering assets. Repair one when it blocks or repeatedly taxes the requested result, and build no process infrastructure for maturity's sake.
 
 Answer local questions with the shortest feedback loop that still represents the behavior, and run the slow comprehensive check near integration. For slow or flaky suites, see [testing](testing.md).
 
@@ -54,7 +54,7 @@ Follow this order. Removing before arrival is established is how work is lost.
 
 1. Establish that the change arrived where the project calls it integrated. A squash or rebase merge leaves no shared commit, so look for the change itself, not the original commits.
 2. Confirm nothing still holds it. An open review means the work is not integrated, and its branch and checkout are still in use.
-3. Under a change request, remove what this run created and what earlier sessions left once it is integrated and nothing holds it, including scratch plans and reports. The host cleans up workspaces it owns. A worktree with uncommitted changes stays.
+3. Under a change request, remove what this run created and what earlier sessions left once it is integrated and nothing holds it, including scratch plans and reports. A host may keep a workspace it made once it holds commits; remove that one like your own. A worktree with uncommitted changes stays.
 
 Settle each finished session's leftover and say how. A refusal to remove a branch or checkout is a question to answer, never an obstacle to force. Read what it is about: commits whose change arrived nowhere, uncommitted files, a lock, or a checkout in use. One that only reflects a merge that rewrote the work tells you nothing new once arrival is established, and removal may proceed. One that reflects work that exists only there is your decision. Where the current product shows the attempt superseded or abandoned, retire it and report the commit it held and how to recover it. Otherwise finish and integrate it under the kernel's rule for findings, or defer it with the reason, and say which. Uncommitted files, history others share, and anything unrecoverable keep the grant the kernel requires for material deletion.
 

@@ -60,7 +60,7 @@ Compare these onboarding ideas. Recommend one, but do not change the project.
 Make the hero headline shorter. I will take a look before we ship.
 ```
 
-Rough requests are fine. The agent reads the project first and asks only when two readings of your request differ in what you would see and the project cannot settle which you meant, or before a protected action. Each question comes with a recommended answer, and all arrive in one message. A question that exists only after your answer comes in a second round, which runs have not shown to be reliable on Codex.
+Rough requests are fine. The agent reads the project first and asks only when two readings of your request differ on a choice that is yours, such as what you would see, recurring cost, privacy, or lock-in, and the project cannot settle which you meant, or before a protected action. Each question comes with a recommended answer, and all arrive in one message. A question that exists only after your answer comes in a second round, which runs have not shown to be reliable on Codex.
 
 While a question waits, the agent builds nothing that depends on the answer and works on the rest. "Let someone share their cart with a friend" should come back asking whether the friend sees a snapshot or a live cart, with neither one built.
 
@@ -91,6 +91,28 @@ In `skiphow-fast-fixes` you can add, revise, or cancel fixes while it works, and
 `skiphow-simplify` runs only when you ask to simplify, clean up, or shrink the project. It measures first and decides the cuts itself, asking only about a cut that would change visible behavior, a support promise, or compatibility for an outside consumer that exists now. Asking what could be cut changes nothing. A bare `clean` after an iteration starts delivery.
 
 Whether the agent picks a workflow itself is `UNVERIFIED`.
+
+## Everyday outcomes
+
+Not every outcome is a code change. `skiphow-everyday` handles the rest the same way: you say what should be true, and the agent owns how it gets done. Call it by name, `$skiphow-everyday` in Codex or `/skiphow:skiphow-everyday` in Claude Code, or let the host pick it from its description. The activation block covers project requests only and does not route everyday ones. The skill reads no other file, so it also works where it is added on its own.
+
+```text
+Find travel insurance for two months in Thailand under $150 and show me the best two.
+
+Turn this week's unanswered email into drafts. I will send them myself.
+
+Our office lease ends in March. Find out what notice we owe and put the deadline on my calendar.
+```
+
+| Request | What the agent may do |
+| --- | --- |
+| Ask, compare, check, recommend, or plan | Read what the task needs and report |
+| Prepare, organize, or do | Write drafts, notes, files in your folders, holds on your own calendar, and items in your own task list |
+| Pay, book, subscribe, send, reply, invite, submit, sign, cancel, share, delete, or change account settings | Act within a standing permission you gave, such as a spending limit, and report it. Otherwise prepare it to the last step, show what it will do, and wait for your explicit yes to that action |
+
+You enter passwords, one-time codes, and full card numbers yourself, or your password manager does. Before a payment, the agent checks the payee and bank details against an earlier record.
+
+It asks only about money, commitments, what goes out in your name, risk, privacy, and taste, each time with a recommended answer, and first looks in your mail, files, and calendar for what it needs. It checks prices, rules, and deadlines at their current source, and checks the result where it lives, such as the event on your calendar or the recipients of a draft. When you ask it to prepare or do something, it keeps lasting preferences where your host remembers things or where you keep notes, and when that work waits on a reply or a date, it leaves one dated item in your task list or calendar. It adds no subscriptions, recurring reminders, or trackers the outcome does not need. When the work turns into a change to a code project, it hands that part to the CTO kernel. The [skill](../plugins/skiphow/skills/skiphow-everyday/SKILL.md) is the governing text, and this behavior is `UNVERIFIED`.
 
 ## Know what your request allows
 
@@ -124,7 +146,7 @@ Every branch, worktree, and uncommitted change in the project counts as the agen
 
 ### What is SkipHow?
 
-Instructions that have Claude Code or Codex act as your CTO, through one skill, `skiphow`, and six optional workflow skills. You keep product decisions and protected actions. The agent owns the technical work through verification. SkipHow does not make a model smarter. If your agent already does all this reliably, SkipHow adds little.
+Instructions that have Claude Code or Codex act as your CTO, through one skill, `skiphow`, and six optional workflow skills, plus `skiphow-everyday` for outcomes outside code. You keep product decisions and protected actions. The agent owns the technical work through verification. SkipHow does not make a model smarter. If your agent already does all this reliably, SkipHow adds little.
 
 ### Does it orchestrate agents?
 

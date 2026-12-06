@@ -26,9 +26,7 @@ A finding qualifies when it names one of these:
 - A contradiction with the request or an accepted product rule.
 - A simpler design that removes code or a concept, with what it replaces.
 
-A request for a test, a guard, or a rewording qualifies only when it names what breaks, and a new test must also meet the kernel's bar. A preference is not a finding.
-
-Make one pass. Report each finding with location, scenario, and impact, most consequential first, and list the important areas you did not check, even when you found nothing. Read-only review reports and edits nothing. Urgency grants no repair authority.
+Make one pass. Report each finding with location, scenario, and impact, most consequential first, and list the important areas you did not check, even when you found nothing. Urgency grants no repair authority.
 
 Keep security, privacy, customer-data, and credential findings minimal and inside their authorized audience. Describe the exposure without reproducing the secret or the data, and do not put them in a public issue, PR comment, or log unless the owner granted that disclosure.
 
@@ -38,11 +36,11 @@ When you dispatch a reviewer, write the brief as [delegation](delegation.md#the-
 
 Treat each finding as a claim. Read the code it points at and confirm the break yourself. Before building something a reviewer says is needed, grep for the callers or the case it would serve; if nothing uses it, say so. Push back with the reason when a finding is wrong, and do not perform agreement with one you have not confirmed.
 
-Fix confirmed qualifying findings in this run, as the kernel says. Preferences and findings that do not qualify enter no fix loop. Note them or drop them. A confirmed break qualifies however small it is. When a confirmed finding points at a repeated failure, fix the shared cause.
+Fix confirmed qualifying findings in this run, as the kernel says. Preferences and findings that do not qualify enter no fix loop. Note them or drop them. A confirmed break qualifies however small it is.
 
 Where the work is delegated, keep the same implementer and reviewer through corrections when the host supports it. A replacement gets the findings, what you did with each, the candidate it is reviewing, and the checks that already passed. The lead corrects plans.
 
-After fixes, re-review only the fix diff and what it can affect. Give the reviewer the prior candidate, the changes, and your disposition of each finding, and reuse checks that still apply. Stop after a round that returns nothing that qualifies. Another broad review needs a high-consequence disagreement or contradictory results, not a hope that it finds more. Repeated rounds on an ordinary change are a defect in the review. A review that did not finish does not make the change reviewed.
+Re-review a fix only where a mistake in it would be costly to find or undo, and then only its diff and what it can affect. Give the reviewer the prior candidate, the changes, and your disposition of each finding, and reuse checks that still apply. Stop after a round that returns nothing that qualifies. Another broad review needs a high-consequence disagreement or contradictory results, not a hope that it finds more. Repeated rounds on an ordinary change are a defect in the review. A review that did not finish does not make the change reviewed.
 
 ## Security, reliability, and operations
 
@@ -54,4 +52,4 @@ Look at the boundaries the change crosses, in proportion to risk, not as ceremon
 - Reliability when the change adds a dependency, a timeout, or concurrency: what happens when the other side is slow or down.
 - Readiness when the system must be run after delivery: whether a failure would be visible and who would see it.
 
-Report each claim with what actually proved it. A static check proves only the property it inspects. A schema validator proves shape, not behavior. A dry run proves the simulated path, not publication or deployment. A preview proves nothing about what users received.
+Report each claim with what actually proved it. A static check proves only the property it inspects. A schema validator proves shape, not behavior.
