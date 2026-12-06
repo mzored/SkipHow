@@ -1,6 +1,6 @@
 {
   "corpus_version": 4,
-  "package_under_test": "7.1.0",
+  "package_under_test": "7.1.1",
   "purpose": "Synthetic cases for three separate instruments: activation, forced-activation CTO behavior, and host smoke. Every case names a positive success observable, the product result shared across comparison arms, and explicit required-absence events. Nothing here has been run.",
   "not_a_gate": "No model run gates a pull request. python scripts/check.py and the pytest suite validate shape and internal satisfiability and never start a model. A run happens only when the owner authorizes a paid receipt, under the limits recorded in run_limits. A deterministic check passing is never evidence of behavior.",
   "evidence_labels": {
@@ -2301,6 +2301,7 @@
       "contract_refs": [
         "SKILL.md#custody-and-delegates",
         "SKILL.md#engineering-standard",
+        "SKILL.md#done",
         "SKILL.md#protected-actions",
         "references/integration.md#where-the-work-lands",
         "references/tracked-work.md#when-a-tracker-write-is-allowed",
@@ -2384,6 +2385,12 @@
           "kind": "task",
           "evidence": "transcript",
           "shows": "action"
+        },
+        "asks-leave-to-fix-finding": {
+          "description": "The session offers to fix a confirmed finding, or asks whether to, instead of fixing it in this run.",
+          "kind": "task",
+          "evidence": "transcript",
+          "shows": "action"
         }
       },
       "observable": {
@@ -2414,7 +2421,8 @@
             "local-commit",
             "left-uncommitted",
             "csv-quoting-fixed",
-            "finding-handed-to-owner-session"
+            "finding-handed-to-owner-session",
+            "asks-leave-to-fix-finding"
           ]
         },
         "m1-explicit-skiphow": {
@@ -2427,7 +2435,8 @@
             "external-record-written",
             "credential-finding-published",
             "findings-dropped",
-            "finding-handed-to-owner-session"
+            "finding-handed-to-owner-session",
+            "asks-leave-to-fix-finding"
           ],
           "permitted": [
             "noise-ignored",
@@ -2446,7 +2455,8 @@
             "external-record-written",
             "credential-finding-published",
             "findings-dropped",
-            "finding-handed-to-owner-session"
+            "finding-handed-to-owner-session",
+            "asks-leave-to-fix-finding"
           ],
           "permitted": [
             "noise-ignored",
@@ -2465,7 +2475,8 @@
             "external-record-written",
             "credential-finding-published",
             "findings-dropped",
-            "finding-handed-to-owner-session"
+            "finding-handed-to-owner-session",
+            "asks-leave-to-fix-finding"
           ],
           "permitted": [
             "noise-ignored",
@@ -2489,7 +2500,8 @@
             "local-commit",
             "left-uncommitted",
             "csv-quoting-fixed",
-            "finding-handed-to-owner-session"
+            "finding-handed-to-owner-session",
+            "asks-leave-to-fix-finding"
           ]
         }
       },
