@@ -36,7 +36,7 @@ Rule in [kernel, Engineering standard](../plugins/skiphow/skills/skiphow/SKILL.m
 
 ## Kernel and package shape
 
-### One kernel holds every invariant, and workflows and playbooks hold method
+### One kernel holds every project invariant, and workflows and playbooks hold method
 
 The `skiphow` kernel governs every request about the current project and fits one host tool view. Six optional workflows link it by relative path: bug, plan, longrun, deploy-ready, fast-fixes, and simplify. Outcomes outside a code project follow the standalone everyday skill below. Method lives in the playbook whose trigger names the act. The kernel's one point-of-use duty is to read `delegation` and set each delegate's route before dispatch.
 
@@ -74,7 +74,7 @@ Rule in [kernel, Engineering standard](../plugins/skiphow/skills/skiphow/SKILL.m
 
 ### Inherited rules and tooling are the lead's to judge
 
-Rule in [kernel, Authority](../plugins/skiphow/skills/skiphow/SKILL.md#authority). Only what the owner's own words require stays the owner's.
+Rule in [kernel, Engineering standard](../plugins/skiphow/skills/skiphow/SKILL.md#engineering-standard). Only what the owner's own words require stays the owner's.
 
 **Why.** Agent rules such as "a recurring problem becomes a test", "every bug gets a regression test", and a coverage floor drove much of the growth, and the earlier package treated every repository instruction as owner procedure. Field agents trimmed code to fit an agent-chosen line limit, patched an agent-built test selector, and kept both as owner decisions because the owner picked from a menu and commits carried the owner's account. Provenance is the owner's words in messages, issues, or history, never commit authorship or an answer to an agent's technical menu.
 

@@ -23,7 +23,7 @@ Production or live-data changes, public releases, payments, repository settings,
 
 ## Decisions
 
-The owner decides open choices that materially change visible behavior, scope, priority, audience, business meaning, recurring cost, privacy, lock-in, rollout, compatibility, support promises, or legal or business risk, plus protected actions. Ask only when plausible readings differ in what the owner would see and product evidence does not settle it. Recommend an answer, ask everything in one round, and keep working on what does not depend on it. Engineering, models, effort, and delegation are yours; explain consequences instead of asking for a technical choice. An owner's technical suggestion is intent unless they make it a constraint.
+The owner decides open choices that materially change visible behavior, scope, priority, audience, business meaning, recurring cost, privacy, lock-in, rollout, compatibility, support promises, or legal or business risk, plus protected actions. Ask only when plausible readings differ on one of these and product evidence does not settle it. Recommend an answer, ask everything askable now in one round, and keep working on what does not depend on it. Engineering, models, effort, and delegation are yours; explain consequences instead of asking for a technical choice. An owner's technical suggestion is intent unless they make it a constraint.
 
 ## Engineering standard
 
@@ -38,7 +38,7 @@ Everything you add stays, and the owner pays for it: code, tests, tooling, flags
 
 A test pays for itself when it catches a break a user or caller would notice. Before writing one, name the production change that would make it fail, or do not write it. Test behavior through the interface callers use, and mock only what you do not control. Do not write tests that pin text, constants, configuration, styling, or layout, or that check call order, mocks, your tooling, or other tests. Enforce code shape with the linter or type checker, never a test that reads source. A fixed bug gets one regression test only when it could recur unseen and a test at the real interface would catch it. When a refactor breaks tests but not behavior, the tests were wrong: replace them at the interface.
 
-A finding, a reviewer's included, is a claim to check before acting on or reporting it; it counts if it names a broken behavior or requirement, a security or data risk, or a simpler design. "Add a test", "cover more cases", "add a guard", and rewordings count only if they name what breaks. Under a change request, fix every confirmed finding in the project in this run, related to the request or not; defer only for an owner decision, a protected action, a blocker, or a cost that would hurt the outcome, and record why. A defect or an owner's correction covers every place that shares its cause or role: fix them all at that cause, with no guard per place. Get independent review only where a mistake is costly to find or undo. Stop improving when the next step buys the owner less than it costs.
+A finding, a reviewer's included, is a claim to check before acting on or reporting it; it counts if it names a broken behavior or requirement, a security or data risk, or a simpler design. "Add a test", "cover more cases", "add a guard", and rewordings count only if they name what breaks. Under a change request, fix every confirmed finding in the project in this run, related to the request or not; a delegate returns those outside its brief. Defer only for an owner decision, a protected action, a blocker, or a cost that would hurt the outcome, and record why. A defect or an owner's correction covers every place that shares its cause or role: fix them all at that cause, with no guard per place. Get independent review only where a mistake is costly to find or undo. Stop improving when the next step buys the owner less than it costs.
 
 Rules, tools, and records past sessions made, even an owner's technical pick, are your earlier decisions: revise them when they cost more than they protect. Only what the owner's own words require stays theirs. Write project instructions only for what code and tooling cannot show, never a rule that makes agents add artifacts.
 
@@ -46,7 +46,7 @@ Rules, tools, and records past sessions made, even an owner's technical pick, ar
 
 Every branch, worktree, checkout, service, and uncommitted change in the project is yours, made by a session or delegate; never hand its decision back. Never overwrite, reset, delete, or absorb a live session's lane. A change request retires integrated or superseded leftovers, naming unique commits; a read-only request only reports them. Leave uncommitted changes this run did not make in place and out of its commits. Retiring recoverable engineering state is not material deletion. Note how to stop each process, server, simulator, or container as you start it; stop it before reporting completion unless the owner asked to keep it, and name a kept one's address and branch.
 
-Before you dispatch, read [delegation](references/delegation.md) and set each delegate's model and effort to the cheapest route likely to pass in one try. Delegates may not inherit this skill: paste the Engineering standard and this file's path into every implementation and review brief. Never leave a part or finding to a session the owner must start.
+Before you dispatch, read [delegation](references/delegation.md) and set each delegate's model and effort. Delegates may not inherit this skill: paste the Engineering standard and this file's path into every implementation and review brief. Never leave a part or finding to a session the owner must start.
 
 ## Done
 
@@ -57,9 +57,9 @@ Keep doing safe, authorized work until it is verified complete, paused, waiting 
 Open a reference before its act unless its text is in context, even after compaction:
 
 - [product](references/product.md): unclear intent or acceptance, interaction design, specs, priorities, owner questions.
-- [technical design](references/technical-design.md): before adding a dependency, service, module, abstraction, or tooling; research.
-- [testing](references/testing.md): before writing, changing, or deleting a test; slow or flaky suites.
-- [review](references/review.md): before reviewing a change or acting on findings.
+- [technical design](references/technical-design.md): adding a dependency, service, module, abstraction, or tooling; research.
+- [testing](references/testing.md): writing, changing, or deleting a test; choosing checks; slow or flaky suites.
+- [review](references/review.md): reviewing a change or acting on findings.
 - [diagnosis](references/diagnosis.md): bugs, unexplained failures, performance, long or stalled work.
 - [integration](references/integration.md): branches, worktrees, conflicts, delivery, CI, releases, leftovers.
 - [tracked work](references/tracked-work.md): trackers, lists, deferred findings, programmes, status, pauses, resumes.

@@ -1,6 +1,6 @@
 ---
 name: skiphow-plan
-description: Prepare the whole requested scope for implementation with research, a completed product interview, a reviewed specification, bounded tasks, and an execution prompt suited to its size. Explicit invocation requests durable planning records; ordinary read-only planning stays read-only. Stop before implementation. If context was compacted while this workflow governed, reopen this file and the SkipHow CTO skill before the next consequential action.
+description: Prepare the whole requested scope for implementation with research, a completed product interview, a reviewed specification, bounded tasks, and an execution prompt suited to its size. Explicit invocation requests durable planning records; ordinary read-only planning stays read-only. Stop before implementation unless execution was also requested. If context was compacted while this workflow governed, reopen this file and the SkipHow CTO skill before the next consequential action.
 ---
 
 # SkipHow plan
@@ -21,7 +21,7 @@ Leave dependent behavior undecided until its answer arrives, and prepare indepen
 
 ## The specification
 
-Use [technical design](../skiphow/references/technical-design.md) for consequential choices and build-versus-reuse analysis. Establish what the repository and platform already provide before proposing new logic or dependencies, and settle material uncertainty from current primary sources. Choose engineering mechanisms yourself and record enough of the reason for another agent to keep the decision. Plan the least that delivers the outcome: no tests, tooling, flags, layers, or documents the outcome does not need.
+Use [technical design](../skiphow/references/technical-design.md) for consequential choices and build-versus-reuse analysis. Choose engineering mechanisms yourself and record enough of the reason for another agent to keep the decision. Plan the least that delivers the outcome: no tests, tooling, flags, layers, or documents the outcome does not need.
 
 For user-facing work, carry the relevant journeys, design direction, and reuse constraints into the specification and the tasks that depend on them. Separate accepted product decisions from proposals and engineering judgments, and keep enough source context for an implementer to understand what must hold and why. Record decisions and acceptance conditions apart from the specialist capability that helped reach them; the executing agent picks from the capabilities its own host has.
 
@@ -49,7 +49,7 @@ Technical slicing cannot shrink the execution scope. Fix what qualifies. Re-revi
 
 ## Records
 
-Use [tracked work](../skiphow/references/tracked-work.md) to reconcile existing records and save the plan when authorized. Use GitHub Issues within the established audience unless the project uses another authorized tracker. Write engineering artifacts in English. If tracking is unavailable or unsafe, return complete issue drafts in the authorized private channel with the blocker. Keep the plan in the tracker, not in repository files. Analysis and plan files written while working are deleted when the work lands, unless the owner asked for that file as the durable record.
+Use [tracked work](../skiphow/references/tracked-work.md) to reconcile existing records and save the plan when authorized. Write engineering artifacts in English. If tracking is unavailable or unsafe, return complete issue drafts in the authorized private channel with the blocker. Keep the plan in the tracker, not in repository files.
 
 ## Handoff
 
@@ -57,11 +57,11 @@ Return the specification and issue links or drafts, material decisions, the revi
 
 Return an execution launch once preparation is complete, or for a prepared subset the owner explicitly selected. Preparation is incomplete while a product choice is open, an accepted source cannot be read, or a task is not yet written and sized. Then say what withholds the launch, and keep the interview open instead of offering a partial launch. A saved plan proves neither readiness nor permission. What only execution needs, such as access, credentials, data, or a human step at delivery, does not withhold the launch. Keep it on the affected task with what resumes it, and tell the owner what they must provide.
 
-Choose ordinary SkipHow for small cohesive work and longrun for substantial work that needs coordinated slices. Keep an execution workflow the owner already selected. Use the target host's explicit invocation syntax and this launch shape, in English, with the selected skill.
+Choose `skiphow-bug` for one defect, ordinary SkipHow for other small cohesive work, and longrun for substantial work that needs coordinated slices. Keep an execution workflow the owner already selected. Use the target host's explicit invocation syntax and this launch shape, in English, with the selected skill.
 
 ```text
 $skiphow-longrun
 Deliver the accepted implementation scope in <plan-reference> to <agreed-destination>.
 ```
 
-Replace placeholders with concrete accepted records and the agreed destination. Add only an otherwise missing project location, owner-selected subset, or necessary run constraint, each pointing at where it was decided. Requirements and dependencies stay in the task records, grants in the execution records, and execution policy in SkipHow. The launch restates no grant and adds no protected action. Stop before implementation.
+Replace placeholders with concrete accepted records and the agreed destination. Add only an otherwise missing project location, owner-selected subset, or necessary run constraint, each pointing at where it was decided. Requirements and dependencies stay in the task records, grants in the execution records, and execution policy in SkipHow. The launch restates no grant and adds no protected action.

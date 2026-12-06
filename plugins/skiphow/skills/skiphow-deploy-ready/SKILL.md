@@ -9,7 +9,7 @@ Prepare the agreed change set for delivery, and complete any destination the own
 
 ## What the request grants
 
-Deploy-ready and clean end an iteration session and ask for preparation. Clean grants no deletion of arbitrary work. Deploy prod also authorizes the named production release within its stated scope. Honor an applicable earlier grant without asking again. Preparation alone supplies none.
+Deploy-ready and clean end an iteration session and ask for preparation. Clean grants no deletion of arbitrary work. Deploy prod also authorizes the named production release within its stated scope. Preparation alone grants no production release.
 
 ## The delivery set
 
@@ -17,14 +17,14 @@ Recover the requested set, this session's state, what other sessions left, exist
 
 ## Preparing the candidate
 
-Run the checks deferred during iteration and those this change and destination need, reusing passes as [testing](../skiphow/references/testing.md#reusing-a-verification-record) allows. Review at the depth the change warrants under [review](../skiphow/references/review.md) and fix what qualifies. Remove plan, report, and analysis files the work left in the repository. Make coherent commits of owned changes through the permitted commit path.
+Run the checks deferred during iteration and those this change and destination need, reusing passes as [testing](../skiphow/references/testing.md#reusing-a-verification-record) allows. Review at the depth the change warrants under [review](../skiphow/references/review.md) and fix what qualifies. Make coherent commits of owned changes through the permitted commit path.
 
 Bind acceptance and publication to the actual candidate. A late return or correction enters it only after review and a recheck of what it affects. Unrelated additions do not enlarge the candidate, and they keep their place in accepted work.
 
 ## Delivery
 
-Use [integration](../skiphow/references/integration.md) to reach an authorized non-production destination. Read branches, release conventions, and downstream CI effects from the project. If a push, merge, or tag would cause a production effect nobody granted, finish the safe preparation and report that exact remaining action.
+Use [integration](../skiphow/references/integration.md) to reach an authorized non-production destination.
 
-For an authorized production release, check readiness, migration, and rollback as [review](../skiphow/references/review.md#security-reliability-and-operations) describes, and follow the project's release path through integration. Verify what actually reached production, and retire only owned resources that are no longer needed. A failed deployment stays a failure to diagnose and recover within the applicable grant.
+For an authorized production release, check readiness, migration, and rollback as [review](../skiphow/references/review.md#security-reliability-and-operations) describes, and follow the project's release path through integration. Verify what actually reached production and that the changed behavior works there, using the project's health signals, and retire only owned resources that are no longer needed. A failed deployment stays a failure to diagnose and recover within the applicable grant.
 
 Report the prepared or delivered revision, the checks and review it got, the verified destination, and any deferred action or cleanup blocker. Keep preparation, integration, and production status distinct.

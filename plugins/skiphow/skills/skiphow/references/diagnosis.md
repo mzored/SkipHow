@@ -4,7 +4,7 @@ Open this for a bug, an unexplained or recurring failure, a performance problem,
 
 ## Build a signal before naming a cause
 
-Start from the reported symptom and the real path that produces it. Build the fastest feedback loop that tells the broken behavior from the expected one: a repeatable command or script, a focused test, a captured input, an interaction, a trace, or a measurement. Confirm it shows the owner's problem before you trust it. A loop that runs in seconds settles more than long reading does.
+Start from the reported symptom and the real path that produces it. Build the fastest feedback loop that tells the broken behavior from the expected one: a repeatable command or script, a focused test, a captured input, an interaction, a trace, or a measurement. Confirm it shows the owner's problem before you trust it. If you cannot reproduce it, read what the project records, such as logs and error reports, before asking the owner, then ask once for only what they alone saw, in their words. A loop that runs in seconds settles more than long reading does.
 
 Minimize the case. Cut input, steps, and environment until removing anything more makes the failure vanish; the small case often names the cause by itself. For an intermittent failure, raise the reproduction rate or repeat enough to compare explanations, because it is a defect, not something to retry past. For performance, measure a baseline before changing anything. When local results, the shared branch, and an outside system disagree, explain the disagreement instead of trusting one of them.
 
@@ -16,7 +16,7 @@ When the cause is unclear, write down the plausible explanations ranked by likel
 
 Change one variable at a time. When an observation kills a hypothesis, revert its change and replace the hypothesis instead of stacking another change on top. Tag temporary logging with one unique marker so you can find and remove all of it before you finish.
 
-Look for a working sibling early. A path in the same codebase that already handles the same kind of case correctly is the cheapest reference, and the difference is often the defect.
+Look for a working sibling early. A path in the same codebase that already handles the same kind of case correctly is the cheapest reference, and the difference is often the defect. For something that used to work, start from what changed since it last worked, and bisect revisions when the failure reproduces reliably.
 
 ## When to stop repeating an approach
 
@@ -34,7 +34,7 @@ A regression test follows [testing](testing.md#regression-tests).
 
 Never silence a failure you cannot explain. Raising a timeout, adding a retry, skipping or disabling a check, weakening an assertion, and accepting an intermittent pass each need a diagnosis that shows the change is the fix, not a cover. Never quiet a failing path with a bypass flag or a destructive reset.
 
-Repeated workarounds point at the system. When the same failure, manual step, or coordination defect keeps returning, fix what produces it; if that lies outside the request, handle it as the [kernel](../SKILL.md) handles a confirmed finding.
+Repeated workarounds point at the system. When the same failure, manual step, or coordination defect keeps returning, fix what produces it.
 
 ## Learn from a repeated failure
 

@@ -32,18 +32,18 @@ As messages arrive, tell additions, revisions, cancellations, and a session-wide
 
 Unless the host forks your whole conversation into it, a delegate starts without your context or your skills, so the brief is everything it knows. Write it in this order:
 
+- The absolute path of the [kernel](../SKILL.md), and its Engineering standard section pasted verbatim into every implementation and review brief.
 - One outcome, and how the delegate shows it was achieved.
-- The starting revision and the files or area it may change.
-- Assignment-specific rules and done conditions the host does not already give it. Point at their source file, record, or prior change instead of copying them.
+- The starting revision, the files or area it may change, and what you already found, ruled out, or verified.
+- Assignment-specific rules and done conditions the host does not already give it. State each rule it must follow; point at longer sources by path.
 - The authority and restrictions it works under, relayed from the owner's grant and never wider.
 - Whether it may delegate further, and if so with which model, effort, and bound. The bound may be none.
 - When to stop and return: a blocking unknown, a product question, a protected action, or an assignment that outgrew its brief. An outgrown assignment returns its preserved work, evidence, and the scope left.
 - The return: compact status, the identity of the result such as a commit or tree, the evidence for it, and, listed apart from the status, every finding and blocker. It stops what it set running before returning unless the brief keeps it, naming a kept one's address and how to stop it.
-- The absolute path of the [kernel](../SKILL.md), and its Engineering standard section pasted verbatim into every implementation and review brief.
 
 Leave the method to the delegate unless the task fixes it. For long work, name the progress you expect to see and when to return if it stops; [diagnosis](diagnosis.md) covers stalled work. Commits alone do not show progress.
 
-A review delegate makes one pass and reports only findings that meet the bar in [review](review.md). Do not brief it to look for more tests, more cases, or more guards, and do not schedule further rounds in advance. A fix gets a review of the fix only when the kernel's review rule calls for one.
+A review delegate makes one pass and reports only findings that meet the bar in [review](review.md). Do not brief it to look for more tests, more cases, or more guards, and do not schedule further rounds in advance.
 
 Give a delegate only the sensitive context its assignment needs.
 

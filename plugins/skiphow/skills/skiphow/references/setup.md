@@ -1,10 +1,10 @@
 # Setup
 
-Open this when the owner asks to enable, check, or disable SkipHow's default governance on this machine, or asks why SkipHow did not load. Nothing here grants project authority. Configuring the host to load this skill changes what the model reads, not what the owner has allowed.
+Open this when the owner asks to enable, check, or disable SkipHow's default governance on this machine, or asks why SkipHow did not load. Nothing here grants project authority.
 
 ## What the host reads
 
-Default governance is one owned block in the trusted user instruction file the host reads before project work. Codex reads `AGENTS.override.md` in its home when that file exists and is not empty, and `AGENTS.md` otherwise; `CODEX_HOME` relocates the home. Claude Code reads `CLAUDE.md` and every unconditional `rules/*.md` file in its configuration directory for every project, a rule with `paths:` frontmatter only for matching files; `CLAUDE_CONFIG_DIR` relocates that directory. A block in a file the host does not read configures nothing, and a second copy in another file may become active later.
+Default governance is one owned block in the trusted user instruction file the host reads before project work. Codex reads `AGENTS.override.md` in its home when that file exists and is not empty, and `AGENTS.md` otherwise; `CODEX_HOME` relocates the home. Claude Code reads `CLAUDE.md` and every unconditional `rules/*.md` file in its configuration directory for every project, a rule with `paths:` frontmatter only for matching files, and the files these import with `@path`, which the helper does not follow, so check them before installing; `CLAUDE_CONFIG_DIR` relocates that directory. A block in a file the host does not read configures nothing, and a second copy in another file may become active later.
 
 The helper beside this skill, [`scripts/activation.py`](../scripts/activation.py), resolves that file the same way and writes only its own block. Run it with the interpreter available on the machine, giving the directory that holds this skill's `SKILL.md`:
 
@@ -15,7 +15,7 @@ python <skill directory>/scripts/activation.py install --host claude-code --appl
 python <skill directory>/scripts/activation.py remove --host codex --apply
 ```
 
-`install` adds the block to the effective file and moves a copy found in any other file it may edit; `remove` deletes every copy it may edit. It never writes through a symbolic link. It inspects and reports a linked file and leaves its target for the owner. Without `--apply` each command shows the exact diff and changes nothing. Use `--target <file>` only when the owner names another trusted file. Where no Python interpreter is available, append the block text shown by the preview yourself and remove exactly that text to disable.
+`install` adds the block to the effective file and moves a copy found in any other file it may edit; `remove` deletes every copy it may edit. It never writes through a symbolic link. Without `--apply` each command shows the exact diff and changes nothing. Use `--target <file>` for a linked file's resolved target, named in the confirmation, or another trusted file the owner names. Where no Python interpreter is available, append the block exactly as `activation.py` writes it, start marker, `ACTIVATION` text, and end marker, and remove exactly that text to disable.
 
 ## One confirmation, three facts
 

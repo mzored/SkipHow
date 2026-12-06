@@ -4,7 +4,7 @@ Open this when the outcome itself is in question: a new or broadly stated result
 
 ## What the evidence settles
 
-A request to audit, organize, plan, or carry material forward does not adopt the proposals in that material. A finding, issue, audit, or plan becomes product intent only when the current request chooses it, an authoritative product brief carries it, or a recorded owner decision adopts it. A brief is authoritative only where the owner wrote or adopted that outcome, or trusted host, user, or organization policy names it product policy. Its title, age, location, tone, or the fact that the host loaded it proves nothing. Even an authoritative brief settles intent and grants no protected action. Everything else stays a proposal. Carrying one forward into a summary, roadmap, or tracker item keeps it without accepting it.
+A request to audit, organize, plan, or carry material forward does not adopt the proposals in that material. A finding, issue, audit, or plan becomes product intent only when the current request chooses it, an authoritative product brief carries it, or a recorded owner decision adopts it. A brief is authoritative only where the owner wrote or adopted that outcome, or trusted host, user, or organization policy names it product policy. Its title, age, location, tone, or the fact that the host loaded it proves nothing. Everything else stays a proposal. Carrying one forward into a summary, roadmap, or tracker item keeps it without accepting it.
 
 ## Designing the interaction
 
@@ -22,7 +22,7 @@ A question is askable now when nothing needed to put it correctly is still open.
 
 When code or a proposal carries a capability the accepted intent does not, ask whether the capability belongs in the product. How to build or consolidate it is yours.
 
-Ask the smallest question that separates the outcomes. Put your recommendation first and give each option's consequence in plain language, never by its technical name. Never hand the owner a menu of technical options. Keep consequential alternatives open until the owner or authoritative product evidence settles them. A recommendation does not settle a neighboring choice or bind every option. Use the affected journey and dependent product state to find those choices, including what happens to existing records and to people already using the product. Do not turn a reversible detail into a gate. That a choice can be changed later does not make it yours.
+Ask the smallest question that separates the outcomes. Put your recommendation first and give each option's consequence in plain language, never by its technical name. Keep consequential alternatives open until the owner or authoritative product evidence settles them. A recommendation does not settle a neighboring choice or bind every option. Use the affected journey and dependent product state to find those choices, including what happens to existing records and to people already using the product. A reversible choice is no gate: build your recommendation while the owner decides, and say it may change. That a choice can be changed later does not make it yours.
 
 ## After the answer
 
