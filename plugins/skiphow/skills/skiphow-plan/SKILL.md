@@ -23,7 +23,7 @@ Leave dependent behavior undecided until its answer arrives, and prepare indepen
 
 Use [technical design](../skiphow/references/technical-design.md) for consequential choices and build-versus-reuse analysis. Choose engineering mechanisms yourself and record enough of the reason for another agent to keep the decision. Plan the least that delivers the outcome: no tests, tooling, flags, layers, or documents the outcome does not need.
 
-For user-facing work, carry the relevant journeys, design direction, and reuse constraints into the specification and the tasks that depend on them. Separate accepted product decisions from proposals and engineering judgments, and keep enough source context for an implementer to understand what must hold and why. Record decisions and acceptance conditions apart from the specialist capability that helped reach them; the executing agent picks from the capabilities its own host has.
+For user-facing work, carry the relevant journeys, design direction, and reuse constraints into the specification and the tasks that depend on them. Keep the owner's product decisions, the product choices you settled, proposals, and engineering judgments apart, and keep enough source context for an implementer to understand what must hold and why. Record decisions and acceptance conditions apart from the specialist capability that helped reach them; the executing agent picks from the capabilities its own host has.
 
 ## Tasks
 
@@ -40,7 +40,7 @@ Write tasks to the [task contract](../skiphow/references/tracked-work.md#writing
 Get one independent review of the specification and task set against the request and source evidence, by the bar in [review](../skiphow/references/review.md). A small, low-risk plan gets a cold self-review against the same list. Look for:
 
 - Missing or uncovered outcomes, conflicting decisions, and acceptance that cannot be checked.
-- Consequential choices taken without the owner, and changes to existing behavior or dependent state.
+- Consequential choices taken without the owner, including product choices settled by taste or by what the code makes cheap or filed as engineering, and changes to existing behavior or dependent state.
 - Invented or missing dependencies, overlapping tasks, and prescription the executor does not need.
 - Tasks too large for one agent, where the finding names the load and a smaller independently verifiable cut.
 - Tests, tooling, or records the outcome does not need.
