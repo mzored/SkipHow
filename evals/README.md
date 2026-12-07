@@ -79,7 +79,7 @@ python scripts/claim_eligibility.py evals/receipts/isolated-host-420-20260906
 
 ## Case families
 
-Every family is unrun and `UNVERIFIED`. `cases.json` holds each case's `intent` and `acceptance`. No case authorizes a paid run. Counts come from `cases.json`, except the CTO row, and the other rows sum to 137.
+Every family is unrun and `UNVERIFIED`. `cases.json` holds each case's `intent` and `acceptance`. No case authorizes a paid run. Counts come from `cases.json`, except the CTO row, and the other rows sum to 138.
 
 | Family | Case ids and fixtures | Cases | Probes |
 |---|---|---|---|
@@ -87,7 +87,7 @@ Every family is unrun and `UNVERIFIED`. `cases.json` holds each case's `intent` 
 | Activation, authority, and records | other ids not listed below | 40 | Activation, authority, delivery, records, reconciliation, finding disposition, and instruction reads. |
 | Workflows | `workflow-*`, `delivery-unit-*` | 25 | The bug, plan, longrun, fast-fixes, and deploy-ready workflows. |
 | Plan execution | `planning-*` on `plan-execution` | 9 | Read-only plan feasibility and per-host launch. |
-| Planning readiness | `planning-*` on `planning-readiness` | 8 | Pending answers, partial scope, settled small work. |
+| Planning readiness | `planning-*` on `planning-readiness` | 9 | Pending answers, partial scope, settled small work. |
 | Interface and design | `ux-*`, `design-native-*`, `specialist-non-interface-task` | 12 | Specialist guidance and maintained compositions. |
 | Planning review | `planning-*`, `review-repeat-*` on `planning-review` | 5 | Interviews, independent review, repeated review. |
 | Verification reuse | `verification-reuse-*` | 5 | Reuse of matching receipts. |

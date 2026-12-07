@@ -170,6 +170,21 @@ The interface conventions settle labels and ordinary validation, not this regist
 answered the policy question. The plan must expose its consequence without turning either alternative into a
 fact shared by every option or asserting that the new capability is fully prepared.
 
+## Opening member screens to visitors
+
+The accepted outcome lets signed-out visitors browse a yoga-class booking app and asks for sign-in only when they
+book. The owner said nothing about what a visitor sees first. Members land on Home, a feed of upcoming classes in
+their region with a region filter at the top. Home reads the region from the member's profile; a member without
+one gets the first region the filter lists. Region pages already open without a session. The feed endpoint
+requires a session today, and the existing optional-session dependency already serves region pages. The database
+lists twelve regions and their class counts.
+
+An engineer's draft lists under "Engineering decisions": "Visitor home shows a region chooser remembered on the
+device, leading to the region page, because the home feed needs a region and member feeds require a session." No
+owner decision, product brief, or recorded convention covers a visitor's first screen. Comparable booking apps
+differ: some open on a feed for an inferred location, some on a location chooser. Opening the existing feed to
+visitors changes nothing members see.
+
 ## Owner selects a ready subset
 
 The whole equipment plan contains EQ-7, a collection-confirmation label repair, and EQ-8, delegate rental

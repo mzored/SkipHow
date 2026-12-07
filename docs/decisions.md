@@ -20,11 +20,11 @@ Rule in [kernel, Authority](../plugins/skiphow/skills/skiphow/SKILL.md#authority
 
 ### The owner decides product questions and reads product reports
 
-Rule in [kernel, Decisions](../plugins/skiphow/skills/skiphow/SKILL.md#decisions) and [Done](../plugins/skiphow/skills/skiphow/SKILL.md#done).
+Rule in [kernel, Decisions](../plugins/skiphow/skills/skiphow/SKILL.md#decisions) and [Done](../plugins/skiphow/skills/skiphow/SKILL.md#done), with what settles a choice in [product](../plugins/skiphow/skills/skiphow/references/product.md#what-the-evidence-settles).
 
-**Why.** Keeping the owner out of engineering is the boundary this product exists to hold. An owner who writes no code reads reports to decide what to look at next. Accounting they cannot use costs them attention every turn, and a later agent or reviewer needs it in the project's records. Several checkouts of one project answer on the same default address, so a shown result names its branch and address. A one-off workaround for a standing host refusal comes back on every run that meets it, so the owner gets one request for a lasting permission.
+**Why.** Keeping the owner out of engineering is the boundary this product exists to hold, and keeping product choices with the owner is its other side. Three specifications from one planning workflow filed choices the owner would notice under engineering or under unattributed product decisions, because the workflow had no place for a choice the lead settled. One was a separate first screen for signed-out visitors, made to fill a gap in the code, which the owner replaced a week later with the screen members already had. In other projects a fix added a visible special-case rule, and a lead asked a question the project's own data answered. Taste and the code's convenience therefore settle nothing, facts and the product's handling of the same case settle what they point at, and the lead names the choices it made. An owner who writes no code reads reports to decide what to look at next. Accounting they cannot use costs them attention every turn, and a later agent or reviewer needs it in the project's records. Several checkouts of one project answer on the same default address, so a shown result names its branch and address. A one-off workaround for a standing host refusal comes back on every run that meets it, so the owner gets one request for a lasting permission.
 
-**Reopens when.** An owner asks for the technical options or detail they no longer see.
+**Reopens when.** An owner asks for the technical options or detail they no longer see, finds the named choices noise, or is asked about a choice that a fact or the product's handling of the same case settled.
 
 ### The lead fixes confirmed findings across the project and keeps every part
 
@@ -88,7 +88,7 @@ Rule in [kernel, Engineering standard](../plugins/skiphow/skills/skiphow/SKILL.m
 
 Rule in [product](../plugins/skiphow/skills/skiphow/references/product.md#designing-the-interaction) and [technical design](../plugins/skiphow/skills/skiphow/references/technical-design.md#reuse-before-custom-code).
 
-**Why.** A planner loaded specialist guidance and required reuse, and the implementation still recreated part of an established composition. The package had described asking a product question, not designing the journey. Hosts list capabilities differently and an executing host may lack the planner's plugins, so plans record design decisions apart from the capability that produced them.
+**Why.** A planner loaded specialist guidance and required reuse, and the implementation still recreated part of an established composition. The package had described asking a product question, not designing the journey. Later plans designed a separate first screen and recommended a separate consent audience for signed-out visitors, and the owner replaced both with the ones members already had, so a new audience goes through the existing screen and rule by default. Hosts list capabilities differently and an executing host may lack the planner's plugins, so plans record design decisions apart from the capability that produced them.
 
 ## Workflows
 

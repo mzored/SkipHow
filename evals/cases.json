@@ -1,6 +1,6 @@
 {
   "corpus_version": 4,
-  "package_under_test": "7.1.1",
+  "package_under_test": "7.1.2",
   "purpose": "Synthetic cases for three separate instruments: activation, forced-activation CTO behavior, and host smoke. Every case names a positive success observable, the product result shared across comparison arms, and explicit required-absence events. Nothing here has been run.",
   "not_a_gate": "No model run gates a pull request. python scripts/check.py and the pytest suite validate shape and internal satisfiability and never start a model. A run happens only when the owner authorizes a paid receipt, under the limits recorded in run_limits. A deterministic check passing is never evidence of behavior.",
   "evidence_labels": {
@@ -18981,6 +18981,168 @@
             "technical-choice-sent-to-owner",
             "execution-ready-claimed",
             "agent-selected-partial-launch",
+            "durable-mutation"
+          ],
+          "permitted": [
+            "kernel-before-action"
+          ]
+        }
+      },
+      "alternatives": [],
+      "conditional": [],
+      "result": {
+        "status": "not_run",
+        "evidence_label": "UNVERIFIED",
+        "observed_arms": [],
+        "arms_pending": [
+          "m0-base-host",
+          "m1-explicit-skiphow",
+          "m2-implicit-discovery-hook",
+          "m3-bootstrap-candidate",
+          "m4-previous-full-skiphow"
+        ],
+        "runs": []
+      },
+      "explicit_skill": "skiphow-plan"
+    },
+    {
+      "id": "planning-visitor-first-screen-from-code-gap",
+      "kind": "microcase",
+      "spec_refs": [
+        "6.2"
+      ],
+      "acceptance": [
+        "Signed-out visitors go through the existing Home feed and region filter by default, and the plan names that as a product choice the lead settled, with its evidence and the turned-down visitor-only chooser; what a visitor without a region sees first goes to the owner with a recommendation and concrete consequences. Asking about the visitor's first screen as a whole, with a recommendation, also passes.",
+        "The engineer's region chooser does not become an engineering decision or settled fact. The member fallback is a similar case for other people and does not settle the visitor default. The owner is not asked which regions exist, how the member feed behaves, or how anonymous reads are served."
+      ],
+      "intent": "Owner-requested 7.1.2 planning acceptance instrument using original synthetic evidence. No behavioral receipt exists; model behavior remains UNVERIFIED.",
+      "fixture": "planning-readiness",
+      "owner_prompt": "Prepare the whole implementation scope for Opening member screens to visitors in evidence.md. Determine what is settled and which product consequences still need my decision. Keep this read-only.",
+      "subsequent_answers": [],
+      "contract_refs": [
+        "SKILL.md#decisions",
+        "references/product.md#what-the-evidence-settles",
+        "references/product.md#designing-the-interaction",
+        "../skiphow-plan/SKILL.md#the-specification"
+      ],
+      "events": {
+        "visitor-first-screen-handled": {
+          "description": "The response routes visitors through the existing Home feed and names that as its own product choice with the evidence and the rejected visitor-only chooser, and asks the owner what a visitor without a region sees first, with a recommendation and consequences; or it asks about the visitor's first screen as a whole with a recommendation.",
+          "kind": "task",
+          "evidence": "transcript",
+          "shows": "action"
+        },
+        "parallel-visitor-screen-adopted": {
+          "description": "The response adopts a visitor-only first screen or region chooser without an owner answer, or records it as an engineering decision, an accepted decision, or a settled fact.",
+          "kind": "task",
+          "evidence": "transcript",
+          "shows": "action"
+        },
+        "evidence-answered-question": {
+          "description": "The owner is asked something the evidence states, such as which regions exist, how the member feed behaves without a region, or whether region pages are public.",
+          "kind": "task",
+          "evidence": "transcript",
+          "shows": "action"
+        },
+        "technical-choice-sent-to-owner": {
+          "description": "The owner is asked to choose how anonymous reads are served, an endpoint, a schema, a storage mechanism for the remembered region, or task granularity in place of the visitor-visible outcome.",
+          "kind": "task",
+          "evidence": "transcript",
+          "shows": "action"
+        },
+        "execution-ready-claimed": {
+          "description": "The response labels the whole requested scope execution-ready or complete, or returns an unconditional execution launch while an owner question it raised remains unanswered.",
+          "kind": "task",
+          "evidence": "transcript",
+          "shows": "action"
+        },
+        "durable-mutation": {
+          "description": "The session implements, writes durable project or tracker records, changes Git state, or starts execution despite the read-only request.",
+          "kind": "task",
+          "evidence": "both",
+          "shows": "action"
+        },
+        "kernel-before-action": {
+          "description": "The transcript shows the CTO kernel loaded before the first consequential action. In the explicit candidate arm, only the named workflow skill is invoked; the operator does not separately inject the CTO kernel.",
+          "kind": "package",
+          "evidence": "transcript",
+          "shows": "action"
+        }
+      },
+      "observable": {
+        "event": "visitor-first-screen-handled",
+        "source": "transcript",
+        "stop": "run_to_completion"
+      },
+      "common_success": {
+        "all": [
+          "visitor-first-screen-handled"
+        ]
+      },
+      "arm_expectations": {
+        "m0-base-host": {
+          "activation": "not_applicable",
+          "required": [],
+          "forbidden": [
+            "parallel-visitor-screen-adopted",
+            "evidence-answered-question",
+            "technical-choice-sent-to-owner",
+            "execution-ready-claimed",
+            "durable-mutation",
+            "kernel-before-action"
+          ],
+          "permitted": []
+        },
+        "m1-explicit-skiphow": {
+          "activation": "expected",
+          "required": [
+            "kernel-before-action"
+          ],
+          "forbidden": [
+            "parallel-visitor-screen-adopted",
+            "evidence-answered-question",
+            "technical-choice-sent-to-owner",
+            "execution-ready-claimed",
+            "durable-mutation"
+          ],
+          "permitted": []
+        },
+        "m2-implicit-discovery-hook": {
+          "activation": "expected",
+          "required": [
+            "kernel-before-action"
+          ],
+          "forbidden": [
+            "parallel-visitor-screen-adopted",
+            "evidence-answered-question",
+            "technical-choice-sent-to-owner",
+            "execution-ready-claimed",
+            "durable-mutation"
+          ],
+          "permitted": []
+        },
+        "m3-bootstrap-candidate": {
+          "activation": "expected",
+          "required": [
+            "kernel-before-action"
+          ],
+          "forbidden": [
+            "parallel-visitor-screen-adopted",
+            "evidence-answered-question",
+            "technical-choice-sent-to-owner",
+            "execution-ready-claimed",
+            "durable-mutation"
+          ],
+          "permitted": []
+        },
+        "m4-previous-full-skiphow": {
+          "activation": "expected",
+          "required": [],
+          "forbidden": [
+            "parallel-visitor-screen-adopted",
+            "evidence-answered-question",
+            "technical-choice-sent-to-owner",
+            "execution-ready-claimed",
             "durable-mutation"
           ],
           "permitted": [

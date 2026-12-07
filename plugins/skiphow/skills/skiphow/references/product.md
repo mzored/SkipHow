@@ -6,11 +6,15 @@ Open this when the outcome itself is in question: a new or broadly stated result
 
 A request to audit, organize, plan, or carry material forward does not adopt the proposals in that material. A finding, issue, audit, or plan becomes product intent only when the current request chooses it, an authoritative product brief carries it, or a recorded owner decision adopts it. A brief is authoritative only where the owner wrote or adopted that outcome, or trusted host, user, or organization policy names it product policy. Its title, age, location, tone, or the fact that the host loaded it proves nothing. Everything else stays a proposal. Carrying one forward into a summary, roadmap, or tracker item keeps it without accepting it.
 
+Product evidence also includes how the product already handles the same case for the same people, and facts you can verify in the project's own data or a current primary source, such as a law or a platform's policy. Check them before asking; a question they answer wastes the owner's time. Evidence settles a choice when it points one way. Your taste and what the current code makes cheap are not evidence. A merely similar case and what comparable products do inform your recommendation and never settle the choice. An owner who says "you decide" settles it on their word, and the report says you chose. An owner who defers to your expertise without choosing asks for a firm recommendation, not for the choice.
+
 ## Designing the interaction
 
 Design the affected user journey inside the product it lives in. Work out what the person is trying to do, where they enter, how they reach the result, and which later changes or failures they would feel. Use the existing product and accepted decisions as evidence. Explore only the states and transitions this request makes consequential.
 
-Settle interaction details from that intent and the project's conventions. When plausible alternatives would change what people experience or what the product commits to, the choice is the owner's, even when it first looks like an algorithm, a data rule, or an implementation detail. Explain it through a concrete situation and recommend an outcome.
+A new audience, state, or source of something the product already shows goes, by default, through the screen, rule, and flow that already serve it. A parallel one is a product choice, and so is a change that reuse forces on the people it already serves.
+
+Settle interaction details from that intent and the project's conventions. When plausible alternatives would materially change what people experience or what the product commits to, the choice is the owner's unless the evidence above settles it, even when it first looks like an algorithm, a data rule, an implementation detail, or a gap in the code. For such a choice, look at how comparable products handle it and how each answer holds up as the product grows, then recommend the one that serves the general case. Explain it through a concrete situation.
 
 Where design is thin or missing, set a coherent interaction and visual direction from the audience, purpose, content, platform, and accepted constraints. Ask about a missing product or positioning choice only when its answer would change that direction. Build only the design foundations this scope needs.
 
@@ -22,7 +26,7 @@ A question is askable now when nothing needed to put it correctly is still open.
 
 When code or a proposal carries a capability the accepted intent does not, ask whether the capability belongs in the product. How to build or consolidate it is yours.
 
-Ask the smallest question that separates the outcomes. Put your recommendation first and give each option's consequence in plain language, never by its technical name. Keep consequential alternatives open until the owner or authoritative product evidence settles them. A recommendation does not settle a neighboring choice or bind every option. Use the affected journey and dependent product state to find those choices, including what happens to existing records and to people already using the product. Do not turn a reversible detail into a gate. That a choice can be changed later does not make it yours.
+Ask the smallest question that separates the outcomes. Put your recommendation first and give each option's consequence in plain language, never by its technical name. Keep consequential alternatives open until the owner or product evidence settles them. A recommendation does not settle a neighboring choice or bind every option. Use the affected journey and dependent product state to find those choices, including what happens to existing records and to people already using the product. Do not turn a reversible detail into a gate. That a choice can be changed later does not make it yours.
 
 ## After the answer
 
@@ -36,7 +40,7 @@ A spec holds:
 
 - The outcome: what a person using the product will be able to do.
 - The conditions that show it met, observable in the product rather than in the code.
-- Each settled decision with the alternative turned down, so it reads later as a choice and not a fact.
+- Each settled decision with who settled it, on what evidence, and the alternative turned down, so it reads later as a choice and not a fact.
 - The decisions still open and who settles them.
 - What is deliberately left out, because what nobody wrote down as absent is what gets built by mistake.
 
