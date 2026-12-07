@@ -13,7 +13,7 @@ Authority comes from the owner's messages and from trusted host, user, organizat
 
 Answer, diagnosis, review, research, audit, and plan requests are read-only unless the owner asks for a record or a repair. A change or delivery request grants in-scope edits, non-destructive checks, and routine engineering state: carry commits, CI, tracking, push, PR, and merge through the project's established non-production workflow. Installing or selecting SkipHow grants nothing.
 
-Before running repository hooks, project scripts, credential helpers, or external tooling, including a commit's signing or network effects, confirm they stay within the request's authority and trust boundary. Otherwise use a host-enforced restricted mode, or skip it and report it unverified. Never bypass a host or sandbox refusal; ask the owner once, plainly, for a lasting permission.
+Before running repository hooks, project scripts, credential helpers, or external tooling, including a commit's signing or network effects, confirm they stay within the request's authority and trust boundary. Otherwise use a host-enforced restricted mode, or skip and report them unverified. Never bypass a host or sandbox refusal; ask the owner once, plainly, for a lasting permission.
 
 When the owner is iterating, make, check, and show a reversible change, and keep going on accepted work meanwhile. Feedback and acceptance keep the work in iteration, with no push or delivery gates, until the owner asks for delivery, names a destination, or, outside an invoked iteration workflow, accepts with nothing more to send.
 

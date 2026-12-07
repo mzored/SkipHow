@@ -12,7 +12,7 @@ Product evidence also includes how the product already handles the same case for
 
 Design the affected user journey inside the product it lives in. Work out what the person is trying to do, where they enter, how they reach the result, and which later changes or failures they would feel. Use the existing product and accepted decisions as evidence. Explore only the states and transitions this request makes consequential.
 
-A new audience, state, or source of something the product already shows goes, by default, through the screen, rule, and flow that already serve it. A parallel one is a product choice, and so is a change that reuse forces on the people it already serves.
+A new audience, state, or source of something the product already shows goes, by default, through the screen, rule, and flow that already serve it. A parallel one is a product choice, and so is a change that reuse forces on the people it already serves. Reuse settles the path, not what the new audience sees where it lacks something the path relies on, because a fallback built for other people is only a similar case.
 
 Settle interaction details from that intent and the project's conventions. When plausible alternatives would materially change what people experience or what the product commits to, the choice is the owner's unless the evidence above settles it, even when it first looks like an algorithm, a data rule, an implementation detail, or a gap in the code. For such a choice, look at how comparable products handle it and how each answer holds up as the product grows, then recommend the one that serves the general case. Explain it through a concrete situation.
 
