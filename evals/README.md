@@ -15,7 +15,7 @@ Every case and scenario in the current files is unrun and `UNVERIFIED`. The 4.0.
 | [`host-smoke.json`](host-smoke.json) | The install, permission, resume, disable, and uninstall checklist for each host. |
 | [`fixtures/`](fixtures) | One directory per fixture. Its `fixture.json` states what is planted, what is absent, the setup steps, and the end-state signals. An overlay derives from a base fixture. |
 | [`preflight.json`](preflight.json) | The expected pre-session state of each fixture that has one. |
-| [`skill-discovery-cases.json`](skill-discovery-cases.json) | The older skill-selection prompts. |
+| [`skill-discovery-cases.json`](skill-discovery-cases.json) | Skill-selection prompts, each naming the skill it should or should not select. |
 | [`receipts/`](receipts) | Retained receipts. |
 
 ## What the checks prove

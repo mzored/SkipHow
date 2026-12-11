@@ -94,7 +94,7 @@ Whether the agent picks a workflow itself is `UNVERIFIED`.
 
 ## Everyday outcomes
 
-Not every outcome is a code change. `skiphow-everyday` handles the rest the same way: you say what should be true, and the agent owns how it gets done. Call it by name, `$skiphow-everyday` in Codex or `/skiphow:skiphow-everyday` in Claude Code, or let the host pick it from its description. The activation block covers project requests only and does not route everyday ones. The skill reads no other file, so it also works where it is added on its own.
+Not every outcome is a code change. `skiphow-everyday` handles the rest the same way: you say what should be true, and the agent owns how it gets done. Call it by name, `$skiphow-everyday` in Codex or `/skiphow:skiphow-everyday` in Claude Code, or let the host pick it from its description. If the host does not pick it on its own, a line in your personal instructions, such as `Use skiphow-everyday for everyday tasks outside code.`, asks it to. The activation block covers project requests only and does not route everyday ones. The skill reads no other file, so it also works where it is added on its own.
 
 ```text
 Find travel insurance for two months in Thailand under $150 and show me the best two.

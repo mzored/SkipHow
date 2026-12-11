@@ -1591,6 +1591,8 @@ def test_the_skill_discovery_matrix_carries_both_polarities() -> None:
     assert all(case["should_select"] for case in positive)
     assert not any(case["should_select"] for case in negative)
     assert all(case["prompt"].strip() for case in discovery)
+    shipped = {path.name for path in (ROOT / "plugins" / "skiphow" / "skills").iterdir() if path.is_dir()}
+    assert all(case["skill"] in shipped for case in discovery)
 
 
 def test_every_case_passes_the_semantic_validator() -> None:
