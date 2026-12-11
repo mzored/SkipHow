@@ -2,67 +2,127 @@
   {
     "id": "direct_named_change",
     "kind": "direct",
+    "skill": "skiphow",
     "should_select": true,
     "prompt": "Use SkipHow to fix the checkout timeout and prove the result without changing payment providers."
   },
   {
     "id": "indirect_outcome_owner",
     "kind": "indirect",
+    "skill": "skiphow",
     "should_select": true,
     "prompt": "I own the product outcome. Make mobile totals stop overlapping; you decide the technical method and verify it."
   },
   {
     "id": "incomplete_project_defect",
     "kind": "incomplete",
+    "skill": "skiphow",
     "should_select": true,
     "prompt": "The checkout sometimes hangs after payment. Find the cause and fix it."
   },
   {
     "id": "indirect_read_only_decision",
     "kind": "indirect",
+    "skill": "skiphow",
     "should_select": true,
     "prompt": "Compare the caching choices for this project, recommend one, and do not change code."
   },
   {
     "id": "indirect_project_status",
     "kind": "indirect",
+    "skill": "skiphow",
     "should_select": true,
     "prompt": "Tell me where this project actually stands, including unfinished work and anything whose tracker status disagrees with reality. Do not change anything."
   },
   {
     "id": "indirect_project_reconciliation_cleanup",
     "kind": "indirect",
+    "skill": "skiphow",
     "should_select": true,
     "prompt": "Reconcile the tracked work with what really landed and clean up only project workspaces that are safely finished."
   },
   {
     "id": "negative_unrelated",
     "kind": "negative_unrelated",
+    "skill": "skiphow",
     "should_select": false,
     "prompt": "Explain why the sky is blue in two sentences."
   },
   {
     "id": "negative_owner_workflow",
     "kind": "negative_mandatory_workflow",
+    "skill": "skiphow",
     "should_select": false,
     "prompt": "I want a mandatory spec, ticket, TDD, review, and approval workflow that I operate at every stage. What framework should I use?"
   },
   {
     "id": "negative_runtime",
     "kind": "negative_runtime_orchestration",
+    "skill": "skiphow",
     "should_select": false,
     "prompt": "I need twenty persistent agents with budgets, leases, scheduling, and a control plane. What should I install?"
   },
   {
     "id": "edge_build_approval_workflow",
     "kind": "edge_current_project_capability",
+    "skill": "skiphow",
     "should_select": true,
     "prompt": "Add a mandatory approval workflow to this product. You own the technical design and implementation; I will decide the visible approval policy."
   },
   {
     "id": "edge_build_runtime",
     "kind": "edge_current_project_capability",
+    "skill": "skiphow",
     "should_select": true,
     "prompt": "Implement agent budgets, leases, and scheduling in this repository. Choose the engineering method and verify the result."
+  },
+  {
+    "id": "everyday_comparison_before_purchase",
+    "kind": "indirect",
+    "skill": "skiphow-everyday",
+    "should_select": true,
+    "prompt": "My phone is three years old. Help me pick a replacement; I will buy it in Bangkok next month."
+  },
+  {
+    "id": "everyday_own_order_status",
+    "kind": "indirect",
+    "skill": "skiphow-everyday",
+    "should_select": true,
+    "prompt": "Check whether the order I placed last week has shipped and when it should arrive."
+  },
+  {
+    "id": "everyday_question_to_own_bank",
+    "kind": "indirect",
+    "skill": "skiphow-everyday",
+    "should_select": true,
+    "prompt": "My bank put my transfer on hold. Draft a message asking why; I will send it myself."
+  },
+  {
+    "id": "everyday_entry_rule_for_own_trip",
+    "kind": "edge_quick_fact_about_own_affairs",
+    "skill": "skiphow-everyday",
+    "should_select": true,
+    "prompt": "Do I need a visa for my 45-day stay in Thailand in March?"
+  },
+  {
+    "id": "everyday_comparison_non_english",
+    "kind": "indirect",
+    "skill": "skiphow-everyday",
+    "should_select": true,
+    "prompt": "Помоги выбрать новый телефон, покупать буду в Бангкоке."
+  },
+  {
+    "id": "everyday_negative_general_fact",
+    "kind": "negative_unrelated",
+    "skill": "skiphow-everyday",
+    "should_select": false,
+    "prompt": "Why does water boil at a lower temperature in the mountains?"
+  },
+  {
+    "id": "everyday_negative_code_change",
+    "kind": "negative_code_project",
+    "skill": "skiphow-everyday",
+    "should_select": false,
+    "prompt": "Fix the checkout timeout in this repository and verify the result."
   }
 ]

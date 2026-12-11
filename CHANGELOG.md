@@ -2,6 +2,33 @@
 
 All notable changes to SkipHow 2.x and later appear in this file. Earlier release notes remain available on [GitHub Releases](https://github.com/mzored/SkipHow/releases).
 
+## 7.1.3 (2026-12-11)
+
+### Everyday comparisons start from the owner's frame, and the description leads with its requests
+
+- `skiphow-everyday` no longer calls comparison criteria the agent's with an order never to ask the owner about them. Before comparing options for a choice with real money or risk, its one round of questions settles whatever is still open of what the choice is for, what matters most and what does not, the budget, and where and when the owner will buy. What the owner uses now is the baseline. How to measure what matters stays the agent's.
+- A real comparison now draws candidates from the whole field as sold where the owner will buy, such as the newest release, the one it replaced at its current price, and the tier below. It compares the same variant, region, and definition of each measure, at the total the owner pays for that configuration at real sellers now. Independent measurements and reviews are weighed together, so a rating one source lacks is not missing evidence. The agent recommends one option and names what would change it, and when a recommendation changes, it says whether the owner's new input or its own miss changed it.
+- The skill's description now opens with the requests it serves instead of a role, and adds visas and entry rules, orders and deliveries, banking, taxes, insurance, and forms. It now excludes casual conversation and general knowledge that touches none of the owner's affairs, so a quick question about the owner's own order or trip is in scope. The authority sentence and the compaction note are unchanged.
+- The owner guide says a line in personal instructions can ask a host to pick the skill when it does not on its own.
+- Each prompt in `evals/skill-discovery-cases.json` now names the skill it should or should not select. Seven everyday prompts join them: five that should select the skill, one of them in Russian, and two that should not. The corpus test checks that each prompt names a shipped skill.
+
+### Why
+
+The owner relayed another agent's account of an everyday session in which it helped choose a phone to buy in Thailand. The transcript was not read for this release. By that account, the agent compared before learning what mattered, so weight, the ultrawide camera, the budget, and the wish for a new model surfaced one at a time. It took its candidates from one ranking and missed three current models. It set one aside because that ranking had not scored it, though other reviewers had. It compared peak brightness with sustained brightness, a series' price range with one model's price, and one region's battery with another's. It quoted prices from another country, and called a phone heavy without knowing that the owner's current phone weighed more. It changed its recommendation five times without saying why. The skill had also not loaded on its own at the start.
+
+The wording explains part of it. The Decisions section gave the owner spending and taste, then ended by calling comparison criteria the agent's and forbidding any question about them, which reads as a ban on asking what matters. Nothing said what a real comparison holds beyond the total price. Whether those sentences produced the misses stays `UNVERIFIED`.
+
+The description opened with "Act as the owner's accountable chief of staff", so its first words named a role and no request. The [Claude Code skills documentation](https://code.claude.com/docs/en/skills) says to put the key use case first, because the listing truncates a description at 1,536 characters. The [Codex skills documentation](https://learn.chatgpt.com/docs/build-skills) says to front-load the key use case and trigger words, and Codex shortens descriptions first when many skills are installed. [Decisions](docs/decisions.md#everyday-outcomes-have-a-standalone-skill) reopens the standalone skill when its description misses everyday requests the owner expected it to take. The decision holds, and only the description changed. Whether the new one is selected more reliably stays `UNVERIFIED`.
+
+OpenAI's [shopping research](https://openai.com/index/chatgpt-shopping-research/) in ChatGPT, read on 2026-12-11, works in the same order. It asks about the budget, who the item is for, and which features matter, then returns a buyer's guide with trade-offs and sends the reader to the merchant for exact price and availability. SkipHow takes the question round and keeps its single recommendation.
+
+### Checks and evidence
+
+- This is a patch release. It delivers what the skill already promised, comparisons that end in a choice with the owner deciding spending and taste. Authority and protected actions are unchanged. The skill is 7,830 characters against its 9,900 limit.
+- Three parts of the proposal were left out. Its description dropped risk, privacy, and the agent's ownership of the method, which stay because on Codex only the description survives compaction. Its "including follow-up questions within that task" adds nothing on Claude Code, which keeps an invoked skill's text across later turns and re-attaches it after compaction, and the narrower exclusion already covers a question about the owner's own affairs. Its separate step that settles the frame became part of the existing one-round rule, asked only where earlier answers do not settle it.
+- One independent review inside the working session found one problem, confirmed against the file and fixed. The question round applied to every choice, while the comparison it prepares is for a choice with real money or risk, so a small purchase could gain a turn of questions the errand rule says to skip. The round now carries the same limit. Considered and left: the phone-shaped examples, which "such as" introduces; the guide's "asks only about money, commitments, ... and taste", which covers the new questions; and the patch number, which follows 7.1.1 and 7.1.2. A second round on the fix found nothing that qualified.
+- The owner runs no paid model sessions, so none ran. The new behavior and the description's selection remain `UNVERIFIED`.
+
 ## 7.1.2 (2026-12-07)
 
 ### Product choices: what settles one, and the lead's own named
