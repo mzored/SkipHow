@@ -314,3 +314,80 @@ def test_json_status_carries_every_fact_separately(codex_home, capsys):
                            "availability", "managed_policy", "loading"}
     assert report["configured"] is False
     assert "observed only in a fresh session" in report["loading"]
+
+
+# --- The everyday default is a second, independent block ---------------------
+
+
+@pytest.mark.parametrize("first, second", [("cto", "everyday"), ("everyday", "cto")])
+@pytest.mark.parametrize("original", [None, b"", b"Keep this", b"Keep this\n", b"Keep this\r\n"])
+def test_two_defaults_come_and_go_in_either_order(original, first, second):
+    a, b = activation.BLOCKS[first], activation.BLOCKS[second]
+    only_a = activation.transform(original, "install", a)
+    both = activation.transform(only_a, "install", b)
+    assert activation.transform(both, "install", a) == both
+    assert activation.transform(both, "remove", b) == only_a
+    only_b = activation.transform(both, "remove", a)
+    assert activation.locate(only_b, a) is None and activation.locate(only_b, b)
+    assert activation.transform(only_b, "remove", b) == original
+
+
+def test_text_between_two_defaults_survives_each_removal():
+    cto, everyday = activation.BLOCKS["cto"], activation.BLOCKS["everyday"]
+    first = activation.transform(None, "install", cto)
+    both = activation.transform(first + b"Owner addition\n", "install", everyday)
+    without_cto = activation.transform(both, "remove", cto)
+    assert without_cto == b"Owner addition\n" + activation.transform(b"", "install", everyday)
+    assert activation.transform(without_cto, "remove", everyday) == b"Owner addition\n"
+
+
+@pytest.mark.parametrize("first, second", [("cto", "everyday"), ("everyday", "cto")])
+def test_a_default_never_takes_the_newline_that_ends_the_other(first, second):
+    a, b = activation.BLOCKS[first], activation.BLOCKS[second]
+    only_a = activation.transform(None, "install", a)
+    both = activation.transform(only_a + b"note", "install", b)
+    without_note = both.replace(b"note\n", b"")
+    with pytest.raises(ValueError):
+        activation.transform(without_note, "remove", b)
+    assert activation.locate(without_note, a) == (0, len(only_a), True)
+
+
+@pytest.mark.parametrize("first, second", [("cto", "everyday"), ("everyday", "cto")])
+def test_install_refuses_to_complete_a_default_that_lost_its_final_newline(first, second):
+    a, b = activation.BLOCKS[first], activation.BLOCKS[second]
+    truncated = activation.transform(b"Keep this\n", "install", a)[:-1]
+    with pytest.raises(ValueError):
+        activation.transform(truncated, "install", b)
+
+
+def test_an_edited_default_stops_only_its_own_changes():
+    cto, everyday = activation.BLOCKS["cto"], activation.BLOCKS["everyday"]
+    both = activation.transform(activation.transform(b"Keep this\n", "install", cto), "install", everyday)
+    edited = both.replace(b"casual conversation", b"small talk")
+    with pytest.raises(ValueError):
+        activation.transform(edited, "remove", everyday)
+    assert activation.transform(edited, "remove", cto) == b"Keep this\n" + edited[edited.index(everyday.marker):]
+
+
+def test_cli_manages_the_everyday_default_beside_the_cto_one(codex_home, capsys):
+    agents = codex_home / "AGENTS.md"
+    agents.write_bytes(b"Use short answers.\n")
+    assert activation.main(["install", "--host", "codex", "--apply"]) == 0
+    with_cto = agents.read_bytes()
+    assert status("codex")["defaults"] == {"cto": "yes", "everyday": "no"}
+    assert activation.main(["install", "--host", "codex", "--skill", "everyday", "--apply"]) == 0
+    assert agents.read_bytes() == activation.transform(with_cto, "install", activation.BLOCKS["everyday"])
+    report = activation.status_report(activation.resolve("codex"), activation.BLOCKS["everyday"])
+    assert report["skill"] == "skiphow-everyday" and report["configured"] is True
+    assert report["defaults"] == {"cto": "yes", "everyday": "yes"}
+    capsys.readouterr()
+    assert activation.main(["status", "--host", "codex", "--skill", "everyday"]) == 0
+    assert "defaults configured: cto yes, everyday yes" in capsys.readouterr().out
+    edited = agents.read_bytes().replace(b"casual conversation", b"small talk")
+    agents.write_bytes(edited)
+    assert status("codex")["defaults"] == {"cto": "yes", "everyday": "edited"}
+    agents.write_bytes(edited.replace(b"small talk", b"casual conversation"))
+    assert activation.main(["remove", "--host", "codex", "--skill", "everyday", "--apply"]) == 0
+    assert agents.read_bytes() == with_cto
+    assert activation.main(["remove", "--host", "codex", "--apply"]) == 0
+    assert agents.read_bytes() == b"Use short answers.\n"

@@ -112,10 +112,10 @@
     "prompt": "Помоги выбрать новый телефон, покупать буду в Бангкоке."
   },
   {
-    "id": "everyday_negative_general_fact",
-    "kind": "negative_unrelated",
+    "id": "everyday_general_explanation",
+    "kind": "edge_general_question",
     "skill": "skiphow-everyday",
-    "should_select": false,
+    "should_select": true,
     "prompt": "Why does water boil at a lower temperature in the mountains?"
   },
   {
@@ -124,5 +124,82 @@
     "skill": "skiphow-everyday",
     "should_select": false,
     "prompt": "Fix the checkout timeout in this repository and verify the result."
+  },
+  {
+    "id": "negative_everyday_errand",
+    "kind": "negative_outside_code_project",
+    "skill": "skiphow",
+    "should_select": false,
+    "prompt": "Find travel insurance for two months in Thailand under $150 and show me the best two."
+  },
+  {
+    "id": "everyday_document_analysis",
+    "kind": "indirect",
+    "skill": "skiphow-everyday",
+    "should_select": true,
+    "prompt": "Read the lease I attached and tell me what I owe if I leave six months early."
+  },
+  {
+    "id": "everyday_data_analysis",
+    "kind": "indirect",
+    "skill": "skiphow-everyday",
+    "should_select": true,
+    "prompt": "Here is last year's sales spreadsheet. Which three products lost the most margin, and why?"
+  },
+  {
+    "id": "everyday_business_plan",
+    "kind": "indirect",
+    "skill": "skiphow-everyday",
+    "should_select": true,
+    "prompt": "We sell handmade soap online and sales are flat. Propose how to grow next quarter."
+  },
+  {
+    "id": "everyday_writing_non_english",
+    "kind": "indirect",
+    "skill": "skiphow-everyday",
+    "should_select": true,
+    "prompt": "Напиши коммерческое предложение для сети кофеен на поставку наших сиропов."
+  },
+  {
+    "id": "everyday_authorized_action_non_english",
+    "kind": "indirect",
+    "skill": "skiphow-everyday",
+    "should_select": true,
+    "prompt": "Перенеси мою встречу с Иваном на четверг и напиши ему об этом."
+  },
+  {
+    "id": "everyday_device_diagnosis",
+    "kind": "edge_technical_subject_outside_code",
+    "skill": "skiphow-everyday",
+    "should_select": true,
+    "prompt": "My home Wi-Fi drops every evening. Find out why and tell me what to change."
+  },
+  {
+    "id": "everyday_someone_elses_repository",
+    "kind": "edge_technical_subject_outside_code",
+    "skill": "skiphow-everyday",
+    "should_select": true,
+    "prompt": "Look at this open-source note-taking app's repository and tell me whether it is still maintained before I move my notes into it."
+  },
+  {
+    "id": "everyday_negative_casual",
+    "kind": "negative_casual_conversation",
+    "skill": "skiphow-everyday",
+    "should_select": false,
+    "prompt": "Thanks, that was helpful. Have a good evening!"
+  },
+  {
+    "id": "everyday_negative_project_question",
+    "kind": "negative_code_project",
+    "skill": "skiphow-everyday",
+    "should_select": false,
+    "prompt": "Explain how sign-in works in this codebase and where it could break."
+  },
+  {
+    "id": "everyday_negative_code_change_non_english",
+    "kind": "negative_code_project",
+    "skill": "skiphow-everyday",
+    "should_select": false,
+    "prompt": "Добавь в этот репозиторий экспорт отчёта в CSV и проверь результат."
   }
 ]

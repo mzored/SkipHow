@@ -81,7 +81,7 @@ The [workflow guide](docs/guide.md#recurring-workflows) has an example request f
 
 ## Everyday outcomes
 
-`skiphow-everyday` brings the same split to work outside code: research that ends in a choice, purchases, travel, documents, mail, calendar, tasks, and paperwork. You keep decisions about money, commitments, what goes out in your name, risk, and privacy. The agent owns the method and checks the result where it lives. Paying, booking, sending, submitting, sharing, and deleting wait for your explicit yes or a standing permission you gave, such as a spending limit. The skill stands alone, so it works without the CTO kernel, and hands any code work to it. The [owner guide](docs/guide.md#everyday-outcomes) has examples.
+`skiphow-everyday` brings the same split to everything outside code: questions and explanations, research and comparisons, analysis of documents and data, plans, writing, purchases, travel, mail, calendar, tasks, and paperwork. A plain question gets a plain answer. You keep decisions about money, commitments, what goes out in your name, risk, and privacy. The agent owns the method and checks the result where it lives. Paying, booking, sending, submitting, sharing, and deleting wait for your explicit yes or a standing permission you gave, such as a spending limit. The skill stands alone, so it works without the CTO kernel, and hands any code work to it. One opt-in block makes it the default outside code. The [owner guide](docs/guide.md#everyday-outcomes) has examples.
 
 ## Authority and evidence
 

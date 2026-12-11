@@ -4,8 +4,8 @@
 
 | Version | Supported |
 | --- | --- |
-| 7.1.x | Yes |
-| 4.0.x through 7.0.x | No. Upgrade to 7.1.x. When coming from 5.x or earlier, review the 7.0 engineering standard and the 6.0 iteration defaults. Existing authorization stays unchanged. |
+| 7.2.x | Yes |
+| 4.0.x through 7.1.x | No. Upgrade to 7.2.x. When coming from 5.x or earlier, review the 7.0 engineering standard and the 6.0 iteration defaults. Existing authorization stays unchanged. |
 | 3.0.x and earlier | No |
 
 Security review covers the packaged skills, their linked playbooks, host manifests, marketplace metadata, release checks, and documented authority boundaries. Codex, Claude Code, GitHub, Git, operating systems, and third-party services keep their own security policies.
