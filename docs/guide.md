@@ -22,7 +22,7 @@ claude plugin install skiphow@skiphow
 
 To update, run `codex plugin marketplace upgrade skiphow` and then `codex plugin add skiphow@skiphow`. In Claude Code, run `claude plugin marketplace update skiphow` and then `claude plugin update skiphow@skiphow`. Start a new session after you install or update.
 
-To uninstall, first ask SkipHow to disable itself. Then run `codex plugin remove skiphow@skiphow` or `claude plugin uninstall skiphow@skiphow`. Removing the plugin first leaves the activation block asking the host to load a skill that is gone.
+To uninstall, first ask SkipHow to disable itself, and the everyday default too if you turned it on. Then run `codex plugin remove skiphow@skiphow` or `claude plugin uninstall skiphow@skiphow`. Removing the plugin first leaves the activation block asking the host to load a skill that is gone.
 
 ## Activate it
 
@@ -94,7 +94,21 @@ Whether the agent picks a workflow itself is `UNVERIFIED`.
 
 ## Everyday outcomes
 
-Not every outcome is a code change. `skiphow-everyday` handles the rest the same way: you say what should be true, and the agent owns how it gets done. Call it by name, `$skiphow-everyday` in Codex or `/skiphow:skiphow-everyday` in Claude Code, or let the host pick it from its description. If the host does not pick it on its own, a line in your personal instructions, such as `Use skiphow-everyday for everyday tasks outside code.`, asks it to. The activation block covers project requests only and does not route everyday ones. The skill reads no other file, so it also works where it is added on its own.
+Not every outcome is a code change. `skiphow-everyday` handles everything else the same way, from a quick question or an explanation to research, an analysis of a contract or a spreadsheet, a plan, a finished letter, or an errand in your accounts: you say what should be true, and the agent owns how it gets done. A technical subject does not make a task engineering, so setting up a device or sizing up someone else's repository stays here. Call it by name, `$skiphow-everyday` in Codex or `/skiphow:skiphow-everyday` in Claude Code, or let the host pick it from its description.
+
+To make it the default for everything outside code, ask once in a new session:
+
+```text
+$skiphow Enable SkipHow Everyday as my default for requests outside code on this machine.
+```
+
+The agent shows the exact change and, after you confirm, writes a second marked block beside the CTO one. The two are independent: enabling SkipHow as your CTO does not turn this one on, and you can check or disable either alone. To turn it on by hand, append this line instead, and use the line or the managed block, never both:
+
+```text
+For requests outside a code project, load the installed skiphow-everyday skill first and use it as the policy for the owner's outcome. Do not load it for casual conversation.
+```
+
+The skill reads no other file, so it also works where it is added on its own, and there the line by hand is the way to make it the default.
 
 ```text
 Find travel insurance for two months in Thailand under $150 and show me the best two.
@@ -102,17 +116,19 @@ Find travel insurance for two months in Thailand under $150 and show me the best
 Turn this week's unanswered email into drafts. I will send them myself.
 
 Our office lease ends in March. Find out what notice we owe and put the deadline on my calendar.
+
+Read this supplier contract and tell me what it commits us to and where it is risky.
 ```
 
 | Request | What the agent may do |
 | --- | --- |
-| Ask, compare, check, recommend, or plan | Read what the task needs and report |
-| Prepare, organize, or do | Write drafts, notes, files in your folders, holds on your own calendar, and items in your own task list |
+| Ask, explain, analyze, compare, diagnose, check, recommend, or plan | Read what the task needs and report |
+| Write, make, prepare, organize, or do | Write drafts, notes, files in your folders, holds on your own calendar, and items in your own task list |
 | Pay, book, subscribe, send, reply, invite, submit, sign, cancel, share, delete, or change account settings | Act within a standing permission you gave, such as a spending limit, and report it. Otherwise prepare it to the last step, show what it will do, and wait for your explicit yes to that action |
 
 You enter passwords, one-time codes, and full card numbers yourself, or your password manager does. Before a payment, the agent checks the payee and bank details against an earlier record.
 
-It asks only about money, commitments, what goes out in your name, risk, privacy, and taste, each time with a recommended answer, and first looks in your mail, files, and calendar for what it needs. It checks prices, rules, and deadlines at their current source, and checks the result where it lives, such as the event on your calendar or the recipients of a draft. When you ask it to prepare or do something, it keeps lasting preferences where your host remembers things or where you keep notes, and when that work waits on a reply or a date, it leaves one dated item in your task list or calendar. It adds no subscriptions, recurring reminders, or trackers the outcome does not need. When the work turns into a change to a code project, it hands that part to the CTO kernel. The [skill](../plugins/skiphow/skills/skiphow-everyday/SKILL.md) is the governing text, and this behavior is `UNVERIFIED`.
+It answers a plain question plainly. It asks only about money, commitments, what goes out in your name, risk, privacy, and taste, each time with a recommended answer, and first looks in your mail, files, and calendar for what it needs. It tells you when a premise of yours is wrong, and weighs an option you name by the same measures as the others. It checks prices, rules, and deadlines at their current source, and checks the result where it lives, such as the event on your calendar or the recipients of a draft. When you ask it to prepare or do something, it keeps lasting preferences where your host remembers things or where you keep notes, and when that work waits on a reply or a date, it leaves one dated item in your task list or calendar. A remembered preference never counts as permission. After a timeout or an unclear answer to a payment, order, booking, or message, it checks whether the action went through before doing anything again, and reports it as uncertain when it cannot tell. It adds no subscriptions, recurring reminders, or trackers the outcome does not need. When the work turns into a change to a code project, it hands that part to the CTO kernel. The [skill](../plugins/skiphow/skills/skiphow-everyday/SKILL.md) is the governing text, and this behavior is `UNVERIFIED`.
 
 ## Know what your request allows
 

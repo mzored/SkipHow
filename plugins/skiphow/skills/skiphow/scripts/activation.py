@@ -1,8 +1,15 @@
 #!/usr/bin/env python3
 """Enable, check, or disable SkipHow's default governance in the instruction file a host reads.
 
+Each default is its own owned block, chosen with ``--skill``: the CTO kernel for
+current-project requests, and ``skiphow-everyday`` for requests outside a code
+project. Each is located on its own, and changing one keeps the other's text.
+When one block directly follows the other, removing the first hands its
+separator and created flags to the second's start marker, so removing both in
+either order restores the original file.
+
 The helper resolves the trusted user instruction file the way the host itself
-discovers it, so the owned activation block lands where the host will read it:
+discovers it, so an owned activation block lands where the host will read it:
 
 - Codex reads ``AGENTS.override.md`` in its home when that file exists and is
   not empty, and ``AGENTS.md`` otherwise; ``CODEX_HOME`` relocates the home.
@@ -42,9 +49,40 @@ ACTIVATION = (
     "action and use it as the adaptive virtual CTO policy. Do not load it for unrelated "
     "conversation or for a request that only discusses SkipHow without adopting it."
 )
-MARKER = b"<!-- skiphow activation"
-END = b"<!-- /skiphow activation -->\n"
-START = re.compile(rb"<!-- skiphow activation v1 separator=([01]) created=([01]) -->\n")
+EVERYDAY_ACTIVATION = (
+    "For requests outside a code project, load the installed skiphow-everyday skill first and "
+    "use it as the policy for the owner's outcome. Do not load it for casual conversation."
+)
+
+
+@dataclass(frozen=True)
+class Block:
+    """One owned block: the name its markers carry and the exact text between them."""
+
+    name: str
+    text: str
+
+    @property
+    def marker(self) -> bytes:
+        return f"<!-- {self.name} activation".encode()
+
+    @property
+    def closing(self) -> bytes:
+        return f"<!-- /{self.name} activation".encode()
+
+    @property
+    def end(self) -> bytes:
+        return self.closing + b" -->\n"
+
+    @property
+    def start(self) -> re.Pattern[bytes]:
+        return re.compile(re.escape(self.marker) + rb" v1 separator=([01]) created=([01]) -->\n")
+
+
+# Neither block's markers contain the other's, so each is located on its own and a
+# helper that predates the everyday block still reads the CTO block beside it.
+CTO = Block("skiphow", ACTIVATION)
+BLOCKS = {"cto": CTO, "everyday": Block("skiphow-everyday", EVERYDAY_ACTIVATION)}
 HOSTS = ("codex", "claude-code")
 PLUGIN_ID = "skiphow@skiphow"
 MANAGED_POLICY = {
@@ -59,44 +97,68 @@ MANAGED_POLICY = {
 LOADING_NOTE = "Runtime loading is observed only in a fresh session; no configuration check proves it."
 
 
-def locate(data: bytes) -> tuple[int, int, bool] | None:
+def locate(data: bytes, block: Block = CTO) -> tuple[int, int, bool] | None:
     """Accept only the exact block we own; leave edits for human inspection."""
-    if MARKER not in data and b"<!-- /skiphow activation" not in data:
+    if block.marker not in data and block.closing not in data:
         return None
-    matches = list(START.finditer(data))
-    if len(matches) != 1 or data.count(MARKER) != 1 or data.count(b"<!-- /skiphow activation") != 1:
+    matches = list(block.start.finditer(data))
+    if len(matches) != 1 or data.count(block.marker) != 1 or data.count(block.closing) != 1:
         raise ValueError("Activation markers are edited, incomplete, or duplicated; inspect the file.")
     match = matches[0]
-    body = ACTIVATION.encode("utf-8") + b"\n" + END
+    body = block.text.encode("utf-8") + b"\n" + block.end
     end = match.end() + len(body)
     if data[match.end():end] != body:
         raise ValueError("The owned activation block was edited; inspect it before changing it.")
     start = match.start()
     if match.group(1) == b"1":
-        if start == 0 or data[start - 1:start] != b"\n":
+        # A newline that ends another owned block is that block's, not this one's separator.
+        claimed = any(data[:start].endswith(other.end) for other in BLOCKS.values() if other is not block)
+        if start == 0 or data[start - 1:start] != b"\n" or claimed:
             raise ValueError("The owned activation separator was edited; inspect the file.")
         start -= 1
     return start, end, match.group(2) == b"1"
 
 
-def transform(original: bytes | None, action: str) -> bytes | None:
+def successor(suffix: bytes, removed: Block) -> tuple[Block, bool] | None:
+    """The other owned block, when it starts exactly where the removed one ended, and its created flag."""
+    for other in BLOCKS.values():
+        if other is not removed and suffix.startswith(other.marker):
+            try:
+                found = locate(suffix, other)
+            except ValueError:
+                return None
+            return (other, found[2]) if found else None
+    return None
+
+
+def transform(original: bytes | None, action: str, block: Block = CTO) -> bytes | None:
     data = original if original is not None else b""
     data.decode("utf-8")
-    block = locate(data)
+    found = locate(data, block)
     if action == "remove":
-        if block is None:
+        if found is None:
             return original
-        start, end, created = block
+        start, end, created = found
         prefix, suffix = data[:start], data[end:]
+        heir = successor(suffix, block)
+        if heir is not None:
+            # The owned block right after this one takes its place and its flags, so the
+            # two defaults can be removed in either order and still restore the original.
+            other, other_created = heir
+            separated = not data.startswith(block.marker, start)
+            header = other.marker + f" v1 separator={int(separated)} created={int(created or other_created)} -->\n".encode()
+            return prefix + (b"\n" if separated else b"") + header + suffix[other.start.match(suffix).end():]
         needs_separator = prefix and suffix and not prefix.endswith((b"\n", b"\r")) and not suffix.startswith((b"\n", b"\r"))
         separator = b"\n" if needs_separator else b""
         remaining = prefix + separator + suffix
         return None if created and not remaining else remaining
-    if block is not None:
+    if found is not None:
         return original
+    if any(data.endswith(other.end[:-1]) for other in BLOCKS.values() if other is not block):
+        raise ValueError("The other owned block lost its final newline; inspect the file.")
     separator = bool(data and not data.endswith(b"\n"))
-    start = f"<!-- skiphow activation v1 separator={int(separator)} created={int(original is None)} -->\n"
-    return data + (b"\n" if separator else b"") + start.encode() + ACTIVATION.encode() + b"\n" + END
+    start = block.marker + f" v1 separator={int(separator)} created={int(original is None)} -->\n".encode()
+    return data + (b"\n" if separator else b"") + start + block.text.encode() + b"\n" + block.end
 
 
 def atomic_write(target: Path, original: bytes | None, changed: bytes) -> None:
@@ -254,23 +316,31 @@ def read(target: Path) -> bytes | None:
     return target.read_bytes() if target.exists() else None
 
 
-def block_state(target: Path) -> str:
+def block_state(target: Path, block: Block = CTO) -> str:
     """Inspect a file, following a link for inspection only; writes never follow links."""
     if not target.exists():
         return "missing"
     try:
         data = target.read_bytes()
-        return "present" if locate(data) else "absent"
+        return "present" if locate(data, block) else "absent"
     except (OSError, ValueError, UnicodeError):
         return "edited"
 
 
-def status_report(layout: Layout) -> dict:
-    states = {str(path): block_state(path) for path in layout.candidates}
+def default_state(layout: Layout, block: Block) -> str:
+    """Whether a default is on in a file the host reads; edited means its block needs inspection."""
+    states = {block_state(path, block) for path in layout.read_by_host}
+    return "edited" if "edited" in states else "yes" if "present" in states else "no"
+
+
+def status_report(layout: Layout, block: Block = CTO) -> dict:
+    states = {str(path): block_state(path, block) for path in layout.candidates}
     read_paths = {str(path) for path in layout.read_by_host}
     present = [path for path, state in states.items() if state == "present"]
     active = [path for path in present if path in read_paths]
     return {
+        "skill": block.name,
+        "defaults": {name: default_state(layout, each) for name, each in BLOCKS.items()},
         "host": layout.host,
         "home": str(layout.home) if layout.home else None,
         "effective_file": str(layout.effective),
@@ -292,19 +362,22 @@ def status_report(layout: Layout) -> dict:
 def print_status(report: dict) -> None:
     if report["host"]:
         print(f"host: {report['host']} (home {report['home']})")
+    print(f"skill: {report['skill']}")
     print(f"effective file: {report['effective_file']}")
     for path, state in report["block"].items():
         suffix = "" if path in report["read_by_host"] else " (not read by the host for every project)"
-        print(f"{path}: owned activation block {state}{suffix}.")
+        print(f"{path}: owned {report['skill']} activation block {state}{suffix}.")
+    flag = "".join(f" --skill {key}" for key, each in BLOCKS.items() if each.name == report["skill"] and each is not CTO)
     if report["shadowed_blocks"]:
-        print("A block exists in a file the host does not read; run install to move it, or remove to delete it.")
+        print(f"A block exists in a file the host does not read; run install{flag} to move it, or remove{flag} to delete it.")
     if report["duplicate_blocks"]:
-        print("More than one file the host reads holds the block; install consolidates it into the effective file.")
+        print(f"More than one file the host reads holds the block; install{flag} consolidates it into the effective file.")
     if report["edited_blocks"]:
         print("An edited or duplicated block needs inspection before the helper will change that file.")
     if report["linked_files"]:
         print("Linked files are inspected but never edited by the helper: " + ", ".join(report["linked_files"]))
     print(f"configured in a file the host reads: {'yes' if report['configured'] else 'no'}")
+    print("defaults configured: " + ", ".join(f"{name} {state}" for name, state in report["defaults"].items()))
     print(f"plugin availability: {report['availability']}")
     for path in report["managed_policy"]:
         print(f"managed policy present: {path} (loads before user instructions and may restrict plugins; not evaluated here)")
@@ -313,17 +386,17 @@ def print_status(report: dict) -> None:
     print("Installed package availability and runtime loading are UNVERIFIED by this check. " + LOADING_NOTE)
 
 
-def plan(layout: Layout, action: str) -> list[tuple[Path, bytes | None, bytes | None]]:
+def plan(layout: Layout, action: str, block: Block = CTO) -> list[tuple[Path, bytes | None, bytes | None]]:
     """Return (path, original, changed) for every file the action touches."""
     changes = []
     for path in layout.candidates:
         wanted = action if path == layout.effective else "remove"
         if path != layout.effective and linked(path):
-            if block_state(path) == "present":
+            if block_state(path, block) == "present":
                 print(f"{path}: linked file holds the block and is left in place; edit its target yourself.", file=sys.stderr)
             continue
         original = read(path)
-        changed = transform(original, wanted)
+        changed = transform(original, wanted, block)
         if changed != original:
             changes.append((path, original, changed))
     return changes
@@ -359,6 +432,12 @@ def main(argv: list[str] | None = None) -> int:
     where = parser.add_mutually_exclusive_group(required=True)
     where.add_argument("--host", choices=HOSTS, help="Resolve the file this host reads")
     where.add_argument("--target", type=Path, help="Explicit trusted user instruction file")
+    parser.add_argument(
+        "--skill",
+        choices=tuple(BLOCKS),
+        default="cto",
+        help="Whose default to manage: cto for current-project requests, everyday for requests outside a code project",
+    )
     parser.add_argument("--apply", action="store_true", help="Apply the displayed change; default is preview only")
     parser.add_argument("--json", action="store_true", help="Print the status report as JSON")
     args = parser.parse_args(argv)
@@ -367,15 +446,16 @@ def main(argv: list[str] | None = None) -> int:
     if args.action == "status" and args.apply:
         parser.error("status is read-only")
     try:
+        block = BLOCKS[args.skill]
         layout = resolve(args.host) if args.host else explicit(args.target.expanduser().absolute())
         if args.action == "status":
-            report = status_report(layout)
+            report = status_report(layout, block)
             if args.json:
                 print(json.dumps(report, indent=2))
             else:
                 print_status(report)
             return 0
-        changes = plan(layout, args.action)
+        changes = plan(layout, args.action, block)
         if not changes:
             print(f"{layout.effective}: no change.")
             return 0
