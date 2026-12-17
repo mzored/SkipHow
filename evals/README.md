@@ -20,7 +20,7 @@ Every case and scenario in the current files is unrun and `UNVERIFIED`. The 4.0.
 
 ## What the checks prove
 
-A model run never gates a pull request. `python scripts/check.py` and [`../tests/test_evals_corpus.py`](../tests/test_evals_corpus.py) are deterministic and offline. They check that every case has its fields, names an existing fixture, links into the shipped contract, and has a satisfiable path. They also check that each receipt binds to a declared case, prompt, fixture, host, arm, and trial, and that status and evidence derive from the runs. Suite completion stays a coverage state, never a behavioral label.
+A model run never gates a pull request. `python scripts/check.py` and [`../tests/test_evals_corpus.py`](../tests/test_evals_corpus.py) are deterministic and offline. They check that every case has its fields, names an existing fixture, links into the shipped contract, and has a satisfiable path, and that each retained receipt directory's declared claim statuses match the derived ones. Suite completion stays a coverage state, never a behavioral label.
 
 A passing check says the corpus is well formed. It never says what a model does, and it moves no line in `docs/evidence.md` toward `Observed`. A paid receipt needs the owner's authorization, under [`../AGENTS.md`](../AGENTS.md#evidence).
 
@@ -66,7 +66,7 @@ Each receipt directory holds a `claims.json` naming, per claim, the records and 
 python scripts/claim_eligibility.py evals/receipts/isolated-host-420-20260906
 ```
 
-`--check-declared` exits nonzero when a declared status differs from the derived one, and [`../tests/test_claim_eligibility.py`](../tests/test_claim_eligibility.py) makes that comparison for every retained directory. A per-claim `Observed` never supplies canonical suite coverage in `cto-cases.json`.
+`--check-declared` exits nonzero when a declared status differs from the derived one, and [`../tests/test_evals_corpus.py`](../tests/test_evals_corpus.py) makes that comparison for every retained directory. A per-claim `Observed` never supplies canonical suite coverage in `cto-cases.json`.
 
 ## What the validator rejects
 
