@@ -71,11 +71,10 @@ def test_evidence_page_scope_is_bound_to_the_current_ledger(tmp_path: Path) -> N
     shutil.copytree(ROOT / "site", site)
     evidence = site / "evidence/index.html"
     text = evidence.read_text(encoding="utf-8")
-    version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
-    marker = f'data-current-package="{version}"'
+    marker = 'data-current-observed-scenarios="0"'
     assert marker in text
     evidence.write_text(
-        text.replace(marker, 'data-current-package="0.0.0"', 1),
+        text.replace(marker, 'data-current-observed-scenarios="999"', 1),
         encoding="utf-8",
     )
     with patch.object(check, "SITE_ROOT", site):

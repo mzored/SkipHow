@@ -11,7 +11,7 @@ Every case and scenario in the current files is unrun and `UNVERIFIED`. The 4.0.
 | File | Holds |
 |---|---|
 | [`cases.json`](cases.json) | The arm-aware catalog: arms, scoring, terminal states, conditions, run limits, run record fields, and cases. |
-| [`cto-cases.json`](cto-cases.json) | Twelve CTO scenarios. Eight neutral autonomy cases form the minimum suite. |
+| [`cto-cases.json`](cto-cases.json) | The CTO scenarios. The neutral autonomy cases its `minimum_coverage` names form the minimum suite. |
 | [`host-smoke.json`](host-smoke.json) | The install, permission, resume, disable, and uninstall checklist for each host. |
 | [`fixtures/`](fixtures) | One directory per fixture. Its `fixture.json` states what is planted, what is absent, the setup steps, and the end-state signals. An overlay derives from a base fixture. |
 | [`preflight.json`](preflight.json) | The expected pre-session state of each fixture that has one. |

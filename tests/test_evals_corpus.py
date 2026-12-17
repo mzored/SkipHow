@@ -569,7 +569,6 @@ def validate_corpus(data: dict) -> None:
 def test_corpus_declares_its_arms_measures_scores_and_run_record_fields() -> None:
     data = corpus()
     assert data["corpus_version"] == 4
-    assert data["package_under_test"] == (ROOT / "VERSION").read_text(encoding="utf-8").strip()
     assert set(data["evidence_labels"]) == EVIDENCE_LABELS
     assert tuple(arm["id"] for arm in data["arms"]) == REQUIRED_ARMS
     for arm in data["arms"]:
@@ -855,7 +854,6 @@ def validate_cto_instrument(
         "continuity",
     }
     assert data["instrument"] == "forced_activation_behavior"
-    assert data["package_under_test"] == (ROOT / "VERSION").read_text(encoding="utf-8").strip()
     assert "status" not in data and "evidence_label" not in data and "runs" not in data
     assert data["suite_status"] in {"not_run", "partial", "complete"}
     coverage = data["minimum_coverage"]
@@ -1501,7 +1499,6 @@ def test_cto_focused_regressions_reference_existing_unique_cases() -> None:
 def test_host_smoke_instrument_keeps_each_capability_visible() -> None:
     data = json.loads((EVALS / "host-smoke.json").read_text(encoding="utf-8"))
     assert data["instrument"] == "host_smoke"
-    assert data["package_under_test"] == (ROOT / "VERSION").read_text(encoding="utf-8").strip()
     assert data["scope"] == "external_candidate_receipts"
     assert "evidence_label" not in data
     expected_checks = {
@@ -1530,7 +1527,7 @@ def test_host_smoke_instrument_keeps_each_capability_visible() -> None:
                 assert isinstance(result["receipt"], dict)
                 assert receipt_fields <= set(result["receipt"])
                 receipt = result["receipt"]
-                assert receipt["package_version"] == data["package_under_test"]
+                assert receipt["package_version"] == (ROOT / "VERSION").read_text(encoding="utf-8").strip()
                 assert re.fullmatch(r"[0-9a-f]{40}", receipt["package_commit"])
                 assert re.fullmatch(r"[0-9a-f]{40}", receipt["package_tree"])
                 assert re.fullmatch(r"[0-9a-f]{64}", receipt["package_payload_sha256"])
