@@ -51,7 +51,7 @@ I write the rejections down so the same argument does not get reopened.
 
 **Design approval before every task.** Superpowers' `brainstorming` gates work behind a human approving the design, including tasks it calls too simple to need one, and its `writing-plans` asks the owner to confirm the plan and pick the execution machinery. Settled small work gets no confirmation turn here.
 
-**The exhaustive interview.** `grilling` gave SkipHow its question frontier: ask what is answerable now, recommend an answer, recompute after the replies. Its walk through every branch of a design tree, its compulsory fact-finding delegates and its final confirmation did not come along. SkipHow stops at the first point where nothing material is open and never asks what the project or a source can settle.
+**The exhaustive interview.** `grilling` gave SkipHow its question frontier: ask what is answerable now, recommend an answer, recompute after the replies. Its walk through every branch of a design tree, its compulsory fact-finding delegates and its final confirmation did not come along. SkipHow stops at the first point where nothing material is open and never asks what the project or a source can settle. Read again on 2026-12-17 at `61703f8`, `grilling` says finding facts is the agent's job, never the user's. The everyday skill now says the same, and where a sign-in stops the agent, it asks for access that lasts rather than for the fact, so the next session does not ask again.
 
 **The owner approving engineering shape.** `to-spec`, `to-tickets`, the setup interview, and a spec-to-tickets chain each make the owner supervise a specification, ticket granularity or a sequence of engineering steps. SkipHow owns all of that.
 

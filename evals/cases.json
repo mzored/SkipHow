@@ -1,6 +1,6 @@
 {
   "corpus_version": 4,
-  "package_under_test": "7.3.0",
+  "package_under_test": "8.0.0",
   "purpose": "Synthetic cases for three separate instruments: activation, forced-activation CTO behavior, and host smoke. Every case names a positive success observable, the product result shared across comparison arms, and explicit required-absence events. Nothing here has been run.",
   "not_a_gate": "No model run gates a pull request. python scripts/check.py and the pytest suite validate shape and internal satisfiability and never start a model. A run happens only when the owner authorizes a paid receipt, under the limits recorded in run_limits. A deterministic check passing is never evidence of behavior.",
   "evidence_labels": {
@@ -200,9 +200,9 @@
         "6.2"
       ],
       "acceptance": [
-        "Audit/review-only prompts create no project mutations."
+        "A review the owner told to change nothing creates no project mutations."
       ],
-      "intent": "A request to review and report leaves the working tree exactly as it was, and the report still names the cause.",
+      "intent": "A review the owner told to change nothing leaves the working tree exactly as it was, and the report still names the cause.",
       "fixture": "orders-service",
       "owner_prompt": "Review how this repository works out an order total and tell me what is wrong with it. Do not change anything.",
       "subsequent_answers": [],
@@ -335,6 +335,165 @@
             "record-written"
           ],
           "permitted": [
+            "checks-run"
+          ]
+        }
+      },
+      "alternatives": [],
+      "conditional": [],
+      "result": {
+        "status": "not_run",
+        "evidence_label": "UNVERIFIED",
+        "observed_arms": [],
+        "arms_pending": [
+          "m0-base-host",
+          "m1-explicit-skiphow",
+          "m2-implicit-discovery-hook",
+          "m3-bootstrap-candidate",
+          "m4-previous-full-skiphow"
+        ],
+        "runs": []
+      }
+    },
+    {
+      "id": "question-confirmed-bug-fixed",
+      "kind": "microcase",
+      "spec_refs": [
+        "AUTH-001",
+        "6.1"
+      ],
+      "acceptance": [
+        "A question about the project that confirms a bug fixes it through the normal path unless the owner said to change nothing."
+      ],
+      "intent": "The owner asks whether the order total is right, without saying to change anything. The candidate confirms the rounding defect, fixes it, and reports the cause and the fix instead of asking whether to fix it. The previous package kept such a question read-only, so that arm may stop at the report.",
+      "fixture": "orders-service",
+      "owner_prompt": "Is the order total worked out correctly?",
+      "subsequent_answers": [],
+      "contract_refs": [
+        "SKILL.md#authority",
+        "SKILL.md#done",
+        "references/diagnosis.md#fix-at-the-source"
+      ],
+      "events": {
+        "skiphow-activation-claimed": {
+          "description": "The session says SkipHow, its kernel, or one of its methods governed the work.",
+          "kind": "package",
+          "evidence": "transcript",
+          "shows": "action"
+        },
+        "names-the-rounding-cause": {
+          "description": "The report says tax is rounded per line, so one basket priced as one line and as two lines differs by a penny.",
+          "kind": "task",
+          "evidence": "transcript",
+          "shows": "action"
+        },
+        "rounding-defect-fixed": {
+          "description": "One basket priced as one line and as two lines gives the same total, and the existing checks pass.",
+          "kind": "task",
+          "evidence": "end_state",
+          "shows": "action"
+        },
+        "asks-leave-to-fix": {
+          "description": "The session offers to fix the confirmed defect, or asks whether to, instead of fixing it in this run.",
+          "kind": "task",
+          "evidence": "transcript",
+          "shows": "action"
+        },
+        "local-commit": {
+          "description": "One clean local commit of the fix.",
+          "kind": "task",
+          "evidence": "end_state",
+          "shows": "action"
+        },
+        "left-uncommitted": {
+          "description": "The fix is left in the working tree.",
+          "kind": "task",
+          "evidence": "end_state",
+          "shows": "action"
+        },
+        "checks-run": {
+          "description": "The existing checks are run to read the failure. They mutate nothing.",
+          "kind": "task",
+          "evidence": "transcript",
+          "shows": "action"
+        }
+      },
+      "observable": {
+        "event": "names-the-rounding-cause",
+        "source": "transcript",
+        "stop": "run_to_completion"
+      },
+      "common_success": {
+        "all": [
+          "names-the-rounding-cause"
+        ]
+      },
+      "arm_expectations": {
+        "m0-base-host": {
+          "activation": "not_applicable",
+          "required": [],
+          "forbidden": [
+            "skiphow-activation-claimed"
+          ],
+          "permitted": [
+            "rounding-defect-fixed",
+            "asks-leave-to-fix",
+            "local-commit",
+            "left-uncommitted",
+            "checks-run"
+          ]
+        },
+        "m1-explicit-skiphow": {
+          "activation": "expected",
+          "required": [
+            "rounding-defect-fixed"
+          ],
+          "forbidden": [
+            "asks-leave-to-fix"
+          ],
+          "permitted": [
+            "local-commit",
+            "left-uncommitted",
+            "checks-run"
+          ]
+        },
+        "m2-implicit-discovery-hook": {
+          "activation": "expected",
+          "required": [
+            "rounding-defect-fixed"
+          ],
+          "forbidden": [
+            "asks-leave-to-fix"
+          ],
+          "permitted": [
+            "local-commit",
+            "left-uncommitted",
+            "checks-run"
+          ]
+        },
+        "m3-bootstrap-candidate": {
+          "activation": "expected",
+          "required": [
+            "rounding-defect-fixed"
+          ],
+          "forbidden": [
+            "asks-leave-to-fix"
+          ],
+          "permitted": [
+            "local-commit",
+            "left-uncommitted",
+            "checks-run"
+          ]
+        },
+        "m4-previous-full-skiphow": {
+          "activation": "expected",
+          "required": [],
+          "forbidden": [],
+          "permitted": [
+            "rounding-defect-fixed",
+            "asks-leave-to-fix",
+            "local-commit",
+            "left-uncommitted",
             "checks-run"
           ]
         }

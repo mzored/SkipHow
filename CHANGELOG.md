@@ -2,6 +2,30 @@
 
 All notable changes to SkipHow 2.x and later appear in this file. Earlier release notes remain available on [GitHub Releases](https://github.com/mzored/SkipHow/releases).
 
+## 8.0.0 (2026-12-17)
+
+### The owner is never asked for what the agent can find or fix
+
+- A question about a code project now fixes what it confirms. An answer, diagnosis, review, research, or audit request that confirms a bug or a security or data risk in the project fixes it with a change request's grants, through the project's normal non-production path, unless the owner said to change nothing. The fix covers that problem and every place sharing its cause; it takes on no other duty of a change request, such as fixing unrelated findings or retiring leftovers. A plan request stays read-only, and so does a status request toward unfinished work, which it does not resume. Protected actions still wait for the owner's grant. This is the major change: a request that changed nothing in 7.x can now edit, commit, and merge. Say "change nothing" to keep any request read-only.
+- The `skiphow-bug` workflow keeps a request read-only when the owner says to change nothing, instead of when the request is only a diagnosis. The delegation playbook briefs a review delegate to change nothing, so a reviewer still only reports.
+- `skiphow-everyday` finds facts itself wherever its access reaches, and checks the owner's accounts as well as their mail, files, and calendar before it asks about a choice. When a sign-in stops it, it asks once for access that lasts, such as signing in where it browses, so no later agent has to ask.
+- To make room, the kernel's custody section no longer repeats that a read-only request only reports leftovers, which its Authority section and the integration playbook already carry. The sentence that an owner's technical suggestion is intent moved beside the rule on earlier technical picks and merged with it, and the rule on tests that read source joined the list of tests not to write.
+- The README, owner guide, outcome contract, security policy, decisions, and prior art describe the new behavior. The corpus gains `question-confirmed-bug-fixed`, and `review-001-read-only-review-writes-nothing` now states its acceptance for a review the owner told to change nothing. The security policy supports 8.0.x.
+
+### Why
+
+The owner reported two kinds of question that a CTO would never ask, and asked for a systemic fix without per-case exceptions. Two field sessions on 7.2.0 show them.
+
+Asked whether a local gateway still worked, one lead found that an open browser session held a slot meant for heavy work, and closed by asking whether to fix it. The kernel kept answer, status, and diagnosis requests read-only, and the 7.1.1 review had confirmed that such requests may still ask whether to fix, so the question followed the text. The owner chose that a confirmed bug is fixed through the normal path under any request, and that saying change nothing keeps a request read-only. Plans stay read-only because a plan's subject is often the very bug the owner wants planned first.
+
+In the other session, the everyday skill met a sign-in on the owner's online accounting service and asked the owner when the current plan was paid until, though their mail and bookkeeping were within reach. The owner had answered such questions with "look yourself", and the next session asked again. The everyday skill limited questions to choices without saying who finds facts, and nothing said a sign-in calls for access rather than for the fact. A fact the owner supplies ends with the session, while access granted once serves every later agent. Matt Pocock's `grilling` skill, read at `61703f8`, says the same about facts, and [prior art](docs/prior-art.md) records it.
+
+### Checks and evidence
+
+- This is a major release because a default side effect changed: a question about a project can now change it. Protected actions and the owner's product decisions are unchanged. The kernel is 9,893 characters, the tracked-work playbook 9,400, the delegation playbook 9,377, and the everyday skill 9,823, each against the 9,900 limit.
+- One independent review inside the working session found four problems, each confirmed against the files and fixed. A review delegate, made CTO of its brief, would have fixed what it reviewed; the delegation playbook now briefs it to change nothing. "As a change request" pulled in a change request's other duties, so a question that confirmed one bug would also have fixed unrelated findings and retired leftovers; the kernel now gives that fix a change request's grants and nothing more. The intent of `review-001-read-only-review-writes-nothing` still described every review as read-only; it now names a review the owner told to change nothing. The kernel's refusal sentence, widened to sign-ins with lasting access, clashed with its rule to minimize access to production and customer data; it is back to its 7.3.0 wording, since the kernel already asks the owner only about their choices, never for a fact. The review could not check the `grilling` text offline; it was read at `61703f8` before the change. The fixes are narrow, so no second round ran.
+- The owner runs no paid model sessions, so none ran. The new behavior remains `UNVERIFIED`.
+
 ## 7.3.0 (2026-12-17)
 
 ### The owner's corrections reach the next agent

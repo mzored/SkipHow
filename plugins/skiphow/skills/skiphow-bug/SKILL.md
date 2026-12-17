@@ -1,6 +1,6 @@
 ---
 name: skiphow-bug
-description: Find and fix a reported defect at its cause, including the sibling paths that share that cause. Use for bug fixes and recurring failures; a diagnosis-only request stays read-only. If context was compacted while this workflow governed, reopen this file and the SkipHow CTO skill before the next consequential action.
+description: Find and fix a reported defect at its cause, including the sibling paths that share that cause. Use for bug fixes and recurring failures; a request to change nothing stays read-only. If context was compacted while this workflow governed, reopen this file and the SkipHow CTO skill before the next consequential action.
 ---
 
 # SkipHow bug
@@ -9,7 +9,7 @@ Fix the reported defect at its cause, together with every other path the same ca
 
 ## Diagnose first
 
-Make no fix until [diagnosis](../skiphow/references/diagnosis.md) shows the cause. If users are being hurt now, contain the harm first with a reversible step such as a revert, under the kernel's grants, and keep the evidence. A diagnosis-only request ends here with the cause, how you showed it, and the fix you would make.
+Make no fix until [diagnosis](../skiphow/references/diagnosis.md) shows the cause. If users are being hurt now, contain the harm first with a reversible step such as a revert, under the kernel's grants, and keep the evidence. A request to change nothing ends here with the cause, how you showed it, and the fix you would make.
 
 ## Fix the cause
 
