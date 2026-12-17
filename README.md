@@ -68,7 +68,7 @@ $skiphow The totals overlap on small screens. Find the cause and fix it.
 
 ## Recurring workflows
 
-Ordinary requests need no mode. Six optional workflows share the same CTO kernel and authority boundaries.
+Ordinary requests need no mode. Optional workflows share the same CTO kernel and authority boundaries.
 
 | Skill | Requested result |
 | --- | --- |
@@ -106,7 +106,7 @@ For contributors:
 - [Prior art](docs/prior-art.md): what SkipHow took from other projects and what it refused.
 - [Contributing](.github/CONTRIBUTING.md) and [repository instructions](AGENTS.md).
 - [Evaluation corpus](evals/README.md): cases, fixtures, and retained receipts.
-- [Changelog](CHANGELOG.md): what changed in each release and why.
+- [Changelog](CHANGELOG.md): what changed in the latest releases and why. [GitHub Releases](https://github.com/mzored/SkipHow/releases) keep every release.
 
 Earlier documentation lives in git history:
 

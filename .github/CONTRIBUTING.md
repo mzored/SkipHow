@@ -19,10 +19,10 @@ The checks install nothing and never reach a package index. An interpreter that 
 Run a focused test:
 
 ```sh
-python scripts/check.py --pytest tests/test_contract.py -q
+python scripts/check.py --pytest tests/test_activation.py -q
 ```
 
-`python scripts/check.py` is the gate. It rejects dated or version-qualified host mechanics in runtime Markdown, permits historical versions in maintainer evidence, and reports the ten slowest tests on stderr even when it passes. A direct `pytest tests` run is safe, because `tests/conftest.py` turns off bytecode writing before any test imports a shipped script. The package identity hashes every regular file under `plugins/skiphow/`, so a stray `__pycache__` there would change it.
+`python scripts/check.py` is the gate. A direct `pytest tests` run is safe, because `tests/conftest.py` turns off bytecode writing before any test imports a shipped script. The package identity hashes every regular file under `plugins/skiphow/`, so a stray `__pycache__` there would change it.
 
 `python scripts/check.py --pytest tests/test_evals_corpus.py -q` checks the shape of the [eval corpus](../evals/README.md) offline. Running a case is a paid model session. It gates nothing, no pull request needs one, and it happens only with the owner's authorization under the limits in `evals/README.md`.
 
@@ -53,7 +53,7 @@ The pull request states the user-visible result, scope, tests run, package evide
 
 ## Release
 
-A release branch bumps the version once, in `VERSION`, both plugin manifests, `package_under_test` in the three `evals/*.json` ledgers, and `site/evidence/index.html`, and adds the `## <version> (<date>)` section to `CHANGELOG.md`. After its pull request merges, push the tag `v<version>` on the merge commit. The release workflow runs three jobs with separate permissions:
+A release branch bumps the version once, in `VERSION` and the two plugin manifests the hosts read, which `scripts/check.py` holds equal to it, and adds the `## <version> (<date>)` section to `CHANGELOG.md`. After its pull request merges, push the tag `v<version>` on the merge commit. The release workflow runs three jobs with separate permissions:
 
 - `validate` holds `contents: read`. It reruns the checks and the pinned Codex validator, refuses a tag that does not match `VERSION` or whose commit is not contained in `origin/main`, and uploads the release notes, the site, and the release validation matrix.
 - `publish-release` holds `contents: write`, runs no repository code, and publishes the GitHub release from those notes.

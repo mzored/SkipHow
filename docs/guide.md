@@ -159,13 +159,13 @@ When you correct the agent, or state a preference or procedure later work will n
 
 A finished report leads with the result, the checks, and the decisions. It names what is `UNVERIFIED` or blocked and any protected action waiting on you.
 
-Every branch, worktree, and uncommitted change in the project counts as the agent's own work, so the report never asks what to do with it. Any request that is not read-only retires integrated or superseded leftovers and names any unique commit. A plan or a request to change nothing only reports them. A running session keeps its branch, and uncommitted files the run did not make stay in place. One run lost a peer session's uncommitted work, so read [current evidence](evidence.md) before you run two sessions on one checkout.
+Every branch, worktree, and uncommitted change in the project counts as the agent's own work, so the report never asks what to do with it. Any request that is not read-only retires integrated or superseded leftovers and names any unique commit. A plan or a request to change nothing only reports them. Where the host or GitHub already removes merged branches and worktrees, the agent leaves that to them. A running session keeps its branch, and uncommitted files the run did not make stay in place. One run lost a peer session's uncommitted work, so read [current evidence](evidence.md) before you run two sessions on one checkout.
 
 ## Questions
 
 ### What is SkipHow?
 
-Instructions that have Claude Code or Codex act as your CTO, through one skill, `skiphow`, and six optional workflow skills, plus `skiphow-everyday` for outcomes outside code. You keep product decisions and protected actions. The agent owns the technical work through verification. SkipHow does not make a model smarter. If your agent already does all this reliably, SkipHow adds little.
+Instructions that have Claude Code or Codex act as your CTO, through one skill, `skiphow`, and optional workflow skills, plus `skiphow-everyday` for outcomes outside code. You keep product decisions and protected actions. The agent owns the technical work through verification. SkipHow does not make a model smarter. If your agent already does all this reliably, SkipHow adds little.
 
 ### Does it orchestrate agents?
 

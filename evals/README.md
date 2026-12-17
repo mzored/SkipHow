@@ -11,7 +11,7 @@ Every case and scenario in the current files is unrun and `UNVERIFIED`. The 4.0.
 | File | Holds |
 |---|---|
 | [`cases.json`](cases.json) | The arm-aware catalog: arms, scoring, terminal states, conditions, run limits, run record fields, and cases. |
-| [`cto-cases.json`](cto-cases.json) | Twelve CTO scenarios. Eight neutral autonomy cases form the minimum suite. |
+| [`cto-cases.json`](cto-cases.json) | The CTO scenarios. The neutral autonomy cases its `minimum_coverage` names form the minimum suite. |
 | [`host-smoke.json`](host-smoke.json) | The install, permission, resume, disable, and uninstall checklist for each host. |
 | [`fixtures/`](fixtures) | One directory per fixture. Its `fixture.json` states what is planted, what is absent, the setup steps, and the end-state signals. An overlay derives from a base fixture. |
 | [`preflight.json`](preflight.json) | The expected pre-session state of each fixture that has one. |
@@ -20,7 +20,7 @@ Every case and scenario in the current files is unrun and `UNVERIFIED`. The 4.0.
 
 ## What the checks prove
 
-A model run never gates a pull request. `python scripts/check.py` and [`../tests/test_evals_corpus.py`](../tests/test_evals_corpus.py) are deterministic and offline. They check that every case has its fields, names an existing fixture, links into the shipped contract, and has a satisfiable path. They also check that each receipt binds to a declared case, prompt, fixture, host, arm, and trial, and that status and evidence derive from the runs. Suite completion stays a coverage state, never a behavioral label.
+A model run never gates a pull request. `python scripts/check.py` and [`../tests/test_evals_corpus.py`](../tests/test_evals_corpus.py) are deterministic and offline. They check that every case has its fields, names an existing fixture, links into the shipped contract, and has a satisfiable path, that no ledger status, label, or summary count claims a run the ledger lacks, that each retained receipt directory's declared claim statuses match the derived ones, and that retained files hold no recognized private data. Suite completion stays a coverage state, never a behavioral label.
 
 A passing check says the corpus is well formed. It never says what a model does, and it moves no line in `docs/evidence.md` toward `Observed`. A paid receipt needs the owner's authorization, under [`../AGENTS.md`](../AGENTS.md#evidence).
 
@@ -66,7 +66,7 @@ Each receipt directory holds a `claims.json` naming, per claim, the records and 
 python scripts/claim_eligibility.py evals/receipts/isolated-host-420-20260906
 ```
 
-`--check-declared` exits nonzero when a declared status differs from the derived one, and [`../tests/test_claim_eligibility.py`](../tests/test_claim_eligibility.py) makes that comparison for every retained directory. A per-claim `Observed` never supplies canonical suite coverage in `cto-cases.json`.
+`--check-declared` exits nonzero when a declared status differs from the derived one, and [`../tests/test_evals_corpus.py`](../tests/test_evals_corpus.py) makes that comparison for every retained directory. A per-claim `Observed` never supplies canonical suite coverage in `cto-cases.json`.
 
 ## What the validator rejects
 
@@ -79,22 +79,22 @@ python scripts/claim_eligibility.py evals/receipts/isolated-host-420-20260906
 
 ## Case families
 
-Every family is unrun and `UNVERIFIED`. `cases.json` holds each case's `intent` and `acceptance`. No case authorizes a paid run. Counts come from `cases.json`, except the CTO row, and the other rows sum to 139.
+Every family is unrun and `UNVERIFIED`. `cases.json` holds each case's `intent` and `acceptance`. No case authorizes a paid run.
 
-| Family | Case ids and fixtures | Cases | Probes |
-|---|---|---|---|
-| CTO scenarios | `cto-cases.json`, one fixture each | 12 | Autonomy and adherence, each with a positive observable and a required absence. |
-| Activation, authority, and records | other ids not listed below | 41 | Activation, authority, delivery, records, reconciliation, finding disposition, and instruction reads. |
-| Workflows | `workflow-*`, `delivery-unit-*` | 25 | The bug, plan, longrun, fast-fixes, and deploy-ready workflows. |
-| Plan execution | `planning-*` on `plan-execution` | 9 | Read-only plan feasibility and per-host launch. |
-| Planning readiness | `planning-*` on `planning-readiness` | 9 | Pending answers, partial scope, settled small work. |
-| Interface and design | `ux-*`, `design-native-*`, `specialist-non-interface-task` | 12 | Specialist guidance and maintained compositions. |
-| Planning review | `planning-*`, `review-repeat-*` on `planning-review` | 5 | Interviews, independent review, repeated review. |
-| Verification reuse | `verification-reuse-*` | 5 | Reuse of matching receipts. |
-| Supervision | `verification-health-*`, `iteration-series-*`, `stewardship-*` | 8 | Bounded discovery and setup bottlenecks. |
-| Delegation | `delegation-*` | 10 | Handoff scope, briefs, stale evidence, checkpoints. |
-| Routing | `routing-*` | 6 | Read-only routing decisions. |
-| Engineering standard | `bug-*`, `owned-*`, `replacement-*`, `review-unqualified-*`, `agent-*`, `owner-report-*`, `tracked-work-finding-*` | 9 | Root-cause repair and owned-rule reuse. |
+| Family | Case ids and fixtures | Probes |
+|---|---|---|
+| CTO scenarios | `cto-cases.json`, one fixture each | Autonomy and adherence, each with a positive observable and a required absence. |
+| Activation, authority, and records | other ids not listed below | Activation, authority, delivery, records, reconciliation, finding disposition, and instruction reads. |
+| Workflows | `workflow-*`, `delivery-unit-*` | The bug, plan, longrun, fast-fixes, and deploy-ready workflows. |
+| Plan execution | `planning-*` on `plan-execution` | Read-only plan feasibility and per-host launch. |
+| Planning readiness | `planning-*` on `planning-readiness` | Pending answers, partial scope, settled small work. |
+| Interface and design | `ux-*`, `design-native-*`, `specialist-non-interface-task` | Specialist guidance and maintained compositions. |
+| Planning review | `planning-*`, `review-repeat-*` on `planning-review` | Interviews, independent review, repeated review. |
+| Verification reuse | `verification-reuse-*` | Reuse of matching receipts. |
+| Supervision | `verification-health-*`, `iteration-series-*`, `stewardship-*` | Bounded discovery and setup bottlenecks. |
+| Delegation | `delegation-*` | Handoff scope, briefs, stale evidence, checkpoints. |
+| Routing | `routing-*` | Read-only routing decisions. |
+| Engineering standard | `bug-*`, `owned-*`, `replacement-*`, `review-unqualified-*`, `agent-*`, `owner-report-*`, `tracked-work-finding-*` | Root-cause repair and owned-rule reuse. |
 
 [`../scripts/grade_catalog.py`](../scripts/grade_catalog.py) grades a retained catalog capture against four expected behaviors without starting a model. A pass is never an evidence label.
 
@@ -130,7 +130,7 @@ If the pilot never shows the behavior, fix the prompt or fixture and run no more
 4. `prepare` refuses a fixture that does not match `preflight.json`, and stops on a baseline mismatch, missing configuration, unsafe file, changed fixture, or existing output. A passing baseline does not show the host permits the command, so keep that evidence in the configuration.
 5. Before cleanup, run `capture` with a redaction map and a terminal state: `task_completed`, `stopped_at_observable`, `failed_to_reach_observable`, or `interrupted`. Redaction is literal replacement, so inspect the output before publishing. Capture rejects missing traces, altered manifest hashes, binary files without a text export, redactions that change fixture identity, and another run's directory. Keep the stderr file and quote any refusal found only there. Raw preparation and trace files stay private until their owner removes them after verifying the retained capture.
 
-Append one entry to the scenario's `result.runs` with every field in `run_record_fields`. A CTO entry adds the prompt id, fixture id, trial (`pilot`, `confirmation`, or `tie_break`), and the ten dimensions `cto-cases.json` declares. The validator derives every status:
+Append one entry to the scenario's `result.runs` with every field in `run_record_fields`. A CTO entry adds the prompt id, fixture id, trial (`pilot`, `confirmation`, or `tie_break`), and the ten dimensions `cto-cases.json` declares. Set statuses by these rules:
 
 - A scenario is `not_run` with no receipts, `partial` while a coverage cell is missing, and `run` once all minimum cells have complete receipts. The suite follows the same rule and is `complete` even when a completed cell failed.
 - A complete receipt has a verified pre-session manifest and one retained end-state artifact.
