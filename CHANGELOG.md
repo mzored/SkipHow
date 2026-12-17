@@ -11,10 +11,10 @@ This file keeps the latest releases. [GitHub Releases](https://github.com/mzored
 
 ### Repository
 
-- `scripts/check.py` keeps the checks a user, a host, or a reader would notice breaking: the package ships only skills and their notices, loads from both catalogs, and installs on every filesystem, skill files fit one read and reach their references, links resolve, versions align and rise with every package change, shipped text names no provider model ID and no file names a home directory, the evidence page states the ledger's scope, and the tests pass. It drops wording pins and the schema checks the pinned Codex validator already runs, and takes about a second instead of fifteen.
+- `scripts/check.py` keeps the checks a user, a host, or a reader would notice breaking: the package ships only skills and their notices and declares no hook or tool server, loads from both catalogs, and installs on every filesystem, skill files fit one read and reach their references, links resolve, versions align and rise with every package change, shipped text names no provider model ID and no file names a home directory, the evidence page states the ledger's scope, and the tests pass. It drops wording pins and the schema checks the pinned Codex validator already runs, and takes about a second instead of fifteen.
 - Without `--base`, uncommitted package changes on a tagged commit are now compared with that commit's own tag, so they need a later `VERSION`; the check used to compare them with the previous tag and pass them. A clean tagged commit, as the release workflow checks it, is still compared with the previous tag. Pull-request and `main` CI pass `--base` and were unaffected.
 - The skill-size lint covers every skill file, the kernel included, and names one within 300 characters of the limit.
-- Tests of the checks, the host tooling, and the eval tooling are gone, and so are the lexical pins on kernel wording. The corpus test keeps the satisfiability validator, re-derives each retained receipt directory's claim statuses, checks that no ledger label or summary count outruns the recorded runs, and scans every retained receipt file for private data. Scripts and tests are 157 KB instead of 463 KB, and the suite has 61 tests instead of 354.
+- Tests of the checks, the host tooling, and the eval tooling are gone, and so are the lexical pins on kernel wording. The corpus test keeps the satisfiability validator, re-derives each retained receipt directory's claim statuses, checks that no ledger label or summary count outruns the recorded runs, and scans every retained receipt file for private data. Scripts and tests are 158 KB instead of 463 KB, and the suite has 61 tests instead of 354.
 
 ### Why
 
@@ -24,6 +24,7 @@ The kernel sat 2 characters under its limit, so every edit became a hunt for tex
 
 - This is a patch release. Authority and protected actions are unchanged: the removed sentences repeated text the agent already has, and the custody line says what the integration playbook has said since 8.0.2.
 - One independent review found seven qualifying defects in the first candidate, all fixed: dropping the package allowlist would have let it ship hooks, servers, extra manifest components, or a symlinked directory; the version check passed every tagged commit; the custody line lost the playbook's condition; the retained-receipt privacy scan and the ledger-label check were gone while the docs still claimed them; the kernel lost the revision-level cue on untrusted instructions; and the pin reader broke on comments.
+- A second round found three more, also fixed: a skill's Codex metadata could still declare a tool server, per-host and per-arm counts went unchecked, and the privacy scan read ignored files such as `.DS_Store`. The fixes are narrow and each was shown to fail on its broken input, so no third round ran.
 - The owner runs no paid model sessions, so none ran. Model behavior remains `UNVERIFIED`.
 
 ## 8.0.2 (2026-12-17)

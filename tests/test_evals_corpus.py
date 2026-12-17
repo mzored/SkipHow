@@ -253,9 +253,18 @@ def test_ledger_labels_and_counts_are_backed_by_recorded_runs() -> None:
         assert all(observed(run) for run in result["runs"] if run.get("evidence_label") == "Observed"), case["id"]
         if result["evidence_label"] == "Observed":
             assert any(observed(run) for run in result["runs"]), case["id"]
+        if "observed_arms" in result:
+            assert set(result["observed_arms"]) <= {run.get("arm") for run in result["runs"] if observed(run)}, case["id"]
     labels = [case["result"]["evidence_label"] for case in cto["cases"]]
     assert cto["summary"]["observed_scenarios"] == labels.count("Observed")
     assert cto["summary"]["total_scenarios"] == len(labels)
+    for host, counts in cto["summary"]["by_host"].items():
+        runs = [[run for run in case["result"]["runs"] if run.get("host") == host] for case in cto["cases"]]
+        assert counts["total_scenarios"] == len(labels), host
+        assert counts["observed_scenarios"] <= sum(any(map(observed, case_runs)) for case_runs in runs), host
+        assert counts["covered_minimum_scenarios"] <= sum(
+            any(run.get("receipt_complete") is True for run in case_runs) for case_runs in runs
+        ), host
     assert (cto["suite_status"] == "not_run") == (not any(case["result"]["runs"] for case in cto["cases"]))
 
 
@@ -264,10 +273,15 @@ def test_retained_receipts_hold_no_recognized_private_data() -> None:
     assert spec and spec.loader
     privacy = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(privacy)
+    listing = subprocess.run(
+        ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", "evals/receipts"],
+        cwd=ROOT, check=True, capture_output=True, text=True,
+    ).stdout
+    paths = sorted(path for name in listing.split("\0") if name and (path := ROOT / name).is_file())
+    assert paths
     errors = [
         f"{path.relative_to(ROOT)}: {error}"
-        for path in sorted((EVALS / "receipts").rglob("*"))
-        if path.is_file()
+        for path in paths
         for error in privacy.privacy_errors(path.read_text(encoding="utf-8"))
     ]
     assert errors == [], "\n".join(errors)

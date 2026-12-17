@@ -217,12 +217,15 @@ def check_skills(lint: list[str]) -> list[str]:
                     f"{relative(path)} has {VIEW_LIMIT - size} characters of headroom below the "
                     f"{VIEW_LIMIT} limit; tighten it to keep {VIEW_RESERVE} before the next addition"
                 )
-    openai = SKILLS / "skiphow/agents/openai.yaml"
-    if openai.is_file():
-        import yaml
+    import yaml
 
-        policy = (yaml.safe_load(openai.read_text(encoding="utf-8")) or {}).get("policy") or {}
-        if policy.get("allow_implicit_invocation") is False:
+    for openai in sorted(SKILLS.glob("*/agents/openai.yaml")):
+        payload = yaml.safe_load(openai.read_text(encoding="utf-8")) or {}
+        # Codex also reads tool dependencies, MCP servers included, from this file.
+        if not set(payload) <= {"interface", "policy"}:
+            errors.append(f"{relative(openai)} declares more than interface and policy: {sorted(payload)}")
+        policy = payload.get("policy") or {}
+        if openai.parent.parent == KERNEL.parent and policy.get("allow_implicit_invocation") is False:
             errors.append(f"{relative(openai)} must not disable implicit invocation of the kernel")
     return errors
 
