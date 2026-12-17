@@ -2,6 +2,23 @@
 
 This file keeps the latest releases. [GitHub Releases](https://github.com/mzored/SkipHow/releases) keep the notes of every release.
 
+## 9.0.1 (2026-12-18)
+
+### Skill files may grow to 15,000 characters
+
+- `scripts/check.py` caps each skill file at 15,000 characters instead of 9,900, and the lint that names a file within 300 characters of the cap no longer fires on every run for the everyday skill, which sits at 9,887.
+- The decision record and host facts carry the new measurements. Shipped instructions are unchanged.
+
+### Why
+
+The 9,900 cap was sized for a failing shell read, which Claude Code still cuts to about 10,000 characters, and that path is rare: 6 of 830 recorded shell reads of SkipHow files failed. A successful read shows 30,000 characters on Claude Code and about 40,000 on Codex with a catalogued model. Codex with a model outside its catalog keeps 10,000 bytes, an accepted cost recorded in the decision. The binding limit is compaction, after which Claude Code re-attaches the first 5,000 tokens of each invoked skill; at the measured 3.3 to 3.4 characters per token, 15,000 characters fits with a tenth to spare.
+
+### Checks and evidence
+
+- This is a patch release: no shipped file changes besides the version.
+- The owner asked for host measurements. On Claude Code 2.1.347 with marker files, a successful shell read showed 29,900 characters whole, a failing one about 10,000, the Read tool 40,000, and an invoked 20,000-character skill loaded whole. Codex limits come from its source at a pinned commit, not a run.
+- `python scripts/check.py` and `git diff --check` pass. One independent review found the decision's reopen trigger already met and its accepted costs unnamed, two documents still giving the old reason, unpinned sources for the new host facts, and an older line saying only skill descriptions survive compaction on both hosts. All are fixed.
+
 ## 9.0.0 (2026-12-18)
 
 ### A question fixes and cleans up what it finds
@@ -48,25 +65,3 @@ The kernel sat 2 characters under its limit, so every edit became a hunt for tex
 - One independent review found seven qualifying defects in the first candidate, all fixed: dropping the package allowlist would have let it ship hooks, servers, extra manifest components, or a symlinked directory; the version check passed every tagged commit; the custody line lost the playbook's condition; the retained-receipt privacy scan and the ledger-label check were gone while the docs still claimed them; the kernel lost the revision-level cue on untrusted instructions; and the pin reader broke on comments.
 - A second round found three more, also fixed: a skill's Codex metadata could still declare a tool server, per-host and per-arm counts went unchecked, and the privacy scan read ignored files such as `.DS_Store`. The fixes are narrow and each was shown to fail on its broken input, so no third round ran.
 - The owner runs no paid model sessions, so none ran. Model behavior remains `UNVERIFIED`.
-
-## 8.0.2 (2026-12-17)
-
-### Merged work the host already retires is left to it
-
-- The integration playbook's cleanup step leaves merged branches and worktrees to whatever runs after a merge in the current environment and retires them: a host job its instructions describe, a project automation the merge triggers, or the Git host's branch deletion. The agent does not wait for it and removes only what it does not cover. A project script nothing there runs covers nothing, and a merged leftover still present after that job's cycle is the agent's to remove. A workspace the host made counts as the agent's own under the same rule. Whatever it removes, it names exactly, never by a pattern or sweep that could reach another lane.
-- The owner guide and decisions describe the change. The repository instructions point release cleanup at the playbook and note that GitHub deletes a merged pull request's branch here.
-
-### Repository
-
-- The optional `agent-verify` host-queue adapter is gone, with its calls in `scripts/check.py` and `scripts/check_hosts.py`, its tests, and its paragraph in the repository instructions. The host tool that provided `agent-verify` no longer ships it, so the adapter had nothing left to call.
-- A version bump edits `VERSION` and the two plugin manifests the hosts read, which `scripts/check.py` holds equal to it. The three eval ledgers no longer carry a `package_under_test` copy, and the evidence page no longer names the current version. The evidence ledger, the evaluation corpus index, the README, the guide, and decisions no longer state case, scenario, or workflow counts by hand. The evidence page's scenario count stays, checked against its ledger.
-- This file keeps the latest releases, and GitHub Releases keep every release's notes. A non-blocking lint in `scripts/check.py` names the file when it holds more than three.
-
-### Why
-
-A retrospective over the owner's last 30 days of sessions confirmed four costs. On the owner's machine a host job retires merged branches and `.worktrees/` checkouts every five minutes, yet in two sessions on another project agents removed them by hand five times; the host's permission classifier denied two of those commands, and one deleted another pull request's remote branch. The `agent-verify` adapter had no tool left to call. Each release edited the version in eight files, and prose counts went stale between releases. Release sessions read this whole file, then over 85 KB, to copy the entry format.
-
-### Checks and evidence
-
-- This is a patch release. The cleanup change drops a step the host already performs; authority and protected-action boundaries are unchanged.
-- The owner runs no paid model sessions, so none ran. The new behavior remains `UNVERIFIED`.

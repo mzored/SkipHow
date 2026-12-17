@@ -17,7 +17,7 @@ SkipHow exists because I used the popular agent frameworks on my own work first 
 | [Ponytail](https://github.com/dietrichgebert/ponytail) | Sufficient reuse, concrete complexity findings, fixes checked beyond the reported path, replacements that finish their callers | Accepted behavior and total cost govern simplification; no line-count objective, mode, hook, or debt ledger |
 | [Addy Osmani's agent skills](https://github.com/addyosmani/agent-skills) | Delete an abstraction before polishing it; a removal takes its tests and docs; stop when doubt stops producing information | No slash-command lifecycle |
 | [claude-flow](https://github.com/ruvnet/ruflo), now Ruflo | Parallel reads are safe and parallel writes are not, so one writer per checkout | No coordination runtime |
-| [Anthropic's skill authoring guidance](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) | Leave out what a capable model already knows; keep the skill short | A character limit per file, because a shell read cuts long files |
+| [Anthropic's skill authoring guidance](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) | Leave out what a capable model already knows; keep the skill short | A character limit per file, because compaction keeps only the first 5,000 tokens of an invoked skill |
 
 ## What went wrong for me
 

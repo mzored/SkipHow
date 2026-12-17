@@ -29,10 +29,10 @@ SKILLS = PLUGIN / "skills"
 KERNEL = SKILLS / "skiphow/SKILL.md"
 SITE = ROOT / "site"
 REQUIREMENTS = ROOT / "requirements-dev.txt"
-# Claude Code cuts a failing command's output to about 10,000 characters, and
-# agents read skill files with shell commands chained into ones that fail, so a
-# larger file loses its middle. The limit leaves room for a short error line.
-VIEW_LIMIT = 9_900
+# After compaction Claude Code re-attaches only the first 5,000 tokens of an
+# invoked skill. SkipHow prose runs about 3.4 characters per token, so 15,000
+# characters keeps a tenth in reserve; docs/decisions.md records the other paths.
+VIEW_LIMIT = 15_000
 # Room every skill file keeps below the limit, so an addition does not first
 # have to shorten unrelated guidance; docs/decisions.md records why it is 300.
 VIEW_RESERVE = 300
@@ -209,8 +209,8 @@ def check_skills(lint: list[str]) -> list[str]:
                 errors.append(f"{relative(path)} is not reachable from {label}")
             if size > VIEW_LIMIT:
                 errors.append(
-                    f"{relative(path)} is {size} characters; keep it at most {VIEW_LIMIT} so a "
-                    "failing shell read with a short error shows it whole"
+                    f"{relative(path)} is {size} characters; keep it at most {VIEW_LIMIT}; "
+                    "docs/decisions.md records why"
                 )
             elif size > VIEW_LIMIT - VIEW_RESERVE:
                 lint.append(

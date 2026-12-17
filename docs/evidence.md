@@ -68,7 +68,8 @@ Below are the 2.x claims a live decision or the site cites. Their transcripts we
 
 ## Host facts
 
-- 2026-10-16, Claude Code. The Read tool showed a 36.7 KB file whole. 545 of 569 recorded shell reads of the kernel were unnumbered. A failing shell command's output was cut near 10,000 characters, so the runtime size gate counts raw characters against 9,900.
+- 2026-12-18, Claude Code 2.1.347, measured at the owner's request with marker files. A successful shell read showed 29,900 characters whole, and 31,000 went to a file with a 2,000-character preview. A failing read showed about 10,000 characters, head and tail around a truncation marker, taken from the first 30,000. The Read tool showed a 40,000-character file whole, and an invoked 20,000-character skill loaded whole. The host documentation states the same output limits ([c6]) and re-attaches the first 5,000 tokens of each invoked skill after compaction ([c1]), and two SkipHow files measured 3.3 and 3.4 characters per token. Of 830 shell reads of SkipHow files in two weeks of local sessions, 6 failed, and 657 more used the Read tool. The runtime size gate counts raw characters against 15,000.
+- 2026-12-18, Codex source at `4cfd1fb` ([x6]), not run. Command output keeps 10,000 tokens, head and tail around a marker, for catalogued models and 10,000 bytes for unknown ones, whatever the exit status.
 - 2026-09-04, Codex CLI 0.153.0. Managed marketplace-source policy refused a local marketplace before installation, so Codex clean install of a local candidate stays `UNVERIFIED` there.
 - 2026-09-05 to 2026-09-06, Codex CLI 0.153.0. 4.1.1, 4.2.0, and 4.3.0 installed from the approved Git source into isolated homes, matched the committed package file for file, and were removed.
 - 2026-09-05 to 2026-09-08, Claude Code 2.1.261 and 2.1.263. Each candidate from 4.1.0 to 4.6.0 installed byte for byte into an empty configuration directory and uninstalled cleanly. Records under [`evals/receipts`](../evals/receipts/) keep both hosts' install receipts.
@@ -89,11 +90,13 @@ Rows cover the host capabilities shipped rules depend on, per the linked page on
 [c3]: https://code.claude.com/docs/en/sub-agents
 [c4]: https://code.claude.com/docs/en/plugins
 [c5]: https://code.claude.com/docs/en/discover-plugins
+[c6]: https://code.claude.com/docs/en/tools-reference
 [x1]: https://developers.openai.com/codex/skills
 [x2]: https://learn.chatgpt.com/docs/agent-configuration/agents-md
 [x3]: https://developers.openai.com/codex/subagents
 [x4]: https://github.com/openai/codex/tree/333beecd41281b1350688b417a2f20c66e2a743e/codex-rs/skills/src/assets/samples/plugin-creator/scripts
 [x5]: https://developers.openai.com/codex/plugins
+[x6]: https://github.com/openai/codex/blob/4cfd1fbb1c9c9caf7496ff810ce1f95a7fdd1f51/codex-rs/models-manager/src/model_info.rs
 
 ## Open questions
 
