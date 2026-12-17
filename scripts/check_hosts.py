@@ -8,7 +8,6 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import re
 import shutil
 import stat
 import subprocess
@@ -19,22 +18,6 @@ from typing import Sequence
 
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN_ROOT = ROOT / "plugins/skiphow"
-HOST_RECEIPT_FIELDS = (
-    "host",
-    "package_version",
-    "package_commit",
-    "package_tree",
-    "package_payload_sha256",
-    "host_version",
-    "date",
-    "check",
-    "outcome",
-    "configuration",
-    "command_or_session",
-    "observable_evidence",
-    "cleanup_result",
-    "source",
-)
 
 
 def checked(
@@ -144,14 +127,6 @@ def _payload_difference(expected: dict[str, str], observed: dict[str, str]) -> s
     return "; ".join(named) if named else "identical per-file payloads"
 
 
-def _committed_payload_difference(commit: str) -> str:
-    """Describe how the checkout's package differs from the one that commit holds."""
-    try:
-        return _payload_difference(committed_package_payload(commit), _payload(PLUGIN_ROOT))
-    except (OSError, ValueError) as exc:
-        return f"per-file difference unavailable ({exc})"
-
-
 def package_identity() -> dict[str, str]:
     """Identify the exact package bytes and their committed Git tree when available."""
     payload = _payload(PLUGIN_ROOT)
@@ -182,133 +157,6 @@ def package_identity() -> dict[str, str]:
         if result.returncode == 0 and result.stdout.strip():
             identity[key] = result.stdout.strip()
     return identity
-
-
-def committed_package_payload(commit: str) -> dict[str, str]:
-    """Read the per-file package payload of one existing commit.
-
-    The receipt schema keeps only the payload digest, so the individual paths
-    come from here when a mismatch has to be explained.
-    """
-    listing = subprocess.run(
-        ["git", "ls-tree", "-r", "-z", commit, "--", "plugins/skiphow"],
-        cwd=ROOT,
-        capture_output=True,
-        check=False,
-    )
-    if listing.returncode != 0:
-        raise ValueError("receipt package_commit payload is unavailable")
-    payload: dict[str, str] = {}
-    prefix = "plugins/skiphow/"
-    for entry in listing.stdout.split(b"\0"):
-        if not entry:
-            continue
-        header, raw_path = entry.split(b"\t", 1)
-        mode, kind, _ = header.decode("utf-8").split()
-        path = raw_path.decode("utf-8")
-        if kind != "blob" or mode not in {"100644", "100755"} or not path.startswith(prefix):
-            raise ValueError("receipt package_commit contains a non-regular package entry")
-        content = subprocess.run(
-            ["git", "show", f"{commit}:{path}"],
-            cwd=ROOT,
-            capture_output=True,
-            check=False,
-        )
-        if content.returncode != 0:
-            raise ValueError("receipt package_commit payload is unreadable")
-        payload[path.removeprefix(prefix)] = hashlib.sha256(content.stdout).hexdigest()
-    if not payload:
-        raise ValueError("receipt package_commit payload is empty")
-    return payload
-
-
-def committed_package_identity(commit: str) -> dict[str, str]:
-    """Read version and package tree from one existing commit."""
-    tree = subprocess.run(
-        ["git", "rev-parse", f"{commit}:plugins/skiphow"],
-        cwd=ROOT,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    version = subprocess.run(
-        ["git", "show", f"{commit}:VERSION"],
-        cwd=ROOT,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    if tree.returncode != 0 or version.returncode != 0:
-        raise ValueError("receipt package_commit is unavailable")
-    payload = committed_package_payload(commit)
-    encoded = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
-    return {
-        "version": version.stdout.strip(),
-        "git_tree": tree.stdout.strip(),
-        "payload_sha256": hashlib.sha256(encoded).hexdigest(),
-    }
-
-
-def validate_committed_package_identity(
-    value: dict[str, str], *, match_current: bool = True
-) -> None:
-    """Bind a flat receipt identity to committed package bytes.
-
-    A documentation-only commit may follow the commit that first carried the
-    package. The receipt commit therefore need not equal HEAD, but it must exist,
-    contain the named package tree and version, and describe the package bytes
-    currently being validated.
-    """
-    fields = {
-        "package_version": (r"[^\s]+", "version"),
-        "package_commit": (r"[0-9a-f]{40}", "commit"),
-        "package_tree": (r"[0-9a-f]{40}", "git_tree"),
-        "package_payload_sha256": (r"[0-9a-f]{64}", "payload_sha256"),
-    }
-    for field, (pattern, _) in fields.items():
-        if not isinstance(value.get(field), str) or not re.fullmatch(pattern, value[field]):
-            raise ValueError(f"receipt has invalid {field}")
-
-    current: dict[str, str] | None = None
-    if match_current:
-        current = package_identity()
-        if current["commit"] == "UNCOMMITTED" or current["git_tree"] == "UNCOMMITTED":
-            raise ValueError("candidate package is not committed")
-
-    commit = value["package_commit"]
-    committed = committed_package_identity(commit)
-    if committed["git_tree"] != value["package_tree"]:
-        raise ValueError("receipt package_commit does not contain package_tree")
-    if committed["version"] != value["package_version"]:
-        raise ValueError("receipt package_commit does not contain package_version")
-    if committed["payload_sha256"] != value["package_payload_sha256"]:
-        raise ValueError("receipt package_commit does not contain package_payload_sha256")
-    if not match_current:
-        return
-    assert current is not None
-    for field, (_, current_key) in fields.items():
-        if field == "package_commit":
-            continue
-        if value[field] != current[current_key]:
-            message = f"receipt {field} does not match the candidate"
-            if field == "package_payload_sha256":
-                message = f"{message}: {_committed_payload_difference(commit)}"
-            raise ValueError(message)
-
-
-def validate_host_receipt(value: dict[str, str], *, host: str, check: str, status: str) -> None:
-    """Validate one canonical external host receipt against its ledger cell."""
-    if set(value) != set(HOST_RECEIPT_FIELDS):
-        raise ValueError("host receipt fields do not match the canonical schema")
-    if value.get("host") != host:
-        raise ValueError("host receipt does not match its ledger host")
-    if value.get("check") != check:
-        raise ValueError("host receipt does not match its ledger check")
-    if status not in {"PASS", "FAIL"} or value.get("outcome") != status:
-        raise ValueError("host receipt outcome does not match its ledger status")
-    if any(not isinstance(value.get(field), str) or not value[field].strip() for field in HOST_RECEIPT_FIELDS):
-        raise ValueError("host receipt fields must be nonempty strings")
-    validate_committed_package_identity(value)
 
 
 def _marketplace_manifest(host: str) -> tuple[str, Path]:

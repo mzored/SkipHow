@@ -19,10 +19,10 @@ The checks install nothing and never reach a package index. An interpreter that 
 Run a focused test:
 
 ```sh
-python scripts/check.py --pytest tests/test_contract.py -q
+python scripts/check.py --pytest tests/test_activation.py -q
 ```
 
-`python scripts/check.py` is the gate. It rejects dated or version-qualified host mechanics in runtime Markdown, permits historical versions in maintainer evidence, and reports the ten slowest tests on stderr even when it passes. A direct `pytest tests` run is safe, because `tests/conftest.py` turns off bytecode writing before any test imports a shipped script. The package identity hashes every regular file under `plugins/skiphow/`, so a stray `__pycache__` there would change it.
+`python scripts/check.py` is the gate. A direct `pytest tests` run is safe, because `tests/conftest.py` turns off bytecode writing before any test imports a shipped script. The package identity hashes every regular file under `plugins/skiphow/`, so a stray `__pycache__` there would change it.
 
 `python scripts/check.py --pytest tests/test_evals_corpus.py -q` checks the shape of the [eval corpus](../evals/README.md) offline. Running a case is a paid model session. It gates nothing, no pull request needs one, and it happens only with the owner's authorization under the limits in `evals/README.md`.
 
