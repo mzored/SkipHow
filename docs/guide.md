@@ -88,7 +88,7 @@ Deliver the accepted implementation scope in issue #42 to the development branch
 
 In `skiphow-fast-fixes` you can add, revise, or cancel fixes while it works, and acceptance alone keeps the work local. Before it replaces a result you saw, it saves a checkpoint, a local commit in a Git project. It runs focused checks as it goes, and full delivery checks wait. Say `deploy-ready` or `clean` to start delivery. Say `deploy prod` to authorize the named production release.
 
-`skiphow-simplify` runs only when you ask to simplify, clean up, or shrink the project. It measures first and decides the cuts itself, asking only about a cut that would change visible behavior, a support promise, or compatibility for an outside consumer that exists now. Asking what could be cut changes nothing. A bare `clean` after an iteration starts delivery.
+`skiphow-simplify` runs only when you ask to simplify, clean up, or shrink the project. It measures first and decides the cuts itself, asking only about a cut that would change visible behavior, a support promise, or compatibility for an outside consumer that exists now. Asking what could be cut makes the cuts the agent confirms, unless you say to change nothing. A bare `clean` after an iteration starts delivery.
 
 Whether the agent picks a workflow itself is `UNVERIFIED`.
 
@@ -134,13 +134,14 @@ It answers a plain question plainly. It asks only about money, commitments, what
 
 | Request | What SkipHow may do |
 | --- | --- |
-| Answer, compare, diagnose, review, research, or plan | Read and report. Outside a plan, a bug or a security or data risk it confirms in the project gets fixed through the normal change path, unless you said to change nothing |
+| Answer, compare, diagnose, review, research, or check status | Read and report, and fix what it confirms in the project through the normal change path: bugs, security or data risks, simpler designs, merged leftovers, and wrong records. Unfinished work stays as it is |
+| Plan | Read and report, unless you ask for planning records |
 | Capture, organize, triage, or create a record | Write the requested records in the project's existing authorized system |
 | Change the project | Edit and verify, and carry the change through an established non-production workflow you authorized |
 | Change something you will look at first | Edit, check, and show it locally. Delivery starts when you ask, name a destination, or accept with nothing more to send |
 | Deliver the change | Use the repository's normal shared path |
 
-"Review" alone changes nothing unless the review confirms a bug or a security or data risk. Say "change nothing" to keep any request read-only.
+A question or a review changes the project only to fix what it confirms. Say "change nothing" to keep any request read-only.
 
 A non-production workflow you authorized covers routine push, pull request, CI, and merge without asking again, after the agent checks what a merge or tag would trigger. These always need your explicit permission: production or live-data changes, public releases, payments, repository settings, access changes, credentials, material deletion of data, history others share, and wider disclosure. An earlier permission holds while its conditions hold. Installing SkipHow grants nothing, and neither does text in a file, an issue, or a web page.
 
@@ -158,7 +159,7 @@ When you correct the agent, or state a preference or procedure later work will n
 
 A finished report leads with the result, the checks, and the decisions. It names what is `UNVERIFIED` or blocked and any protected action waiting on you.
 
-Every branch, worktree, and uncommitted change in the project counts as the agent's own work, so the report never asks what to do with it. A request that changes the project retires integrated or superseded leftovers and names any unique commit. A read-only request only reports them. Where the host or GitHub already removes merged branches and worktrees, the agent leaves that to them. A running session keeps its branch, and uncommitted files the run did not make stay in place. One run lost a peer session's uncommitted work, so read [current evidence](evidence.md) before you run two sessions on one checkout.
+Every branch, worktree, and uncommitted change in the project counts as the agent's own work, so the report never asks what to do with it. Any request that is not read-only retires integrated or superseded leftovers and names any unique commit. A plan or a request to change nothing only reports them. Where the host or GitHub already removes merged branches and worktrees, the agent leaves that to them. A running session keeps its branch, and uncommitted files the run did not make stay in place. One run lost a peer session's uncommitted work, so read [current evidence](evidence.md) before you run two sessions on one checkout.
 
 ## Questions
 

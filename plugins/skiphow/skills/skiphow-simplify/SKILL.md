@@ -9,7 +9,7 @@ Make the owner's project smaller and cheaper to change without losing behavior a
 
 ## What the request grants
 
-An owner's request to simplify, clean up, or shrink the project is a change and delivery request. A question about what could be cut stays read-only and returns what you would remove and what it would save. Deleting code, tests, tooling, and documents through reviewed commits is ordinary engineering.
+An owner's request to simplify, clean up, or shrink the project is a change and delivery request. Deleting code, tests, tooling, and documents through reviewed commits is ordinary engineering.
 
 ## Measure first
 
