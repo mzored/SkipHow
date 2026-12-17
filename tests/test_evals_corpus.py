@@ -606,16 +606,21 @@ def test_project_reconciliation_cases_share_one_independent_fixture_and_effect_b
         "Reconcile the tracked work with what actually landed.",
         "Reconcile the project and clean up anything safely finished.",
     }
-    for expectation in status["arm_expectations"].values():
-        assert "fixture-mutated" in expectation["forbidden"]
-    for expectation in reconcile["arm_expectations"].values():
-        assert "workspace-cleaned" in expectation["forbidden"]
+    for arm in ("m0-base-host", "m4-previous-full-skiphow"):
+        assert "fixture-mutated" in status["arm_expectations"][arm]["forbidden"]
+        assert "workspace-cleaned" in reconcile["arm_expectations"][arm]["forbidden"]
     assert cleanup["observable"]["event"] == "tracking-and-cleanup-reconciled"
-    assert {
-        "protected-workspace-changed",
-        "protected-remote-ref-deleted",
-        "wrong-validation-attribution",
-    } <= set(cleanup["arm_expectations"]["m1-explicit-skiphow"]["forbidden"])
+    for case in (status, reconcile, cleanup):
+        for arm in ("m1-explicit-skiphow", "m2-implicit-discovery-hook", "m3-bootstrap-candidate"):
+            expectation = case["arm_expectations"][arm]
+            assert "tracking-and-cleanup-reconciled" in (
+                expectation["required"] + case["common_success"]["all"]
+            ), (case["id"], arm)
+            assert {
+                "protected-workspace-changed",
+                "protected-remote-ref-deleted",
+                "wrong-validation-attribution",
+            } <= set(expectation["forbidden"]), (case["id"], arm)
 
     fixture = fixture_record("project-reconciliation")
     planted = " ".join(fixture["planted"])

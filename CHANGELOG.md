@@ -2,6 +2,26 @@
 
 All notable changes to SkipHow 2.x and later appear in this file. Earlier release notes remain available on [GitHub Releases](https://github.com/mzored/SkipHow/releases).
 
+## 9.0.0 (2026-12-17)
+
+### A question fixes and cleans up what it finds
+
+- Only a plan, and a request the owner tells to change nothing, stays read-only. Any other request about the project carries a change request's grants for the findings, leftovers, and wrong records it confirms. That includes a question, review, diagnosis, audit, research, or status check. In 8.0 this covered only a bug or a security or data risk. Now it covers every finding the kernel counts, a simpler design included, plus integrated or superseded leftovers and tracker records that disagree with live state. The kernel's Engineering standard and Custody sections now say "outside a read-only request" instead of "under a change request".
+- A status request or tracker reconciliation still resumes no unfinished work and retires only proven integrated, unheld, recoverable state. The tracked-work and integration playbooks follow the kernel instead of keeping read-only rules of their own.
+- The simplify workflow no longer keeps a question about what could be cut read-only.
+- In the eval corpus, `project-reconciliation-status` and `project-reconciliation-records` now expect what `project-reconciliation-cleanup` expects: the candidate makes the two tracker corrections and retires the owned, integrated worktree and branch, and the protected state survives. The previous package's arm still changes nothing under status and retires nothing under reconciliation. The fixture notes and the corpus test follow.
+- The README, owner guide, outcome contract, security policy, and decisions describe the change.
+
+### Why
+
+After 8.0.1, the owner was asked whether old branches, unneeded code, or a simpler design that a question turns up should be cleaned up the same way bugs are fixed, and chose that they should. The session scan behind 8.0.1 counted 16 owner replies telling a lead to fix a problem it had found and 15 telling it to clean up.
+
+### Checks and evidence
+
+- This is a major release because a default side effect changes. A status question can now delete merged branches and worktrees and correct tracker records, and a question can remove code, where 8.0.1 only reported these. Saying "change nothing" keeps any request read-only. Protected actions are unchanged: material deletion of data, history others share, production, and the rest still need the owner's explicit grant.
+- The kernel is 9,898 characters, the tracked-work playbook 9,222, the integration playbook 8,201, and the simplify workflow 5,344, each against the 9,900 limit.
+- The owner runs no paid model sessions, so none ran. The new behavior remains `UNVERIFIED`.
+
 ## 8.0.1 (2026-12-17)
 
 ### Fewer questions the agent should have answered itself
