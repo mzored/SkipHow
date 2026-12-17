@@ -11,7 +11,7 @@ This file keeps the latest releases. [GitHub Releases](https://github.com/mzored
 
 ### Repository
 
-- The optional `agent-verify` host-queue adapter is gone, with its calls in `scripts/check.py` and `scripts/check_hosts.py`, its tests, and its paragraph in the repository instructions. The host tool that provided `agent-verify` no longer ships it, so the adapter never ran.
+- The optional `agent-verify` host-queue adapter is gone, with its calls in `scripts/check.py` and `scripts/check_hosts.py`, its tests, and its paragraph in the repository instructions. The host tool that provided `agent-verify` no longer ships it, so the adapter had nothing left to call.
 - A version bump edits `VERSION` and the two plugin manifests the hosts read, which `scripts/check.py` holds equal to it. The three eval ledgers no longer carry a `package_under_test` copy, and the evidence page no longer names the current version. The evidence ledger, the evaluation corpus index, the README, the guide, and decisions no longer state case, scenario, or workflow counts by hand. The evidence page's scenario count stays, checked against its ledger.
 - This file keeps the latest releases, and GitHub Releases keep every release's notes. A non-blocking lint in `scripts/check.py` names the file when it holds more than three.
 
