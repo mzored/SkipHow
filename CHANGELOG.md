@@ -6,7 +6,7 @@ This file keeps the latest releases. [GitHub Releases](https://github.com/mzored
 
 ### Merged work the host already retires is left to it
 
-- The integration playbook's cleanup step leaves merged branches and worktrees to the host, the project, or the Git host where its instructions or settings show it retires them itself. The agent does not wait for that and removes only what it does not cover. Whatever it removes, it names exactly, never by a pattern or sweep that could reach another lane.
+- The integration playbook's cleanup step leaves merged branches and worktrees to whatever runs after a merge in the current environment and retires them: a host job its instructions describe, a project automation the merge triggers, or the Git host's branch deletion. The agent does not wait for it and removes only what it does not cover. A project script nothing there runs covers nothing, and a merged leftover still present after that job's cycle is the agent's to remove. A workspace the host made counts as the agent's own under the same rule. Whatever it removes, it names exactly, never by a pattern or sweep that could reach another lane.
 - The owner guide and decisions describe the change. The repository instructions point release cleanup at the playbook and note that GitHub deletes a merged pull request's branch here.
 
 ### Repository

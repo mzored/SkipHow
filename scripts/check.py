@@ -1064,15 +1064,15 @@ def load_json(relative: str) -> dict[str, object]:
     return value
 
 
-def validate_version() -> list[str]:
+def validate_version(lint: list[str] | None = None) -> list[str]:
     """Keep release metadata aligned with the single VERSION file."""
     try:
-        return _validate_version()
+        return _validate_version(lint)
     except (OSError, KeyError, TypeError, ValueError, json.JSONDecodeError) as exc:
         return [f"cannot validate release metadata: {exc}"]
 
 
-def _validate_version() -> list[str]:
+def _validate_version(lint: list[str] | None) -> list[str]:
     version_path = ROOT / "VERSION"
     problem = regular_file_problem(version_path, "VERSION")
     if problem is not None:
@@ -1109,6 +1109,11 @@ def _validate_version() -> list[str]:
         errors.append("CHANGELOG.md has no dated release heading")
     elif released[0] != release:
         errors.append(f"CHANGELOG.md leads with {released[0]}, not the released {release}")
+    if lint is not None and len(released) > CHANGELOG_RELEASES:
+        lint.append(
+            f"CHANGELOG.md holds {len(released)} releases; keep the latest "
+            f"{CHANGELOG_RELEASES}, since GitHub Releases keep every entry"
+        )
     security_path = ROOT / "SECURITY.md"
     problem = regular_file_problem(security_path, "SECURITY.md")
     if problem is not None:
@@ -1569,21 +1574,6 @@ def lint_reference_view_headroom(plugin_root: Path | None = None) -> list[str]:
                     "tighten it before an addition needs the room"
                 )
     return warnings
-
-
-def lint_changelog_length() -> list[str]:
-    """Name a changelog that outgrew its latest releases; never fails a run."""
-    try:
-        changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
-    except (OSError, UnicodeError):
-        return []
-    releases = re.findall(r"^## \S+ \(\d{4}-\d{2}-\d{2}\)$", changelog, re.MULTILINE)
-    if len(releases) <= CHANGELOG_RELEASES:
-        return []
-    return [
-        f"CHANGELOG.md holds {len(releases)} releases; keep the latest "
-        f"{CHANGELOG_RELEASES}, since GitHub Releases keep every entry"
-    ]
 
 
 def validate_skill_markdown_view_size(skill_dir: Path) -> list[str]:
@@ -2161,13 +2151,12 @@ def offline_checks(base: str | None = None, lint: list[str] | None = None) -> li
         + validate_markdown_links()
         + validate_site(lint)
         + portability_scan()
-        + validate_version()
+        + validate_version(lint)
         + validate_plugin_static()
         + validate_release_version_change(base)
     )
     if lint is not None:
         lint.extend(lint_reference_view_headroom())
-        lint.extend(lint_changelog_length())
     commands = [
         [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "--durations=10"],
     ]

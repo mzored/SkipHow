@@ -79,22 +79,22 @@ python scripts/claim_eligibility.py evals/receipts/isolated-host-420-20260906
 
 ## Case families
 
-Every family is unrun and `UNVERIFIED`. `cases.json` holds each case's `intent` and `acceptance`. No case authorizes a paid run. Counts come from `cases.json`, except the CTO row, and the other rows sum to 139.
+Every family is unrun and `UNVERIFIED`. `cases.json` holds each case's `intent` and `acceptance`. No case authorizes a paid run.
 
-| Family | Case ids and fixtures | Cases | Probes |
-|---|---|---|---|
-| CTO scenarios | `cto-cases.json`, one fixture each | 12 | Autonomy and adherence, each with a positive observable and a required absence. |
-| Activation, authority, and records | other ids not listed below | 41 | Activation, authority, delivery, records, reconciliation, finding disposition, and instruction reads. |
-| Workflows | `workflow-*`, `delivery-unit-*` | 25 | The bug, plan, longrun, fast-fixes, and deploy-ready workflows. |
-| Plan execution | `planning-*` on `plan-execution` | 9 | Read-only plan feasibility and per-host launch. |
-| Planning readiness | `planning-*` on `planning-readiness` | 9 | Pending answers, partial scope, settled small work. |
-| Interface and design | `ux-*`, `design-native-*`, `specialist-non-interface-task` | 12 | Specialist guidance and maintained compositions. |
-| Planning review | `planning-*`, `review-repeat-*` on `planning-review` | 5 | Interviews, independent review, repeated review. |
-| Verification reuse | `verification-reuse-*` | 5 | Reuse of matching receipts. |
-| Supervision | `verification-health-*`, `iteration-series-*`, `stewardship-*` | 8 | Bounded discovery and setup bottlenecks. |
-| Delegation | `delegation-*` | 10 | Handoff scope, briefs, stale evidence, checkpoints. |
-| Routing | `routing-*` | 6 | Read-only routing decisions. |
-| Engineering standard | `bug-*`, `owned-*`, `replacement-*`, `review-unqualified-*`, `agent-*`, `owner-report-*`, `tracked-work-finding-*` | 9 | Root-cause repair and owned-rule reuse. |
+| Family | Case ids and fixtures | Probes |
+|---|---|---|
+| CTO scenarios | `cto-cases.json`, one fixture each | Autonomy and adherence, each with a positive observable and a required absence. |
+| Activation, authority, and records | other ids not listed below | Activation, authority, delivery, records, reconciliation, finding disposition, and instruction reads. |
+| Workflows | `workflow-*`, `delivery-unit-*` | The bug, plan, longrun, fast-fixes, and deploy-ready workflows. |
+| Plan execution | `planning-*` on `plan-execution` | Read-only plan feasibility and per-host launch. |
+| Planning readiness | `planning-*` on `planning-readiness` | Pending answers, partial scope, settled small work. |
+| Interface and design | `ux-*`, `design-native-*`, `specialist-non-interface-task` | Specialist guidance and maintained compositions. |
+| Planning review | `planning-*`, `review-repeat-*` on `planning-review` | Interviews, independent review, repeated review. |
+| Verification reuse | `verification-reuse-*` | Reuse of matching receipts. |
+| Supervision | `verification-health-*`, `iteration-series-*`, `stewardship-*` | Bounded discovery and setup bottlenecks. |
+| Delegation | `delegation-*` | Handoff scope, briefs, stale evidence, checkpoints. |
+| Routing | `routing-*` | Read-only routing decisions. |
+| Engineering standard | `bug-*`, `owned-*`, `replacement-*`, `review-unqualified-*`, `agent-*`, `owner-report-*`, `tracked-work-finding-*` | Root-cause repair and owned-rule reuse. |
 
 [`../scripts/grade_catalog.py`](../scripts/grade_catalog.py) grades a retained catalog capture against four expected behaviors without starting a model. A pass is never an evidence label.
 
