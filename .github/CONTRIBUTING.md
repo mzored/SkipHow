@@ -53,7 +53,7 @@ The pull request states the user-visible result, scope, tests run, package evide
 
 ## Release
 
-A release branch bumps the version once, in `VERSION`, both plugin manifests, `package_under_test` in the three `evals/*.json` ledgers, and `site/evidence/index.html`, and adds the `## <version> (<date>)` section to `CHANGELOG.md`. After its pull request merges, push the tag `v<version>` on the merge commit. The release workflow runs three jobs with separate permissions:
+A release branch bumps the version once, in `VERSION` and the two plugin manifests the hosts read, which `scripts/check.py` holds equal to it, and adds the `## <version> (<date>)` section to `CHANGELOG.md`. After its pull request merges, push the tag `v<version>` on the merge commit. The release workflow runs three jobs with separate permissions:
 
 - `validate` holds `contents: read`. It reruns the checks and the pinned Codex validator, refuses a tag that does not match `VERSION` or whose commit is not contained in `origin/main`, and uploads the release notes, the site, and the release validation matrix.
 - `publish-release` holds `contents: write`, runs no repository code, and publishes the GitHub release from those notes.

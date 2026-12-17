@@ -20,8 +20,6 @@ import unicodedata
 from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
 
-from host_admission import enter_host_admission
-
 
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN_ROOT = ROOT / "plugins/skiphow"
@@ -100,6 +98,9 @@ SKILL_MARKDOWN_VIEW_LIMIT = 9_900
 # Room a playbook keeps below that limit, so a method addition does not first
 # have to shorten unrelated guidance. The kernel is budgeted by displacement.
 SKILL_MARKDOWN_VIEW_RESERVE = 500
+# Release sessions read CHANGELOG.md to copy its entry format, and GitHub Releases
+# keep every entry, so the file holds only the latest few.
+CHANGELOG_RELEASES = 3
 COMMON_MANIFEST_METADATA_FIELDS = frozenset(
     {
         "name",
@@ -947,17 +948,15 @@ def validate_site(lint: list[str] | None = None) -> list[str]:
                 cto = load_json("evals/cto-cases.json")
                 expected_scope = {
                     "data-observed-package-series": "2.x",
-                    "data-current-package": (ROOT / "VERSION").read_text(encoding="utf-8").strip(),
                     "data-current-observed-scenarios": str(cto["summary"]["observed_scenarios"]),
                 }
             except (OSError, KeyError, ValueError, json.JSONDecodeError) as exc:
                 errors.append(f"cannot derive site/evidence scope: {exc}")
             else:
                 if len(scopes) != 1 or any(scopes[0].get(key) != value for key, value in expected_scope.items()):
-                    errors.append("site/evidence scope must match VERSION and the CTO evidence ledger")
+                    errors.append("site/evidence scope must match the CTO evidence ledger")
                 expected_disclosure = (
                     "Historical observations below: 2.x only. "
-                    f"Current package: {expected_scope['data-current-package']}. "
                     "Retained current-package CTO scenarios with Observed receipts: "
                     f"{expected_scope['data-current-observed-scenarios']} of {cto['summary']['total_scenarios']}."
                 )
@@ -1065,15 +1064,15 @@ def load_json(relative: str) -> dict[str, object]:
     return value
 
 
-def validate_version() -> list[str]:
+def validate_version(lint: list[str] | None = None) -> list[str]:
     """Keep release metadata aligned with the single VERSION file."""
     try:
-        return _validate_version()
+        return _validate_version(lint)
     except (OSError, KeyError, TypeError, ValueError, json.JSONDecodeError) as exc:
         return [f"cannot validate release metadata: {exc}"]
 
 
-def _validate_version() -> list[str]:
+def _validate_version(lint: list[str] | None) -> list[str]:
     version_path = ROOT / "VERSION"
     problem = regular_file_problem(version_path, "VERSION")
     if problem is not None:
@@ -1110,6 +1109,11 @@ def _validate_version() -> list[str]:
         errors.append("CHANGELOG.md has no dated release heading")
     elif released[0] != release:
         errors.append(f"CHANGELOG.md leads with {released[0]}, not the released {release}")
+    if lint is not None and len(released) > CHANGELOG_RELEASES:
+        lint.append(
+            f"CHANGELOG.md holds {len(released)} releases; keep the latest "
+            f"{CHANGELOG_RELEASES}, since GitHub Releases keep every entry"
+        )
     security_path = ROOT / "SECURITY.md"
     problem = regular_file_problem(security_path, "SECURITY.md")
     if problem is not None:
@@ -2147,7 +2151,7 @@ def offline_checks(base: str | None = None, lint: list[str] | None = None) -> li
         + validate_markdown_links()
         + validate_site(lint)
         + portability_scan()
-        + validate_version()
+        + validate_version(lint)
         + validate_plugin_static()
         + validate_release_version_change(base)
     )
@@ -2197,13 +2201,7 @@ def report_missing_requirements() -> None:
     )
 
 
-def host_admission(raw_args: list[str]) -> int | None:
-    """Enter an installed host queue before starting any check execution budget."""
-    return enter_host_admission(raw_args, Path(__file__), "skiphow-check")
-
-
 def main(argv: list[str] | None = None) -> int:
-    raw_args = list(sys.argv[1:] if argv is None else argv)
     if not requirements_satisfied():
         report_missing_requirements()
         return 2
@@ -2215,10 +2213,7 @@ def main(argv: list[str] | None = None) -> int:
         nargs=argparse.REMAINDER,
         help="run pytest with the remaining arguments",
     )
-    args = parser.parse_args(raw_args)
-    admission_result = host_admission(raw_args)
-    if admission_result is not None:
-        return admission_result
+    args = parser.parse_args(argv)
     if args.pytest is not None:
         environment = os.environ.copy()
         environment["PYTHONDONTWRITEBYTECODE"] = "1"
