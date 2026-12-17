@@ -2,7 +2,7 @@
 
 This file keeps the latest releases. [GitHub Releases](https://github.com/mzored/SkipHow/releases) keep the notes of every release.
 
-## 8.0.3 (2026-12-17)
+## 8.0.3 (2026-12-18)
 
 ### The kernel has room for the next change
 
