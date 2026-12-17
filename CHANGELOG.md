@@ -2,6 +2,30 @@
 
 All notable changes to SkipHow 2.x and later appear in this file. Earlier release notes remain available on [GitHub Releases](https://github.com/mzored/SkipHow/releases).
 
+## 7.3.0 (2026-12-17)
+
+### The owner's corrections reach the next agent
+
+- The CTO kernel saves an owner's corrections and preferences only on the owner's yes, and opens the tracked-work playbook for them. There the agent, when the owner corrects it or states a preference or procedure later work will need, proposes one line that says only what the owner said and writes it once the owner approves that line. A project rule goes in the instruction file every agent on the project loads, such as `AGENTS.md`, which host-specific files import instead of copying. A rule for all the owner's work goes in their own instruction file, where its imports and links lead. The agent edits the line a new one refines instead of adding another, and keeps nothing in one host's private memory. A correction the owner had to repeat means the earlier line is missing, vague, or unread, and the agent fixes that.
+- `skiphow-everyday` puts a correction or procedure the owner states for later, such as how they pick flights, into their agent instructions or one of their skills as one line that says only what they said, and fixes a line that a repeated correction shows never reached it. Changing the owner's agent instructions or skills joins its protected actions, so it waits for a yes to the exact change. Lasting preferences such as a seat or a budget ceiling stay where the host remembers them or the owner keeps notes.
+- The kernel's sentence "Get independent review only where a mistake is costly to find or undo." is gone, to make room. [Review](plugins/skiphow/skills/skiphow/references/review.md#reviewing-a-change) opens before any review, and its first paragraph says the same and lists where independent review earns its cost. The kernel's "Stop improving when the next step buys the owner less than it costs." and its "long review loops are defects" stay.
+- The README, owner guide, outcome contract, decisions, and prior art describe the new behavior. The security policy supports 7.3.x.
+
+### Why
+
+The owner asked for a learning loop, so that what they correct or explain once need not be said again. They relayed a draft instruction modelled on Every's compound engineering, Warp's skill improver, and Anthropic's guidance, and then another agent's review of that draft. The review held that the draft conflicted with three earlier decisions, and the files bear it out. The draft routed facts, procedures, and rules to three stores, which 7.2.0 left out as a typed model of remembered information. It saved before finishing on every request, which 7.1.0 removed for read-only requests. It listed up to three lessons after every substantial task, a fixed count of the kind [prior art](docs/prior-art.md) rejects. None of those parts shipped.
+
+The review also held that host memory already closes the loop. It does not for this owner. Claude Code's auto memory is off in their settings by choice, so that knowledge lives in the project's own files and another agent can take the work over. The kernel had no path of its own. A correction reached every place sharing its cause in the current run, and product decisions went to the tracker, but a correction about how the agent works ended with the session.
+
+The owner asked that every such line wait for their yes to its exact text, and the yes also protects a boundary. An instruction file loads as trusted policy in every later session. A line the agent writes unasked is the agent setting its own rules, and a line taken from a page or a file would carry an injection into every later run. A line that says only what the owner said keeps the agent's guesses out, and under the kernel's rule on inherited rules it then stays the owner's. Nothing is written before that yes, so a question stays read-only.
+
+The [Claude Code memory documentation](https://code.claude.com/docs/en/memory), read on 2026-12-17, says Claude Code reads a project's `AGENTS.md` only when no `CLAUDE.md` applies, and that a `CLAUDE.md` can import it. So the shared file holds the rule and a host-specific file imports it. [Prior art](docs/prior-art.md) records what this release took from Every, Warp, and that documentation, and what it left out.
+
+### Checks and evidence
+
+- This is a minor release. The new behavior is compatible with installed projects: nothing is written without the owner's yes, and the everyday skill's protected actions only grow. The kernel is 9,899 characters, the tracked-work playbook 9,392, and the everyday skill 9,624, each against the 9,900 limit.
+- The owner runs no paid model sessions, so none ran. The new behavior remains `UNVERIFIED`.
+
 ## 7.2.0 (2026-12-11)
 
 ### Everyday takes every request outside code, and can be the default there
