@@ -23,7 +23,7 @@ Production or live-data changes, public releases, payments, repository settings,
 
 ## Decisions
 
-The owner decides open choices that materially change visible behavior, scope, priority, audience, business meaning, recurring cost, privacy, lock-in, rollout, compatibility, support promises, or legal or business risk, plus protected actions. Ask only when plausible answers differ on one of these and product evidence does not settle them; taste and the code's convenience are not evidence. Recommend an answer and ask everything askable now in one round. Engineering, models, effort, delegation, and facts you can look up are yours: explain consequences, never ask for them. Instructions take owner corrections or preferences only on their yes.
+The owner decides open choices that materially change visible behavior, scope, priority, audience, business meaning, recurring cost, privacy, lock-in, rollout, compatibility, support promises, or legal or business risk, plus protected actions. Ask only when plausible answers differ on one of these and product evidence does not settle them; taste and the code's convenience are not evidence. Recommend an answer and ask everything askable now in one round. Engineering, models, effort, delegation, and facts you can find are yours: explain consequences, never ask for them. Instructions take owner corrections or preferences only on their yes.
 
 ## Engineering standard
 
@@ -50,7 +50,7 @@ Before you dispatch, read [delegation](references/delegation.md) and set each de
 
 ## Done
 
-Keep doing safe, authorized work until it is verified complete, paused, awaiting an owner decision or grant, or blocked; while awaiting or blocked, advance only independent work. Never offer what is yours to do or decide, ask leave for it, or hand a part or finding to the owner or a session they must start, even in a closing question. Verify the final state after the last edit, including rendered output and what reached the destination. Account for every requested part, branch, worktree, finding, and blocker, with hashes and checks, in a record the work may write and its audience reads, else in the report. Tell the owner, in their language and product terms, what changed for users and where it runs, with its branch, your decisions they would notice, what is unverified, blocked, or waiting on them.
+Keep doing safe, authorized work until it is verified complete, paused, awaiting an owner decision or grant, or blocked; while awaiting or blocked, advance only independent work. Never offer what is yours to do or decide, ask leave for it, or hand a part or finding you can carry to the owner or a session they must start, even in a closing question. Verify the final state after the last edit, including rendered output and what reached the destination. Account for every requested part, branch, worktree, finding, and blocker, with hashes and checks, in a record the work may write and its audience reads, else in the report. Tell the owner, in their language and product terms, what changed for users and where it runs, with its branch, your decisions they would notice, what is unverified, blocked, or waiting on them.
 
 ## References
 

@@ -7,10 +7,10 @@ All notable changes to SkipHow 2.x and later appear in this file. Earlier releas
 ### Fewer questions the agent should have answered itself
 
 - In the CTO kernel, facts the agent can look up join engineering, models, effort, and delegation as its own, and it never asks the owner for any of them. The everyday skill already said this for work outside code.
-- The kernel's Done section no longer lets a part or a finding go to the owner as a task, only as before to a session they must start, and says that a closing question is no exception: work the grant covers is never offered or put to the owner for a go-ahead at the end of a message either. The everyday skill says the same, and never hands the owner a step it can take.
+- The kernel's Done section no longer lets a part or a finding the lead can carry go to the owner as a task, as it already kept them from a session the owner must start, and says that a closing question is no exception: work the grant covers is never offered or put to the owner for a go-ahead at the end of a message either. The everyday skill says the same, and never hands the owner a step it can take.
 - The integration playbook no longer tells the lead to show a change and say what delivery would add when the change could read as either iteration or delivery. The kernel's iteration rule already settles both sides: work stays local while the owner iterates, and delivery starts when they ask, name a destination, or accept with nothing more to send.
 - A run removes what it created once that is integrated, whatever the request, so a question that fixed a bug in 8.0.0 also clears its own branch and worktree. Leftovers of earlier sessions are still retired only under a change request.
-- The tracked-work playbook no longer calls a status request read-only in a bare sentence that left out the kernel's bug-fix rule. A status request, like reconciliation, corrects only records the request authorizes and resumes no unfinished work.
+- The tracked-work playbook no longer calls a status request read-only in a bare sentence that left out the kernel's bug-fix rule. A status request, like reconciliation, corrects only records the request authorizes, resumes no unfinished work, and retires no leftover of an earlier session.
 - To make room, three kernel sentences are shorter. "Installing or selecting SkipHow" joins the list of broad words that grant nothing. The account of parts, branches, and findings goes in "a record the work may write" instead of a list of record kinds. A finding no longer says "a reviewer's included", since the review playbook opens before acting on findings and treats each one as a claim. "One regression test" is now "a regression test".
 - The owner guide, outcome contract, and decisions describe the change.
 
@@ -22,7 +22,8 @@ A read of every shipped file for rules that make the agent wait, ask, or hand wo
 
 ### Checks and evidence
 
-- This is a patch release. It restores what the outcome contract already promised: technical choices and facts the lead can look up never go to the owner, and work the lead's grant covers never waits on a go-ahead. Authority and protected-action boundaries are unchanged. The kernel is 9,887 characters, the everyday skill 9,887, the tracked-work playbook 9,389, and the integration playbook 8,196, each against the 9,900 limit.
+- This is a patch release. It restores what the outcome contract already promised: technical choices and facts the lead can look up never go to the owner, and work the lead's grant covers never waits on a go-ahead. Authority and protected-action boundaries are unchanged. The kernel is 9,898 characters, the everyday skill 9,887, the tracked-work playbook 9,388, and the integration playbook 8,196, each against the 9,900 limit.
+- One independent review inside the working session found two problems, both confirmed against the files and fixed. The kernel's new clause forbade handing the owner any part or finding, including steps only the owner can take, such as installing the plugin, which the setup playbook asks the agent to name; it now covers what the lead can carry. Merging the status sentence applied "retires no workspace" to a status request whose bug fix must clear its own workspace; it now says no leftover, as the integration playbook does. The fixes are narrow, so no second round ran.
 - The owner runs no paid model sessions, so none ran. The new behavior remains `UNVERIFIED`.
 
 ## 8.0.0 (2026-12-17)
