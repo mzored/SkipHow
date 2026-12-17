@@ -87,7 +87,7 @@ The [workflow guide](docs/guide.md#recurring-workflows) has an example request f
 
 ## Authority and evidence
 
-Answering, research, diagnosis, and review are read-only, except that a bug or a security or data risk they confirm in the project is fixed like a requested change unless you say to change nothing. Ordinary planning is read-only. A change request permits editing and verification within its scope, and carries routine delivery through the project's established non-production workflow. Production, public releases, credentials, access, material deletion, and wider disclosure need explicit owner authorization. The [owner guide](docs/guide.md#know-what-your-request-allows) explains the boundaries.
+Answering, research, diagnosis, and review are read-only, except that a bug or a security or data risk they confirm in the project is fixed through the normal change path unless you say to change nothing. Ordinary planning is read-only. A change request permits editing and verification within its scope, and carries routine delivery through the project's established non-production workflow. Production, public releases, credentials, access, material deletion, and wider disclosure need explicit owner authorization. The [owner guide](docs/guide.md#know-what-your-request-allows) explains the boundaries.
 
 SkipHow adds no intelligence and enforces no security boundary. Package checks prove structure and declared invariants. Current-package CTO behavior, reliable multi-agent execution, general activation reliability, and comparative benefit remain `UNVERIFIED`. See the [evidence ledger](docs/evidence.md) and the [host facts](docs/evidence.md#host-facts).
 

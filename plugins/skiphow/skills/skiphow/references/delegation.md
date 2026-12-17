@@ -43,7 +43,7 @@ Unless the host forks your whole conversation into it, a delegate starts without
 
 Leave the method to the delegate unless the task fixes it. For long work, name the progress you expect to see and when to return if it stops; [diagnosis](diagnosis.md) covers stalled work. Commits alone do not show progress.
 
-A review delegate makes one pass and reports only findings that meet the bar in [review](review.md). Do not brief it to look for more tests, more cases, or more guards, and do not schedule further rounds in advance.
+Brief a review delegate to change nothing, make one pass, and report only findings that meet the bar in [review](review.md). Do not brief it to look for more tests, more cases, or more guards, and do not schedule further rounds in advance.
 
 Give a delegate only the sensitive context its assignment needs.
 
