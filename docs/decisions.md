@@ -34,6 +34,14 @@ Rule in [kernel, Engineering standard](../plugins/skiphow/skills/skiphow/SKILL.m
 
 **Reopens when.** A delegate fan-out costs more than the owner-started session it replaced, or a host makes owner-visible sessions report back to the lead.
 
+### An owner's correction becomes one line every later agent reads, on the owner's yes
+
+Rule in [kernel, Decisions](../plugins/skiphow/skills/skiphow/SKILL.md#decisions) and [tracked work](../plugins/skiphow/skills/skiphow/references/tracked-work.md#owner-corrections), and for work outside code in [everyday](../plugins/skiphow/skills/skiphow-everyday/SKILL.md#decisions).
+
+**Why.** The owner asked that what they correct or explain once need not be said again. The kernel had no path for it: a correction reached every place sharing its cause in the current run, and product decisions went to the tracker, but a correction about how the agent works ended with the session. The owner keeps host memory off on purpose, so that a project's knowledge lives in its own files and any agent can take the work over, and memory one host keeps per repository reaches neither another host nor that host's delegates. Claude Code reads a project's `AGENTS.md` only when no `CLAUDE.md` applies, so the shared file holds the rule and a host-specific file imports it. An instruction file loads as trusted policy in every later session. A line the agent writes there unasked is the agent setting its own rules, and a line taken from a page or a file would carry an injection into every run, so the owner approves the exact line. A line that says only what the owner said keeps the agent's guesses out, and it then stays the owner's under the rule on inherited rules. A repeated correction shows the earlier line never reached the session. The rule keeps two earlier refusals: no typed model of remembered information, left out of 7.2.0, and no write under a read-only request, removed in 7.1.0, since nothing is written before the owner's yes.
+
+**Reopens when.** The owner finds the proposed lines noise or wants them written without asking, instruction files grow past what agents follow, a host offers memory that every agent and host reads, or the everyday skill's remembered preferences and these lines come to disagree.
+
 ## Kernel and package shape
 
 ### One kernel holds every project invariant, and workflows and playbooks hold method

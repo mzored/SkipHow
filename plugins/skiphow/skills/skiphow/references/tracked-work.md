@@ -22,6 +22,10 @@ When an owned workspace must outlive the session, record only what a later sessi
 
 Shared obligations, accepted decisions, and status across sessions go in the authorized tracker, using its native issue and pull request links. Short notes go in host continuation state or an authorized local convention. A checkpoint points at records and never becomes a second task database. Check the audience before writing. If Issues are disabled, access is missing, or the audience is unsafe or unclear, keep the obligation in an authorized private channel within its limits and report the blocker. With no such channel, report the obligation and the missing authority. Never enable a setting yourself or call a local note a remote issue. The owner settles authority and audience, not tracker mechanics.
 
+## Owner corrections
+
+When the owner corrects you or states a preference or procedure later work will need, propose one line saying only what they said, and write it on their yes. A project rule goes in the instruction file every agent there loads, such as `AGENTS.md`, which host-specific files import rather than copy. A rule for all their work goes in their own instruction file, where its imports and links lead. Edit the line it refines rather than add one. Use no host's private memory. A correction they had to repeat means the earlier line is missing, vague, or unread: fix that.
+
 ## What one item covers
 
 An item is one observable outcome or one reviewable change, never one per file, step, or sentence of a report. Find the cause before grouping observations. Reports that one repair fixes belong together, and independent causes stay apart. When the cause is unknown, record the owner's observation and the uncertainty.

@@ -5,7 +5,9 @@ An adaptive virtual CTO for founders and product owners using Claude Code or Cod
 Describe the product outcome in ordinary language. You keep product decisions;
 SkipHow owns research, architecture, planning, implementation, review, integration,
 and verification. Work stays proportional to the request. The host supplies the
-model, tools, permissions, sessions, and subagents.
+model, tools, permissions, sessions, and subagents. When you correct the agent, it
+proposes one line for the instructions every agent on the project reads and writes it
+once you agree, so you do not repeat yourself in the next session or on another host.
 
 SkipHow also keeps the system you own small. Everything the agent adds stays, and
 you pay for it in every later change. So it builds the least that delivers the
