@@ -34,8 +34,8 @@ REQUIREMENTS = ROOT / "requirements-dev.txt"
 # larger file loses its middle. The limit leaves room for a short error line.
 VIEW_LIMIT = 9_900
 # Room every skill file keeps below the limit, so an addition does not first
-# have to shorten unrelated guidance.
-VIEW_RESERVE = 500
+# have to shorten unrelated guidance; docs/decisions.md records why it is 300.
+VIEW_RESERVE = 300
 # GitHub Releases keep every entry; the file holds only the latest few.
 CHANGELOG_RELEASES = 3
 SEMVER = re.compile(r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)")

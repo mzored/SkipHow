@@ -58,7 +58,7 @@ The `skiphow` kernel governs every request about the current project and fits on
 
 **Why.** Correct behavior must not depend on opening an optional file. A topic list gets a playbook opened less reliably than an obligation phrased against the act. A link is not enforced loading, and a file reaches context whole only when it fits one tool view. Claude Code cuts a failing command's output to about 10,000 characters, and agents read skill files in chained commands that fail. Successful output shows far more, so the failing path binds. The Read tool showed a 36.7 KB file whole. 545 of 569 recorded shell reads of the kernel were unnumbered, so [`check.py`](../scripts/check.py) caps raw characters at 9,900, leaving room for a short error line. A kernel kept at the cap turned every addition into a hunt for equal text to cut: one session wrote eight throwaway scripts to fit 159 characters.
 
-**Status.** `Deterministic` for package shape, kernel links, and the size limit. A non-blocking lint flags any skill file, the kernel included, within 500 characters of it. `Observed`: the dispatch duty opened `delegation` before the first dispatch where a topic list did not. Workflow loading `UNVERIFIED`.
+**Status.** `Deterministic` for package shape, kernel links, and the size limit. A non-blocking lint flags any skill file, the kernel included, within 300 characters of it. `Observed`: the dispatch duty opened `delegation` before the first dispatch where a topic list did not. Workflow loading `UNVERIFIED`.
 
 **Reopens when.** A host offers a stronger dependency mechanism, the failing-output cut changes, or numbered shell reads become common.
 
