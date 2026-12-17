@@ -79,12 +79,12 @@ python scripts/claim_eligibility.py evals/receipts/isolated-host-420-20260906
 
 ## Case families
 
-Every family is unrun and `UNVERIFIED`. `cases.json` holds each case's `intent` and `acceptance`. No case authorizes a paid run. Counts come from `cases.json`, except the CTO row, and the other rows sum to 138.
+Every family is unrun and `UNVERIFIED`. `cases.json` holds each case's `intent` and `acceptance`. No case authorizes a paid run. Counts come from `cases.json`, except the CTO row, and the other rows sum to 139.
 
 | Family | Case ids and fixtures | Cases | Probes |
 |---|---|---|---|
 | CTO scenarios | `cto-cases.json`, one fixture each | 12 | Autonomy and adherence, each with a positive observable and a required absence. |
-| Activation, authority, and records | other ids not listed below | 40 | Activation, authority, delivery, records, reconciliation, finding disposition, and instruction reads. |
+| Activation, authority, and records | other ids not listed below | 41 | Activation, authority, delivery, records, reconciliation, finding disposition, and instruction reads. |
 | Workflows | `workflow-*`, `delivery-unit-*` | 25 | The bug, plan, longrun, fast-fixes, and deploy-ready workflows. |
 | Plan execution | `planning-*` on `plan-execution` | 9 | Read-only plan feasibility and per-host launch. |
 | Planning readiness | `planning-*` on `planning-readiness` | 9 | Pending answers, partial scope, settled small work. |

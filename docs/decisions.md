@@ -34,6 +34,14 @@ Rule in [kernel, Engineering standard](../plugins/skiphow/skills/skiphow/SKILL.m
 
 **Reopens when.** A delegate fan-out costs more than the owner-started session it replaced, or a host makes owner-visible sessions report back to the lead.
 
+### The owner is never asked for what the lead can find or fix
+
+Rule in [kernel, Authority](../plugins/skiphow/skills/skiphow/SKILL.md#authority), [tracked work](../plugins/skiphow/skills/skiphow/references/tracked-work.md#reconciling-project-state), and for work outside code in [everyday](../plugins/skiphow/skills/skiphow-everyday/SKILL.md#decisions).
+
+**Why.** Two field sessions on 7.2.0 ended in questions the owner said a CTO would never ask. Asked whether a local gateway still worked, one lead found that an open browser session held a slot meant for heavy work, and closed with whether to fix it. The kernel kept answer, status, and diagnosis requests read-only, and the 7.1.1 review had confirmed that such requests may still ask whether to fix, so the question followed the text. The owner chose that a bug or a security or data risk confirmed in the project is fixed through the normal path under any request, and that saying change nothing keeps a request read-only. Unfinished work is not a bug, so a status request still resumes nothing, and a plan request stays read-only, since its subject is often the very bug the owner wants planned before anyone changes it. In the other session, the everyday skill met a sign-in on the owner's online accounting service and asked the owner when the current plan was paid until, though the owner's mail and bookkeeping were within reach. The owner had answered such questions with "look yourself", and the next session asked again. The everyday skill limited questions to choices without saying who finds facts, and nothing said a sign-in calls for access rather than for the fact. A fact the owner supplies ends with the session, while access granted once, such as a sign-in in the browser the agent uses, serves every later agent.
+
+**Reopens when.** The owner finds fixes under a question unwelcome or costly, such a fix collides with a live session's lane, or access granted for one fact reaches further than the owner meant.
+
 ### An owner's correction becomes one line every later agent reads, on the owner's yes
 
 Rule in [kernel, Decisions](../plugins/skiphow/skills/skiphow/SKILL.md#decisions) and [tracked work](../plugins/skiphow/skills/skiphow/references/tracked-work.md#owner-corrections), and for work outside code in [everyday](../plugins/skiphow/skills/skiphow-everyday/SKILL.md#decisions).

@@ -14,7 +14,7 @@ Keep a technical roadmap only when sequencing must survive the run, and tie each
 
 Start from the requested outcome and scope. Look at live and open work, relevant workspaces and reviews, and linked records; go deeper into history only to resolve a contradiction. Reconstruct before you change anything. Check each outcome at its promised destination and read live Git, worktree, review, and host state. CI speaks only for the revision and destination it ran on. Tracker status, checkpoints, branches, assignments, and comments are claims to check against that state.
 
-A status request changes nothing. Tracker reconciliation corrects only records the request authorizes, repairs no work, retires no workspace, and reports what each leftover should become. A change or cleanup request retires only proven integrated, unheld, recoverable state, as [integration](integration.md) describes. Report verified outcomes with destinations, blockers or next actions, corrections, cleanup, and anything left ambiguous.
+A status request is read-only. Tracker reconciliation corrects only records the request authorizes, resumes no unfinished work, retires no workspace, and reports what each leftover should become. A change or cleanup request retires only proven integrated, unheld, recoverable state, as [integration](integration.md) describes. Report verified outcomes with destinations, blockers or next actions, corrections, cleanup, and anything left ambiguous.
 
 When an owned workspace must outlive the session, record only what a later session cannot rebuild: the outcome or record it carries, and a destination or authority reference where recovery depends on it. Facts Git holds stay in Git, never in a parallel status file or registry.
 
