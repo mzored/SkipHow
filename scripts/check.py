@@ -42,6 +42,11 @@ SEMVER = re.compile(r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)")
 SKILL_NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 SKILL_FIELDS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
 PORTABLE_PATH_PART = re.compile(r"[A-Za-z0-9._-]*[A-Za-z0-9_-]")
+# Hosts run hooks, servers, agents, and commands found at the plugin root or named in a
+# manifest. The package ships skills only, so anything else would run in users' sessions.
+PACKAGE_FILES = {"LICENSE", "SOURCES.json", "THIRD_PARTY_NOTICES.md", ".claude-plugin/plugin.json", ".codex-plugin/plugin.json"}
+MANIFEST_FIELDS = {"name", "version", "description", "author", "homepage", "repository", "license",
+                   "keywords", "skills", "$schema", "displayName", "metadata", "interface"}
 CONCRETE_MODEL_ID = re.compile(
     r"\b(?:(?:claude|gpt|gemini|llama|mistral|grok|qwen|deepseek)(?:-[a-z]+)*-?\d[\w.-]*|"
     r"mistral-(?:small|medium|large)[\w.-]*|o[1-9](?:-[\w.-]+)?|"
@@ -232,6 +237,8 @@ def check_package(files: list[Path]) -> list[str]:
             errors.append(f"{host}/plugin.json must name skiphow and load ./skills/")
         if manifest.get("version") != release:
             errors.append(f"{host}/plugin.json version {manifest.get('version')!r} differs from VERSION {release!r}")
+        if set(manifest) - MANIFEST_FIELDS:
+            errors.append(f"{host}/plugin.json declares components beyond skills: {sorted(set(manifest) - MANIFEST_FIELDS)}")
     claude = load_json(ROOT / ".claude-plugin/marketplace.json").get("plugins")
     codex = load_json(ROOT / ".agents/plugins/marketplace.json").get("plugins")
     if claude != [{"name": "skiphow", "source": "./plugins/skiphow"}]:
@@ -242,12 +249,17 @@ def check_package(files: list[Path]) -> list[str]:
     if (PLUGIN / "LICENSE").read_bytes() != (ROOT / "LICENSE").read_bytes():
         errors.append("plugins/skiphow/LICENSE must equal the repository LICENSE")
 
-    shipped = [path for path in files if path.is_relative_to(PLUGIN)]
+    listed = git("ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", "plugins/skiphow")
     seen: dict[str, Path] = {}
-    for path in shipped:
-        name = path.relative_to(PLUGIN).as_posix()
-        if any(part.is_symlink() for part in (path, *path.parents) if part.is_relative_to(PLUGIN)):
+    for path in (ROOT / name for name in listed.split("\0") if name):
+        name = path.relative_to(PLUGIN).as_posix() if path != PLUGIN else "."
+        if path.is_symlink():
             errors.append(f"plugins/skiphow ships a link: {name}")
+            continue
+        if not path.exists():
+            continue
+        if name not in PACKAGE_FILES and not name.startswith("skills/"):
+            errors.append(f"plugins/skiphow ships a file outside skills/, the manifests, and the notices: {name}")
         if not all(PORTABLE_PATH_PART.fullmatch(part) for part in name.split("/")):
             errors.append(f"plugins/skiphow path is not portable to every host filesystem: {name}")
         if name.casefold() in seen:
@@ -312,20 +324,22 @@ def check_release_metadata(lint: list[str]) -> list[str]:
 def check_version_bump(base: str | None) -> list[str]:
     """A package that differs from the base must carry a later VERSION than the base.
 
-    Without --base, the base is the nearest stable release tag reachable from HEAD,
-    HEAD's own tag included, so uncommitted package changes on a released commit
-    still need a bump.
+    Without --base, the base is the nearest stable release tag before HEAD, so a
+    tagged release must be later than the one before it. When the package has
+    uncommitted changes, HEAD's own tag counts too, so they need a later VERSION
+    than the release they sit on.
     """
+    added = git("ls-files", "--others", "--exclude-standard", "--", "plugins/skiphow").strip()
     if base is None:
+        dirty = bool(added or git("diff", "--name-only", "HEAD", "--", "plugins/skiphow").strip())
         tags = git("tag", "--merged", "HEAD", "--list", "v*").split()
-        stable = [tag for tag in tags if SEMVER.fullmatch(tag[1:])]
-        if not stable:
-            return ["cannot find a stable vMAJOR.MINOR.PATCH tag reachable from HEAD; pass --base"]
-        base = min(stable, key=lambda tag: (int(git("rev-list", "--count", f"{tag}..HEAD")),
-                                            [-int(part) for part in tag[1:].split(".")]))
+        distances = {tag: int(git("rev-list", "--count", f"{tag}..HEAD")) for tag in tags if SEMVER.fullmatch(tag[1:])}
+        candidates = [tag for tag, distance in distances.items() if dirty or distance]
+        if not candidates:
+            return ["cannot find a stable vMAJOR.MINOR.PATCH tag before HEAD; pass --base"]
+        base = min(candidates, key=lambda tag: (distances[tag], [-int(part) for part in tag[1:].split(".")]))
     merge_base = git("merge-base", base, "HEAD").strip()
     changed = git("diff", "--name-only", "--no-renames", merge_base, "--", "plugins/skiphow").strip()
-    added = git("ls-files", "--others", "--exclude-standard", "--", "plugins/skiphow").strip()
     if not changed and not added:
         return []
     previous = git("show", f"{base}:VERSION").strip()
@@ -396,8 +410,9 @@ def check_whitespace(base: str | None) -> list[str]:
 
 def unmet_pins() -> list[str]:
     unmet: list[str] = []
-    for line in REQUIREMENTS.read_text(encoding="utf-8").split():
-        if line.startswith("#"):
+    for line in REQUIREMENTS.read_text(encoding="utf-8").splitlines():
+        line = line.split("#", 1)[0].strip()
+        if not line:
             continue
         name, _, expected = line.partition("==")
         try:

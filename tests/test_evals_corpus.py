@@ -7,6 +7,7 @@ on a case no arm could pass. They say nothing about what a model does.
 
 from __future__ import annotations
 
+import importlib.util
 import json
 from pathlib import Path
 import re
@@ -235,3 +236,38 @@ def test_declared_receipt_statuses_match_the_records(directory: str) -> None:
     command = [sys.executable, str(ROOT / "scripts/claim_eligibility.py"), str(EVALS / "receipts" / directory), "--check-declared"]
     result = subprocess.run(command, capture_output=True, text=True, check=False)
     assert result.returncode == 0, result.stdout + result.stderr
+
+
+def test_ledger_labels_and_counts_are_backed_by_recorded_runs() -> None:
+    """The evidence page quotes these ledgers, so no label or count may outrun the runs."""
+    terminal_states = load("cases.json")["terminal_states"]
+
+    def observed(run: dict) -> bool:
+        eligible = terminal_states.get(run.get("terminal_state"), {}).get("observed_eligible") is True
+        return run.get("evidence_label") == "Observed" and run.get("receipt_complete") is True and eligible
+
+    cto = load("cto-cases.json")
+    for case in [*load("cases.json")["cases"], *cto["cases"]]:
+        result = case["result"]
+        assert (result["status"] == "not_run") == (not result["runs"]), case["id"]
+        assert all(observed(run) for run in result["runs"] if run.get("evidence_label") == "Observed"), case["id"]
+        if result["evidence_label"] == "Observed":
+            assert any(observed(run) for run in result["runs"]), case["id"]
+    labels = [case["result"]["evidence_label"] for case in cto["cases"]]
+    assert cto["summary"]["observed_scenarios"] == labels.count("Observed")
+    assert cto["summary"]["total_scenarios"] == len(labels)
+    assert (cto["suite_status"] == "not_run") == (not any(case["result"]["runs"] for case in cto["cases"]))
+
+
+def test_retained_receipts_hold_no_recognized_private_data() -> None:
+    spec = importlib.util.spec_from_file_location("receipt_privacy", ROOT / "scripts/receipt_privacy.py")
+    assert spec and spec.loader
+    privacy = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(privacy)
+    errors = [
+        f"{path.relative_to(ROOT)}: {error}"
+        for path in sorted((EVALS / "receipts").rglob("*"))
+        if path.is_file()
+        for error in privacy.privacy_errors(path.read_text(encoding="utf-8"))
+    ]
+    assert errors == [], "\n".join(errors)
