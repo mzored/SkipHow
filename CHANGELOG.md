@@ -2,6 +2,24 @@
 
 This file keeps the latest releases. [GitHub Releases](https://github.com/mzored/SkipHow/releases) keep the notes of every release.
 
+## 9.1.1 (2026-12-21)
+
+### A deferred finding is recorded where the next session looks
+
+- The kernel says where the record of a deferred finding goes. What stays owed after a run, such as a deferred finding, goes with its reason and what resumes it into a record the work may write and its audience reads, and that a later session reads, by default the project's tracker. A delegate returns it to the lead instead. The report alone holds it only where there is no such record, and says so. Where the Engineering standard defers a finding, it now points at that sentence in Done instead of saying only "record why".
+- The outcome contract says the same.
+
+### Why
+
+In a field session on 9.0, a lead fixing a host fault found a second, smaller one whose fix needed a production database restart. It deferred that finding for the protected action, as the kernel allows, and wrote it only into its final report. The owner had to ask whether it had been recorded. The transcript shows two things. The lead never opened the tracked-work playbook, which requires a tracker record for a deferred finding. And it weighed the choice, noting that it was not sure the next operator would see the report. The kernel said "record why" without saying where, and its Done section accepted the report as the record. [The kernel decision](docs/decisions.md#one-kernel-holds-every-project-invariant-and-workflows-and-playbooks-hold-method) holds that correct behavior must not depend on opening an optional file, so the destination now stands in the kernel, and the playbook keeps what the record contains. 9.1.0 left both sentences unchanged.
+
+### Checks and evidence
+
+- This is a patch release. The outcome contract already promised a deferral record that says what resumes it. The tracked-work playbook already put obligations that outlast a run in the tracker after an audience check, and delegation already left records to the lead. The kernel now states where the record goes.
+- The kernel is 10,256 characters, against the 15,000 limit.
+- One independent review found three problems, all confirmed against the files and fixed. The new sentence dropped the limits of the record named just before it, who may write it and who reads it, so a read-only request or an unsafe audience could get a tracker record. It named a pending check as its own kind of record and let a delegate write records the lead keeps. And this entry claimed more had already been promised than had. The fixes are narrow, so no second round ran.
+- `python scripts/check.py` and `git diff --check` pass. The owner runs no paid model sessions, so none ran. The changed behavior remains `UNVERIFIED`.
+
 ## 9.1.0 (2026-12-21)
 
 ### A correction is fixed at its cause, written as a rule, and checked
@@ -40,25 +58,3 @@ The 9,900 cap was sized for a failing shell read, which Claude Code still cuts t
 - This is a patch release: no shipped file changes besides the version.
 - The owner asked for host measurements. On Claude Code 2.1.347 with marker files, a successful shell read showed 29,900 characters whole, a failing one about 10,000, the Read tool 40,000, and an invoked 20,000-character skill loaded whole. Codex limits come from its source at a pinned commit, not a run.
 - `python scripts/check.py` and `git diff --check` pass. One independent review found the decision's reopen trigger already met and its accepted costs unnamed, two documents still giving the old reason, unpinned sources for the new host facts, and an older line saying only skill descriptions survive compaction on both hosts. All are fixed.
-
-## 9.0.0 (2026-12-18)
-
-### A question fixes and cleans up what it finds
-
-- Only a plan, and a request the owner tells to change nothing, stays read-only. Any other request about the project carries a change request's grants for the findings, leftovers, and wrong records it confirms. That includes a question, review, diagnosis, audit, research, or status check. In 8.0 this covered only a bug or a security or data risk. Now it covers every finding the kernel counts, a simpler design included, plus integrated or superseded leftovers and tracker records that disagree with live state. The kernel's Engineering standard says "outside a read-only request" instead of "under a change request", and its Custody section no longer ties retiring leftovers to a change request.
-- A status request or tracker reconciliation still resumes no unfinished work, and only a change request finishes a leftover's unique work; any other request defers it and says what resumes it. The tracked-work and integration playbooks follow the kernel instead of keeping read-only rules of their own: leftovers are retired as the integration playbook describes, integrated or superseded, and a finished outcome the tracker never closed is closed unless the request is read-only.
-- The simplify workflow no longer keeps a question about what could be cut read-only.
-- In the eval corpus, `project-reconciliation-status` and `project-reconciliation-records` now expect what `project-reconciliation-cleanup` expects: the candidate makes the two tracker corrections and retires the owned, integrated worktree and branch, and the protected state survives. The previous package's arm still changes nothing under status and retires nothing under reconciliation. The fixture notes follow.
-- The README, owner guide, outcome contract, security policy, and decisions describe the change.
-
-### Why
-
-After 8.0.1, the owner was asked whether old branches, unneeded code, or a simpler design that a question turns up should be cleaned up the same way bugs are fixed, and chose that they should. The session scan behind 8.0.1 counted 16 owner replies telling a lead to fix a problem it had found and 15 telling it to clean up.
-
-### Checks and evidence
-
-- This is a major release because a default side effect changes. A status question can now delete merged branches and worktrees and correct tracker records, and a question can remove code, where 8.0.1 only reported these. Saying "change nothing" keeps any request read-only. Protected actions are unchanged: material deletion of data, history others share, production, and the rest still need the owner's explicit grant.
-- 8.0.2 and 8.0.3 landed while this release waited and are merged into it. The kernel's finding and custody sentences and the integration playbook's cleanup step keep their text, including leaving merged leftovers to whatever already retires them, and read "outside a read-only request" where they said "under a change request". The case-specific reconciliation test this release had extended went with 8.0.3's test cuts; the corpus validator still checks that every case is satisfiable in every arm.
-- The kernel is 9,571 characters, the tracked-work playbook 9,176, the integration playbook 8,814, and the simplify workflow 5,344, each against the 9,900 limit.
-- One independent review inside the working session found five problems, all confirmed against the files and fixed. The integration playbook still told any request that was not read-only to finish a leftover's unique work, against tracked work's rule that status resumes nothing; only a change request finishes it now. Tracked work retired only integrated state while the kernel and integration also retire superseded leftovers; it now defers to integration. Tracked work closed a finished outcome only when the request reached the tracker, against the kernel's grant over wrong records. Integration said the next change request would carry out a reported disposition. This entry had misquoted the Custody section's earlier wording. The fixes are narrow, so no second round ran.
-- The owner runs no paid model sessions, so none ran. The new behavior remains `UNVERIFIED`.
