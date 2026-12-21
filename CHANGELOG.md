@@ -2,6 +2,28 @@
 
 This file keeps the latest releases. [GitHub Releases](https://github.com/mzored/SkipHow/releases) keep the notes of every release.
 
+## 9.1.0 (2026-12-21)
+
+### A correction is fixed at its cause, written as a rule, and checked
+
+- When the owner corrects the agent on a project, the line it proposes for the instructions states the owner's rule for every case that shares its cause, not only the case at hand, and still adds no requirement of the agent's own and waits for the owner's yes. Before proposing it, the agent reads it as the next agent will meet it: loaded when that work happens, and clear without the conversation. After a correction the owner had to repeat, the agent fixes the earlier line, then has a fresh agent redo the part that line governs, briefed with the original request but not the correction and with the line where the next agent would meet it, and stops once the behavior shows or fails. The redo runs only where it touches nothing outside a throwaway workspace.
+- The CTO kernel's Engineering standard says how any rule is written: at the cause its cases share rather than as a list of cases, keeping the concrete criteria that let an agent act on it and, where it carries meaning, one real case. A change edits the line it refines instead of adding one or rewriting the file, and shortening or generalizing instructions is compared with the old text, so a criterion or example goes only on purpose. This covers corrections, the simplify workflow's rule revisions, and any instruction an agent writes in a project.
+- `skiphow-everyday` gains a section for corrections. A mistake the owner corrects, or one the agent finds, is fixed everywhere its cause reaches in the work at hand, not only where the owner pointed. A correction or procedure for later becomes one rule-level line in the owner's agent instructions or skills under the same writing rules, and a repeated one gets the same fresh-agent check, read-only.
+- The outcome contract, owner guide, decisions, and prior art describe the change.
+
+### Why
+
+The owner asked that problems be fixed for the general case rather than one instance at a time, and that skills and instructions carry principles that let the system improve as work goes on. They also reported two failures in their own skills: agents wrote them as lists of specific cases, and a skill rewritten shorter, as principles, lost the concrete criteria that had made it work. The 7.3.0 line said only what the owner said, which recorded the case they named. The everyday skill had only the lasting half of a correction, and nothing anywhere checked that a fix took.
+
+Published work names both failures. Anthropic's [context engineering guidance](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) calls brittle case logic and vague high-level guidance the two failure modes of a prompt and prefers a few canonical examples to a list of edge cases. The [Agentic Context Engineering](https://arxiv.org/abs/2510.04618) paper measured context collapse when a model rewrote its accumulated context whole, from 18,282 tokens to 122 in one step with accuracy below the unadapted baseline, and kept the detail with itemized updates in place. This repository has lost rules the same way: compression cost one rule for six releases until 1.8.0 restored it, and review caught the rules the 5.0.1 and 8.0.3 cuts dropped before they shipped. Anthropic's [skill authoring guidance](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) tests a changed skill with a fresh instance on real tasks; a repeated correction is where a line already failed, so that is where the fresh-agent check runs. [Prior art](docs/prior-art.md) records what was taken and what was left out.
+
+### Checks and evidence
+
+- This is a minor release: the agent proposes a more general line and runs a check after a repeated correction, and nothing is written without the owner's yes, so installed projects stay compatible.
+- The kernel is 9,954 characters, the tracked-work playbook 9,737, and the everyday skill 10,817, each against the 15,000 limit.
+- One independent review inside the working session found four problems, all confirmed against the files and fixed. The recheck was briefed with the original request alone, which left no room for the restrictions `delegation.md` requires and could not load a line kept in a skill; it now carries the restrictions and the line where the next agent would meet it. It redid the whole failed task with no bound; it now redoes the part the line governs and stops once the behavior shows or fails, and in code touches nothing outside a throwaway workspace, since push, PR, and merge are routine there. The kernel required one real case in every rule while the everyday skill made it conditional; both now keep a case where it carries meaning. This entry said 1.8.0 lost a rule, which 1.8.0 restored. It also corrected how prior art describes `skill-creator`'s baseline. The fixes are narrow, so no second round ran.
+- `python scripts/check.py` and `git diff --check` pass. The owner runs no paid model sessions, so none ran. The new behavior remains `UNVERIFIED`.
+
 ## 9.0.1 (2026-12-18)
 
 ### Skill files may grow to 15,000 characters
@@ -40,28 +62,3 @@ After 8.0.1, the owner was asked whether old branches, unneeded code, or a simpl
 - The kernel is 9,571 characters, the tracked-work playbook 9,176, the integration playbook 8,814, and the simplify workflow 5,344, each against the 9,900 limit.
 - One independent review inside the working session found five problems, all confirmed against the files and fixed. The integration playbook still told any request that was not read-only to finish a leftover's unique work, against tracked work's rule that status resumes nothing; only a change request finishes it now. Tracked work retired only integrated state while the kernel and integration also retire superseded leftovers; it now defers to integration. Tracked work closed a finished outcome only when the request reached the tracker, against the kernel's grant over wrong records. Integration said the next change request would carry out a reported disposition. This entry had misquoted the Custody section's earlier wording. The fixes are narrow, so no second round ran.
 - The owner runs no paid model sessions, so none ran. The new behavior remains `UNVERIFIED`.
-
-## 8.0.3 (2026-12-18)
-
-### The kernel has room for the next change
-
-- The CTO kernel drops sentences that repeated text the agent already has, and is 9,571 characters against the 9,900 limit, down from 9,898. Its opening goal repeated the skill description. The delegation sentence repeated the brief rule in the delegation playbook, which the kernel already requires before every dispatch. The finding rule's examples restated the sentence before them, and the owner's decisions no longer repeat the protected actions.
-- The kernel's custody rule now matches the integration playbook from 8.0.2: a change request retires integrated or superseded leftovers that nothing else retires after a merge, and leaves the rest to the host job, project automation, or Git host that does.
-
-### Repository
-
-- `scripts/check.py` keeps the checks a user, a host, or a reader would notice breaking: the package ships only skills and their notices and declares no hook or tool server, loads from both catalogs, and installs on every filesystem, skill files fit one read and reach their references, links resolve, versions align and rise with every package change, shipped text names no provider model ID and no file names a home directory, the evidence page states the ledger's scope, and the tests pass. It drops wording pins and the schema checks the pinned Codex validator already runs, and takes about a second instead of fifteen.
-- Without `--base`, uncommitted package changes on a tagged commit are now compared with that commit's own tag, so they need a later `VERSION`; the check used to compare them with the previous tag and pass them. A clean tagged commit, as the release workflow checks it, is still compared with the previous tag. Pull-request and `main` CI pass `--base` and were unaffected.
-- The skill-size lint covers every skill file, the kernel included, and names one within 300 characters of the limit.
-- Tests of the checks, the host tooling, and the eval tooling are gone, and so are the lexical pins on kernel wording. The corpus test keeps the satisfiability validator, re-derives each retained receipt directory's claim statuses, checks that no ledger label or summary count outruns the recorded runs, and scans every retained receipt file for private data. Scripts and tests are 158 KB instead of 463 KB, and the suite has 61 tests instead of 354.
-
-### Why
-
-The kernel sat 2 characters under its limit, so every edit became a hunt for text to cut; one session wrote eight throwaway scripts to fit a 159-character addition. The limit itself holds: Claude Code cuts a failing command's output near 10,000 characters, and agents read skill files with chained shell commands. Scripts and tests had grown to more than three times the size of the package they check, and most of the test code tested the checks and tools themselves.
-
-### Checks and evidence
-
-- This is a patch release. Authority and protected actions are unchanged: the removed sentences repeated text the agent already has, and the custody line says what the integration playbook has said since 8.0.2.
-- One independent review found seven qualifying defects in the first candidate, all fixed: dropping the package allowlist would have let it ship hooks, servers, extra manifest components, or a symlinked directory; the version check passed every tagged commit; the custody line lost the playbook's condition; the retained-receipt privacy scan and the ledger-label check were gone while the docs still claimed them; the kernel lost the revision-level cue on untrusted instructions; and the pin reader broke on comments.
-- A second round found three more, also fixed: a skill's Codex metadata could still declare a tool server, per-host and per-arm counts went unchecked, and the privacy scan read ignored files such as `.DS_Store`. The fixes are narrow and each was shown to fail on its broken input, so no third round ran.
-- The owner runs no paid model sessions, so none ran. Model behavior remains `UNVERIFIED`.

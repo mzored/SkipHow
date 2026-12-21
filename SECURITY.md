@@ -4,8 +4,8 @@
 
 | Version | Supported |
 | --- | --- |
-| 9.0.x | Yes |
-| 4.0.x through 8.0.x | No. Upgrade to 9.0.x, where only a plan or a request the owner told to change nothing is read-only, and any other request fixes what it confirms in the project, retires integrated leftovers, and corrects wrong records. When coming from 5.x or earlier, review the 7.0 engineering standard and the 6.0 iteration defaults. |
+| 9.1.x | Yes |
+| 4.0.x through 9.0.x | No. Upgrade to 9.1.x, where only a plan or a request the owner told to change nothing is read-only, and any other request fixes what it confirms in the project, retires integrated leftovers, and corrects wrong records. When coming from 5.x or earlier, review the 7.0 engineering standard and the 6.0 iteration defaults. |
 | 3.0.x and earlier | No |
 
 Security review covers the packaged skills, their linked playbooks, host manifests, marketplace metadata, release checks, and documented authority boundaries. Codex, Claude Code, GitHub, Git, operating systems, and third-party services keep their own security policies.
