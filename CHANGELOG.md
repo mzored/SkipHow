@@ -2,6 +2,27 @@
 
 This file keeps the latest releases. [GitHub Releases](https://github.com/mzored/SkipHow/releases) keep the notes of every release.
 
+## 9.2.0 (2026-12-30)
+
+### What the owner says is true is checked before work rests on it
+
+- `skiphow-everyday` checks what the owner says is true, about themselves included, before a plan or a recommendation rests on it. It looks for evidence for and against the claim, says when it is wrong, and when nothing confirms it, says so and makes the plan hold even if the claim is false. An objection gets the same check before the agent agrees with it, and advice given on evidence changes only with the change and its support named. Goals, tastes, and decisions need no proof. This replaces the one sentence that told the agent to say when the owner's premise is wrong.
+- The CTO kernel gains the same rule for projects, in Decisions: why something breaks, what users do, or that two stock lines are one product is a claim to check, not a decision. When nothing confirms it, the agent says so and chooses a path that does no harm if it is false, not code for both cases.
+- The outcome contract, owner guide, and decisions describe the change.
+
+### Why
+
+The old sentence worked only once the error was visible. The owner reported that an agent took their word that their legs are strong and built a training program without leg work. That conversation was not in the transcripts searched, so the report is the source.
+
+The kernel had no such rule. It calls a reviewer's or delegate's finding a claim to check, and said nothing of the owner's own statements of fact. A project transcript shows the same failure under SkipHow 7.0.9: a stock count listed two products on separate lines, the owner answered that they were the same, and the agent pointed one product's production recipe at the other's stock without checking. The owner corrected it eight days later, before any sale used it. In two other projects the owner asked the agent not to take their word for it. The kernel's version covers any work, not only plans and recommendations, and is shorter: it does not ask for the support behind changed advice to be named. It asks for a path that does no harm because "make the plan hold even if it is false" would read in code as a call for fallbacks, which the Engineering standard forbids.
+
+### Checks and evidence
+
+- This is a minor release: the agent checks more before acting and may report a claim it could not confirm. No authority, protected action, or default side effect changes, so installed projects stay compatible.
+- The kernel is 10,821 characters and the everyday skill 11,485, each against the 15,000 limit.
+- One independent review found four problems, all confirmed against the files. Three are fixed. The kernel's example, that two records are the same, could be a decision about business meaning, which is the owner's, so it now names a case that can only be a fact. This entry said the kernel's wording differed in one place, and it differs in three. The outcome contract linked only the product playbook, which does not carry the rule. The fourth is open for the owner: the replaced sentence covered any everyday work, while the new one names plans and recommendations, so a wrong premise in a letter or a form is no longer named. The fixes are narrow, so no second round ran.
+- `python scripts/check.py` and `git diff --check` pass. The owner runs no paid model sessions, so none ran. The new behavior remains `UNVERIFIED`.
+
 ## 9.1.1 (2026-12-21)
 
 ### A deferred finding is recorded where the next session looks
@@ -41,20 +62,3 @@ Published work names both failures. Anthropic's [context engineering guidance](h
 - The kernel is 9,954 characters, the tracked-work playbook 9,737, and the everyday skill 10,817, each against the 15,000 limit.
 - One independent review inside the working session found four problems, all confirmed against the files and fixed. The recheck was briefed with the original request alone, which left no room for the restrictions `delegation.md` requires and could not load a line kept in a skill; it now carries the restrictions and the line where the next agent would meet it. It redid the whole failed task with no bound; it now redoes the part the line governs and stops once the behavior shows or fails, and in code touches nothing outside a throwaway workspace, since push, PR, and merge are routine there. The kernel required one real case in every rule while the everyday skill made it conditional; both now keep a case where it carries meaning. This entry said 1.8.0 lost a rule, which 1.8.0 restored. It also corrected how prior art describes `skill-creator`'s baseline. The fixes are narrow, so no second round ran.
 - `python scripts/check.py` and `git diff --check` pass. The owner runs no paid model sessions, so none ran. The new behavior remains `UNVERIFIED`.
-
-## 9.0.1 (2026-12-18)
-
-### Skill files may grow to 15,000 characters
-
-- `scripts/check.py` caps each skill file at 15,000 characters instead of 9,900, and the lint that names a file within 300 characters of the cap no longer fires on every run for the everyday skill, which sits at 9,887.
-- The decision record and host facts carry the new measurements. Shipped instructions are unchanged.
-
-### Why
-
-The 9,900 cap was sized for a failing shell read, which Claude Code still cuts to about 10,000 characters, and that path is rare: 6 of 830 recorded shell reads of SkipHow files failed. A successful read shows 30,000 characters on Claude Code and about 40,000 on Codex with a catalogued model. Codex with a model outside its catalog keeps 10,000 bytes, an accepted cost recorded in the decision. The binding limit is compaction, after which Claude Code re-attaches the first 5,000 tokens of each invoked skill; at the measured 3.3 to 3.4 characters per token, 15,000 characters fits with a tenth to spare.
-
-### Checks and evidence
-
-- This is a patch release: no shipped file changes besides the version.
-- The owner asked for host measurements. On Claude Code 2.1.347 with marker files, a successful shell read showed 29,900 characters whole, a failing one about 10,000, the Read tool 40,000, and an invoked 20,000-character skill loaded whole. Codex limits come from its source at a pinned commit, not a run.
-- `python scripts/check.py` and `git diff --check` pass. One independent review found the decision's reopen trigger already met and its accepted costs unnamed, two documents still giving the old reason, unpinned sources for the new host facts, and an older line saying only skill descriptions survive compaction on both hosts. All are fixed.
