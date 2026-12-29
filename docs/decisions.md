@@ -42,6 +42,14 @@ Rule in [kernel, Authority](../plugins/skiphow/skills/skiphow/SKILL.md#authority
 
 **Reopens when.** The owner finds fixes or cleanup under a question unwelcome or costly, such a fix collides with a live session's lane, or access granted for one fact reaches further than the owner meant.
 
+### What the owner says is true is checked, and what they want is not
+
+Rule in [kernel, Decisions](../plugins/skiphow/skills/skiphow/SKILL.md#decisions), and for work outside code in [everyday](../plugins/skiphow/skills/skiphow-everyday/SKILL.md#doing-the-work).
+
+**Why.** The everyday skill told the agent to say when the owner's premise is wrong, which works only once the error is visible. The owner reported that an agent took "my legs are strong" as given and built a training program without leg work. The kernel had no rule at all: it called a delegate's or reviewer's finding a claim to check and said nothing of the owner's own statements of fact. In a governed session on 7.0.9, a stock count listed two products on separate lines, the agent asked the owner whether they were the same, the owner said yes, and the agent pointed one product's production recipe at the other's stock. Eight days later the owner said they had been wrong. No sale had used the recipe yet. In two other projects the owner asked the agent not to take their word for it. The kernel's rule asks for a harmless path rather than one that holds either way, because in code the second reads as a call for fallbacks the Engineering standard forbids.
+
+**Reopens when.** The owner finds the checks noise or slow on small requests, an agent asks for proof of a goal, taste, or decision, or an unconfirmed claim turns into code for both cases.
+
 ### An owner's correction becomes one line at its cause, which every later agent reads, on the owner's yes
 
 Rule in [kernel, Decisions](../plugins/skiphow/skills/skiphow/SKILL.md#decisions), [kernel, Engineering standard](../plugins/skiphow/skills/skiphow/SKILL.md#engineering-standard), and [tracked work](../plugins/skiphow/skills/skiphow/references/tracked-work.md#owner-corrections), and for work outside code in [everyday](../plugins/skiphow/skills/skiphow-everyday/SKILL.md#when-the-owner-corrects-you).
